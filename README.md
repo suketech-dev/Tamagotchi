@@ -1,4 +1,4 @@
-# Tamagotchi • Pocket Console (v3.4.1)
+# Tamagotchi • Pocket Console (v4.0.0)
 
 **Apple HIG Optical Liquid Glass** virtual pet web & Android app powered by **Capacitor 6 + Vercel Instant OTA + GitHub Actions**.
 
@@ -18,6 +18,7 @@
   - Full-screen **Edge-to-Edge Immersive** layout (web + native Android `MainActivity.java` `WindowInsetsControllerCompat` + `manifest.json` `display: "fullscreen"`)
   - Accessibility: `prefers-reduced-transparency`, `prefers-reduced-motion`, `:focus-visible`, `44pt+` touch targets, `11px` Caption 2 floor
 - **Cute Hatching Splash Screen:** Floating optical glass lens animating pixel `Egg` → `Babytchi` with sparkles and smooth progress bar
+- **v4.0 Living Stage, 2-Game Arcade & Bond Level:** Drifting pixel clouds & starry night sky on LCD, real-time **Star Catch** + **Jump Guess** mini-games in Optical Liquid Glass, and persistent **Bond Level (`Lv.1+`)**
 - **Crisp LED Display:** `3x DPR` HiDPI rendering, `4×4px` micro-matrix overlay, integer pixel snapping, soft elliptical ambient ground shadow
 - **Instant OTA & Mandatory Force Update:** Checks `www/version.json` (`Cache-Control: no-cache`) on launch and foreground resume; blocks interaction until updated
 - **Synced Versioning & Custom Launcher Icons:** GitHub Actions reads `www/version.json` to sync Android `versionName` / `versionCode` and generates all 5 mipmap icon densities from `assets/icon.png`
@@ -29,13 +30,13 @@
 │   ├── icon.png                 # 1024×1024 master launcher icon
 │   └── icon-foreground.png      # Android adaptive icon foreground
 ├── www/
-│   ├── index.html               # Single-file Pocket Console app (v3.4.1)
+│   ├── index.html               # Single-file Pocket Console app (v4.0.0)
 │   ├── manifest.json            # Fullscreen PWA manifest (#e9ebf0)
-│   ├── version.json             # Single source of truth for OTA & APK version (3.4.1)
+│   ├── version.json             # Single source of truth for OTA & APK version (4.0.0)
 │   ├── icon-192.png
 │   ├── icon-512.png
 │   └── apple-touch-icon.png
-├── package.json                 # v3.4.1
+├── package.json                 # v4.0.0
 ├── capacitor.config.json        # Capacitor 6 Instant OTA config (#e9ebf0)
 ├── vercel.json                  # no-cache rules for Instant OTA
 └── .github/workflows/android.yml

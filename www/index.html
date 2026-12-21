@@ -609,7 +609,7 @@
     <div class="flex flex-col items-center gap-1 text-center">
       <div class="flex items-center gap-2">
         <span class="text-[20px] font-bold tracking-tight" style="color: var(--text-main);">Pocket Pet</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent);">v3.4.1</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent);">v4.0.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกเจ้าตัวน้อย</span>
@@ -666,7 +666,7 @@
           </span>
         </div>
         <div class="flex items-center gap-1.5 text-[10px] font-semibold" style="color: var(--text-muted);">
-          <button id="versionBadge" type="button" class="px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v3.4.1</button>
+          <button id="versionBadge" type="button" class="px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v4.0.0</button>
           <span id="careScoreValue">100%</span>
           <div class="speaker-grille" aria-hidden="true">
             <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -864,7 +864,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v3.4.1</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v4.0.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -882,7 +882,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v3.4.1</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v4.0.0</span>
       </div>
       <div class="rounded-2xl p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -899,12 +899,12 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '3.4.1';
+      const APP_VERSION = '4.0.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'ซิงก์เลขเวอร์ชันทั้งระบบเป็น v3.4.1 (Web App, OTA, package.json, README และ Android APK)',
-        'Android build.gradle อ่าน versionName และ versionCode (30401) อัตโนมัติจาก version.json',
-        'คงฟีเจอร์ Optical Liquid Glass หน้าโหลดฟักไข่ และโหมดเต็มจอ Edge-to-Edge ครบถ้วน'
+        'อัปเกรดใหญ่ v4.0.0: เพิ่มมินิเกมใหม่ "รับดาวตก" เล่นสดบนหน้าจอ LCD คู่กับ "ทายทางกระโดด"',
+        'เพิ่มระบบระดับความผูกพัน (Bond Level Lv.1+) เก็บค่าประสบการณ์จากการดูแลและเล่นเกม',
+        'ท้องฟ้ามีชีวิตบนจอ LCD (เมฆลอยกลางวัน / ดาวกระพริบและพระจันทร์เสี้ยวตอนปิดไฟนอน)'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
@@ -977,6 +977,7 @@
           lightsOn: true,
           careMistakes: 0,
           careGoodActions: 0,
+          bondXp: 0,
           eggWarmth: 0,
           theme: 'alabaster',
           muted: false,
@@ -1113,6 +1114,22 @@
 
       function clamp(v, min = 0, max = 100) {
         return Math.max(min, Math.min(max, Number.isFinite(v) ? v : min));
+      }
+
+      function getBondLevel() {
+        return Math.floor((Number(state.bondXp) || 0) / 20) + 1;
+      }
+
+      function addBondXp(pts) {
+        const before = getBondLevel();
+        state.bondXp = Math.max(0, (Number(state.bondXp) || 0) + pts);
+        const after = getBondLevel();
+        if (after > before) {
+          sfxEvolve();
+          spawnParticle('heart', 5);
+          spawnParticle('star', 5);
+          setToast(`ความผูกพันเลื่อนเป็น Lv.${after}!`);
+        }
       }
 
       function computeCareScore() {
@@ -1820,15 +1837,71 @@
       }
 
       // -------------------- Mini-Game --------------------
+      let catchGame = null;
+
       function startMiniGame() {
         if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
         if (!state.lightsOn) { setToast('เปิดไฟก่อนเล่นเกมนะ'); sfxAlert(); return; }
         if (state.energy < 10) { setToast(`${state.name} ง่วงเกินไป ปิดไฟนอนก่อนนะ`); sfxAlert(); return; }
+        if (uiMode === 'gameMenu') { uiMode = 'home'; sfxBack(); renderUI(); return; }
         clearGameTimer();
+        catchGame = null;
+        gameState = null;
+        uiMode = 'gameMenu';
+        sfxClick();
+        renderUI();
+      }
+
+      function launchJumpGame() {
+        clearGameTimer();
+        catchGame = null;
         uiMode = 'game';
         gameState = { round: 1, maxRounds: 5, score: 0, phase: 'pick', petDir: null, lastWin: null };
         sfxConfirm();
+        renderUI();
+      }
+
+      function launchStarCatchGame() {
+        clearGameTimer();
+        gameState = null;
+        uiMode = 'catchGame';
+        petX = 0;
+        catchGame = {
+          score: 0,
+          timeLeft: 15,
+          spawnAcc: 0,
+          items: [],
+          targetX: 0
+        };
+        sfxConfirm();
+        renderUI();
+      }
+
+      function moveCatchPet(delta) {
+        if (uiMode !== 'catchGame' || !catchGame) return;
+        catchGame.targetX = Math.max(-0.82, Math.min(0.82, catchGame.targetX + delta));
+        petDir = delta < 0 ? -1 : 1;
+        haptic(4);
+      }
+
+      function finishStarCatchGame() {
+        if (!catchGame) return;
+        const pts = catchGame.score;
+        const rewardHappy = Math.min(40, 10 + pts * 3);
+        state.happy = clamp(state.happy + rewardHappy);
+        state.energy = clamp(state.energy - 8);
+        state.hunger = clamp(state.hunger - 4);
+        state.weight = Math.max(5, state.weight - 1);
+        state.careGoodActions += 1;
+        addBondXp(Math.max(4, pts * 2));
+        setToast(`รับดาวตกได้ ${pts} ดวง (+${rewardHappy}% สุข)`);
+        sfxHappy();
+        spawnParticle('star', 4);
+        uiMode = 'home';
+        catchGame = null;
+        petX = 0;
+        saveState();
         renderUI();
       }
 
@@ -1857,6 +1930,7 @@
             state.hunger = clamp(state.hunger - 4);
             state.weight = Math.max(5, state.weight - 1);
             state.careGoodActions += 1;
+            addBondXp(4 + gameState.score * 2);
             setToast(`ทายถูก ${gameState.score}/${gameState.maxRounds} (+${rewardHappy}% สุข)`);
             uiMode = 'home';
             gameState = null;
@@ -1934,13 +2008,13 @@
 
         if (uiMode === 'feedMenu') {
           lcdOverlay.innerHTML = `
-            <div class="rounded-xl px-4 py-2.5 pixel-font shadow-sm w-[78%] border" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
-              <div class="text-[11px] font-bold mb-1.5 pb-1" style="border-bottom: 0.5px solid var(--sep);">เลือกอาหาร</div>
-              <button type="button" id="ovMeal" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between" style="${feedCursor === 0 ? 'background: var(--accent); color: var(--accent-ink);' : 'color: var(--text-main);'}">
-                <span>${feedCursor === 0 ? '▸' : ' '} ข้าว</span><span>+30</span>
+            <div class="glass-sheet px-4 py-3 w-[84%] max-w-[260px]">
+              <div class="text-xs font-bold mb-2 pb-1.5" style="border-bottom: 0.5px solid var(--sep);">เลือกอาหาร</div>
+              <button type="button" id="ovMeal" class="w-full text-left px-3 min-h-[38px] rounded-full text-xs font-semibold flex items-center justify-between" style="${feedCursor === 0 ? 'background: var(--accent-glass); color: var(--accent-ink);' : 'color: var(--text-main);'}">
+                <span>ข้าว</span><span>+30 อิ่ม</span>
               </button>
-              <button type="button" id="ovSnack" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between mt-1" style="${feedCursor === 1 ? 'background: var(--accent); color: var(--accent-ink);' : 'color: var(--text-main);'}">
-                <span>${feedCursor === 1 ? '▸' : ' '} ขนม</span><span>+สุข</span>
+              <button type="button" id="ovSnack" class="w-full text-left px-3 min-h-[38px] rounded-full text-xs font-semibold flex items-center justify-between mt-1.5" style="${feedCursor === 1 ? 'background: var(--accent-glass); color: var(--accent-ink);' : 'color: var(--text-main);'}">
+                <span>ขนม</span><span>+สุข</span>
               </button>
             </div>
           `;
@@ -1949,16 +2023,37 @@
           return;
         }
 
+        if (uiMode === 'gameMenu') {
+          lcdOverlay.innerHTML = `
+            <div class="glass-sheet px-4 py-3.5 w-[88%] max-w-[280px] flex flex-col gap-2">
+              <div class="flex items-center justify-between pb-1.5" style="border-bottom: 0.5px solid var(--sep);">
+                <span class="text-xs font-bold">เลือกมินิเกม v4</span>
+                <button type="button" id="ovCloseGameMenu" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background: var(--item-bg); color: var(--text-main);">ปิด</button>
+              </div>
+              <button type="button" id="ovStartCatch" class="w-full px-3.5 min-h-[44px] rounded-full text-xs font-semibold flex items-center justify-between transition active:scale-95" style="background: var(--accent-glass); color: var(--accent-ink);">
+                <span>รับดาวตก (ใหม่)</span><span class="text-[11px] opacity-90">15 วิ</span>
+              </button>
+              <button type="button" id="ovStartJump" class="w-full px-3.5 min-h-[44px] rounded-full text-xs font-semibold flex items-center justify-between transition active:scale-95" style="background: var(--item-bg); color: var(--text-main);">
+                <span>ทายทางกระโดด</span><span class="text-[11px] opacity-75">5 รอบ</span>
+              </button>
+            </div>
+          `;
+          document.getElementById('ovStartCatch')?.addEventListener('click', launchStarCatchGame);
+          document.getElementById('ovStartJump')?.addEventListener('click', launchJumpGame);
+          document.getElementById('ovCloseGameMenu')?.addEventListener('click', () => { uiMode = 'home'; sfxBack(); renderUI(); });
+          return;
+        }
+
         if (uiMode === 'game' && gameState) {
           const status = gameState.phase === 'pick' ? 'ทายทางกระโดด!' : gameState.lastWin ? 'ถูก!' : 'ผิดจ้า~';
           lcdOverlay.innerHTML = `
-            <div class="mt-auto w-full bg-[#171717]/90 text-[#f2f2f0] rounded-lg px-2 py-1.5 pixel-font text-[10px] flex items-center justify-between gap-2">
-              <button type="button" id="ovLeft" class="px-2 py-1 rounded bg-[#f2f2f0] text-[#171717] font-bold">← ซ้าย</button>
+            <div class="mt-auto w-full glass-sheet rounded-full px-2 py-1.5 flex items-center justify-between gap-2">
+              <button type="button" id="ovLeft" class="px-3.5 min-h-[38px] rounded-full text-xs font-bold transition active:scale-95" style="background: var(--accent-glass); color: var(--accent-ink);">← ซ้าย</button>
               <div class="leading-tight text-center">
-                <div>R${gameState.round}/${gameState.maxRounds} • ${gameState.score}pt</div>
-                <div class="text-[9px]">${status}</div>
+                <div class="text-[11px] font-bold tabular-nums">R${gameState.round}/${gameState.maxRounds} • ${gameState.score}pt</div>
+                <div class="text-[11px]" style="color: var(--text-muted);">${status}</div>
               </div>
-              <button type="button" id="ovRight" class="px-2 py-1 rounded bg-[#f2f2f0] text-[#171717] font-bold">ขวา →</button>
+              <button type="button" id="ovRight" class="px-3.5 min-h-[38px] rounded-full text-xs font-bold transition active:scale-95" style="background: var(--accent-glass); color: var(--accent-ink);">ขวา →</button>
             </div>
           `;
           document.getElementById('ovLeft')?.addEventListener('click', () => pickGameDirection('left'));
@@ -1966,10 +2061,30 @@
           return;
         }
 
+        if (uiMode === 'catchGame' && catchGame) {
+          lcdOverlay.innerHTML = `
+            <div class="w-full h-full flex flex-col justify-between pointer-events-none">
+              <div class="flex items-center justify-between px-2.5 py-1 rounded-full text-[11px] font-bold tabular-nums self-stretch" style="background: var(--glass-fill-strong); border: 0.5px solid var(--body-border); color: var(--text-main);">
+                <span id="catchScoreHud">ดาว: ${catchGame.score}</span>
+                <span id="catchTimeHud">${Math.ceil(catchGame.timeLeft)}s</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 pointer-events-auto">
+                <button type="button" id="catchLeftBtn" class="flex-1 min-h-[40px] rounded-full text-xs font-bold transition active:scale-95" style="background: var(--glass-fill-strong); border: 0.75px solid var(--body-border); color: var(--text-main);">← ซ้าย</button>
+                <button type="button" id="catchExitBtn" class="px-3 min-h-[40px] rounded-full text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-main);">ออก</button>
+                <button type="button" id="catchRightBtn" class="flex-1 min-h-[40px] rounded-full text-xs font-bold transition active:scale-95" style="background: var(--glass-fill-strong); border: 0.75px solid var(--body-border); color: var(--text-main);">ขวา →</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('catchLeftBtn')?.addEventListener('click', () => moveCatchPet(-0.28));
+          document.getElementById('catchRightBtn')?.addEventListener('click', () => moveCatchPet(0.28));
+          document.getElementById('catchExitBtn')?.addEventListener('click', () => { uiMode = 'home'; catchGame = null; petX = 0; sfxBack(); renderUI(); });
+          return;
+        }
+
         if (uiMode === 'stats') {
           const ageMin = Math.floor(state.ageSec / 60);
           lcdOverlay.innerHTML = `
-            <div class="rounded-xl px-4 py-2.5 pixel-font shadow-sm w-[82%] text-left text-[11px] space-y-1 border" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+            <div class="rounded-xl px-4 py-2.5 pixel-font shadow-sm w-[82%] text-left text-[11px] space-y-1 border" style="background: var(--glass-fill-strong); border-color: var(--body-border); color: var(--text-main);">
               <div class="font-bold pb-1 flex justify-between" style="border-bottom: 0.5px solid var(--sep);">
                 <span>${escapeHtml(state.name)}</span><span>${ageMin}Y</span>
               </div>
@@ -2023,7 +2138,7 @@
         stageBadge.textContent = STAGE_LABELS[state.stage] || state.stage;
         ageValue.textContent = `${Math.floor(state.ageSec / 60)} ปี`;
         weightValue.textContent = `${state.weight}g`;
-        careScoreValue.textContent = `${computeCareScore()}%`;
+        careScoreValue.textContent = `Lv.${getBondLevel()} • ${computeCareScore()}%`;
 
         setBar('barHunger', 'valHunger', state.hunger, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
         setBar('barHappy', 'valHappy', state.happy, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
@@ -2076,6 +2191,29 @@
         const night = !state.lightsOn;
 
         const groundY = Math.round(canvasH * 0.82);
+
+        // v4.0 Living Ambient Sky (drifting pixel clouds in daylight, stars & moon at night)
+        if (night) {
+          const stars = [[0.14,0.16,0.2],[0.32,0.12,1.5],[0.54,0.20,2.7],[0.76,0.14,0.9],[0.86,0.28,3.3]];
+          for (const [sx, sy, ph] of stars) {
+            ctx.fillStyle = 'rgba(245, 245, 247, ' + (0.25 + 0.55 * Math.abs(Math.sin(animTime * 2.2 + ph))).toFixed(2) + ')';
+            ctx.fillRect(Math.round(canvasW * sx), Math.round(canvasH * sy), 3, 3);
+          }
+          // Subtle pixel crescent moon
+          const mx = Math.round(canvasW * 0.84), my = Math.round(canvasH * 0.16);
+          ctx.fillStyle = 'rgba(255, 242, 185, 0.85)';
+          ctx.fillRect(mx, my, 6, 3); ctx.fillRect(mx - 3, my + 3, 6, 6); ctx.fillRect(mx, my + 9, 6, 3);
+        } else {
+          const cCol = document.body.dataset.theme === 'graphite' ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.55)';
+          ctx.fillStyle = cCol;
+          for (let ci = 0; ci < 2; ci++) {
+            const cw = canvasW + 60;
+            const cxCloud = Math.round(((animTime * (7 + ci * 3) + ci * 170) % cw) - 30);
+            const cyCloud = Math.round(canvasH * (0.14 + ci * 0.12));
+            ctx.fillRect(cxCloud + 6, cyCloud, 18, 5);
+            ctx.fillRect(cxCloud, cyCloud + 5, 30, 6);
+          }
+        }
 
         // Soft Apple-style ambient stage baseline (subtle hairline fade)
         const baseGrad = ctx.createLinearGradient(24, 0, canvasW - 24, 0);
@@ -2175,6 +2313,49 @@
 
         if (state.sick && state.stage !== 'ghost' && Math.floor(animTime * 2) % 2 === 0) {
           drawSprite(MINI_ICONS.skull, cx - Math.round(sCols * pixelSize * 0.58), cy - Math.round(sRows * pixelSize * 0.32), 3, false, night);
+        }
+
+        // v4.0 Star Catch Mini-Game real-time physics & pixel rendering
+        if (uiMode === 'catchGame' && catchGame) {
+          petX += (catchGame.targetX - petX) * 0.24;
+          catchGame.timeLeft -= dt;
+          catchGame.spawnAcc += dt;
+          if (catchGame.spawnAcc >= 0.62) {
+            catchGame.spawnAcc = 0;
+            catchGame.items.push({
+              x: 0.12 + Math.random() * 0.76,
+              y: 0.08,
+              vy: 0.34 + Math.random() * 0.16,
+              kind: Math.random() < 0.22 ? 'poop' : 'star'
+            });
+          }
+          for (let i = catchGame.items.length - 1; i >= 0; i--) {
+            const it = catchGame.items[i];
+            it.y += it.vy * dt;
+            const ix = Math.round(it.x * canvasW);
+            const iy = Math.round(it.y * canvasH);
+            drawSprite(it.kind === 'poop' ? SPRITES.poop : MINI_ICONS.star, ix, iy, it.kind === 'poop' ? 3 : 4, false, night);
+            if (Math.abs(ix - cx) < 28 && Math.abs(iy - cy) < 28) {
+              if (it.kind === 'star') {
+                catchGame.score += 1;
+                sfxHappy();
+                spawnParticle('sparkle', 2);
+              } else {
+                catchGame.score = Math.max(0, catchGame.score - 1);
+                sfxAlert();
+              }
+              catchGame.items.splice(i, 1);
+              continue;
+            }
+            if (it.y > 0.86) catchGame.items.splice(i, 1);
+          }
+          const scoreHud = document.getElementById('catchScoreHud');
+          const timeHud = document.getElementById('catchTimeHud');
+          if (scoreHud) scoreHud.textContent = `ดาว: ${catchGame.score}`;
+          if (timeHud) timeHud.textContent = `${Math.max(0, Math.ceil(catchGame.timeLeft))}s`;
+          if (catchGame.timeLeft <= 0) {
+            finishStarCatchGame();
+          }
         }
 
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -2280,7 +2461,13 @@
 
       // -------------------- Bindings --------------------
 
-      canvas.addEventListener('click', () => {
+      canvas.addEventListener('click', (ev) => {
+        if (uiMode === 'catchGame' && catchGame) {
+          const rect = canvas.getBoundingClientRect();
+          const relX = (ev.clientX - rect.left) / Math.max(1, rect.width);
+          moveCatchPet(relX < 0.5 ? -0.28 : 0.28);
+          return;
+        }
         if (state.stage === 'egg') { warmEgg(); return; }
         if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนเพื่อฟักไข่ใบใหม่'); return; }
         const now = performance.now();
@@ -2296,7 +2483,8 @@
         triggerActionAnim('hop', 900);
         spawnParticle('heart', 2);
         sfxHappy();
-        setToast(`ลูบหัว ${state.name} แล้ว (+2 ความสุข)`);
+        addBondXp(2);
+        setToast(`ลูบหัว ${state.name} แล้ว (+2 สุข • Lv.${getBondLevel()})`);
         saveState();
         renderUI(uiMode === 'feedMenu' || uiMode === 'game');
       });
