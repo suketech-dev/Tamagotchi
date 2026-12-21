@@ -33,6 +33,7 @@
       --btn-face-bot: #dcd2c4;
       --btn-ring: #b9ab99;
       --dock-bg: rgba(255, 253, 250, 0.88);
+      --item-bg: rgba(255, 255, 255, 0.55);
     }
 
     body[data-theme="sage"] {
@@ -51,6 +52,7 @@
       --btn-face-bot: #c9d9c4;
       --btn-ring: #9ab394;
       --dock-bg: rgba(246, 250, 244, 0.9);
+      --item-bg: rgba(255, 255, 255, 0.55);
     }
 
     body[data-theme="graphite"] {
@@ -71,6 +73,7 @@
       --btn-face-bot: #262930;
       --btn-ring: #121317;
       --dock-bg: rgba(34, 37, 43, 0.92);
+      --item-bg: rgba(255, 255, 255, 0.06);
     }
 
     * {
@@ -371,9 +374,9 @@
     <div class="flex items-center gap-1.5 shrink-0">
       <!-- Theme dots -->
       <div class="top-pill px-1.5 py-1 flex items-center gap-1" role="group" aria-label="เลือกธีมเครื่อง">
-        <button id="themeAlabaster" type="button" data-theme-btn="alabaster" class="w-3.5 h-3.5 rounded-full bg-[#e6dfd4] ring-2 ring-[#d96b4e] transition" aria-label="ธีมครีมอบอุ่น"></button>
-        <button id="themeSage" type="button" data-theme-btn="sage" class="w-3.5 h-3.5 rounded-full bg-[#b9d2b2] transition" aria-label="ธีมเขียวเสจ"></button>
-        <button id="themeGraphite" type="button" data-theme-btn="graphite" class="w-3.5 h-3.5 rounded-full bg-[#2b2e35] transition" aria-label="ธีมกราไฟต์มืด"></button>
+        <button id="themeAlabaster" type="button" data-theme-btn="alabaster" class="w-4 h-4 rounded-full bg-[#e6dfd4] ring-2 ring-[#d96b4e] transition" aria-label="ธีมครีมอบอุ่น"></button>
+        <button id="themeSage" type="button" data-theme-btn="sage" class="w-4 h-4 rounded-full bg-[#b9d2b2] transition" aria-label="ธีมเขียวเสจ"></button>
+        <button id="themeGraphite" type="button" data-theme-btn="graphite" class="w-4 h-4 rounded-full bg-[#2b2e35] transition" aria-label="ธีมกราไฟต์มืด"></button>
       </div>
       <button id="shopBtn" type="button" class="top-pill top-icon px-2 h-7 flex items-center gap-1 text-[10px] font-bold" aria-label="เปิดร้านค้า"><i data-lucide="shopping-bag"></i><span id="coinTopText" class="tabular-nums">30</span></button>
       <button id="speedBtn" type="button" class="top-pill px-2 py-1 text-[10px] font-bold" aria-label="ปรับความเร็วเวลา">1x</button>
@@ -503,21 +506,21 @@
           <button id="btnA" type="button" class="hw-btn" aria-label="ปุ่ม A เลือกเมนู">
             <span class="pixel-font text-xs font-bold">A</span>
           </button>
-          <span class="text-[9px] font-semibold" style="color: var(--text-muted);">เลือก</span>
+          <span class="text-[10px] font-semibold" style="color: var(--text-muted);">เลือก</span>
         </div>
 
         <div class="flex flex-col items-center gap-1 -translate-y-1">
           <button id="btnB" type="button" class="hw-btn hw-btn-primary" aria-label="ปุ่ม B ยืนยัน">
             <span class="pixel-font text-sm font-bold">B</span>
           </button>
-          <span class="text-[9px] font-semibold" style="color: var(--accent);">ตกลง</span>
+          <span class="text-[10px] font-semibold" style="color: var(--accent);">ตกลง</span>
         </div>
 
         <div class="flex flex-col items-center gap-1">
           <button id="btnC" type="button" class="hw-btn" aria-label="ปุ่ม C ยกเลิก">
             <span class="pixel-font text-xs font-bold">C</span>
           </button>
-          <span class="text-[9px] font-semibold" style="color: var(--text-muted);">กลับ</span>
+          <span class="text-[10px] font-semibold" style="color: var(--text-muted);">กลับ</span>
         </div>
       </div>
     </div>
@@ -652,6 +655,7 @@
       let actionAnim = null;
       let particles = [];
       let gameState = null;
+      let gameTimerId = null;
       let petX = 0;
       let petDir = 1;
       let animTime = 0;
@@ -739,6 +743,22 @@
         playTone(440, 0.1, 'triangle', 0.055, 0);
         playTone(349, 0.12, 'triangle', 0.055, 0.11);
         playTone(261, 0.2, 'triangle', 0.055, 0.24);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function clearGameTimer() {
+        if (gameTimerId) {
+          clearTimeout(gameTimerId);
+          gameTimerId = null;
+        }
       }
 
       function clamp(v, min = 0, max = 100) {
@@ -1085,7 +1105,7 @@
         }
 
         saveState();
-        renderUI();
+        renderUI(uiMode === 'feedMenu' || uiMode === 'game');
       }
 
       function startSimLoop() {
@@ -1187,6 +1207,7 @@
         if (state.stage === 'egg') { warmEgg(); return; }
         if (!state.lightsOn) { setToast('เปิดไฟก่อนเล่นเกมนะ'); sfxAlert(); return; }
         if (state.energy < 10) { setToast(`${state.name} ง่วงเกินไป ปิดไฟนอนก่อนนะ`); sfxAlert(); return; }
+        clearGameTimer();
         uiMode = 'game';
         gameState = { round: 1, maxRounds: 5, score: 0, phase: 'pick', petDir: null, lastWin: null };
         sfxConfirm();
@@ -1207,7 +1228,9 @@
         else { sfxBack(); }
         renderUI();
 
-        setTimeout(() => {
+        clearGameTimer();
+        gameTimerId = setTimeout(() => {
+          gameTimerId = null;
           if (!gameState || uiMode !== 'game') return;
           if (gameState.round >= gameState.maxRounds) {
             const rewardHappy = 10 + gameState.score * 6;
@@ -1262,6 +1285,7 @@
 
       function handleBtnC() {
         if (uiMode !== 'home') {
+          clearGameTimer();
           uiMode = 'home';
           gameState = null;
           petX = 0;
@@ -1331,7 +1355,7 @@
           lcdOverlay.innerHTML = `
             <div class="bg-[#c8d5b3]/95 border-2 border-[#1e2a19] rounded-xl px-4 py-2.5 text-[#1e2a19] pixel-font shadow-sm w-[82%] text-left text-[11px] space-y-1">
               <div class="font-bold border-b border-[#1e2a19]/30 pb-1 flex justify-between">
-                <span>${state.name}</span><span>${ageMin}Y</span>
+                <span>${escapeHtml(state.name)}</span><span>${ageMin}Y</span>
               </div>
               <div class="flex justify-between"><span>HUNGER</span><span>${Math.round(state.hunger)}%</span></div>
               <div class="flex justify-between"><span>HAPPY</span><span>${Math.round(state.happy)}%</span></div>
@@ -1344,7 +1368,7 @@
         }
       }
 
-      function renderUI() {
+      function renderUI(skipOverlay = false) {
         document.body.dataset.theme = state.theme;
         document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
           const active = btn.dataset.themeBtn === state.theme;
@@ -1410,7 +1434,7 @@
           evoBar.style.width = '100%';
         }
 
-        renderOverlay();
+        if (!skipOverlay) renderOverlay();
       }
 
       // -------------------- Canvas --------------------
@@ -1539,7 +1563,7 @@
             btnStyle = 'background: rgba(0,0,0,0.08); color: var(--text-muted); opacity: 0.7;';
           }
           return `
-            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border" style="border-color: var(--body-border); background: rgba(255,255,255,0.45);">
+            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border" style="border-color: var(--body-border); background: var(--item-bg);">
               <div class="flex items-center gap-2.5 min-w-0">
                 <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
                   <i data-lucide="${item.icon}" class="w-4 h-4"></i>
@@ -1693,6 +1717,7 @@
         state = defaultState();
         state.theme = keptTheme;
         state.muted = keptMuted;
+        clearGameTimer();
         uiMode = 'home';
         gameState = null;
         particles = [];
@@ -1708,6 +1733,10 @@
         if (document.activeElement === petNameInput) return;
         if (!resetModal.classList.contains('hidden')) {
           if (e.key === 'Escape') resetModal.classList.add('hidden');
+          return;
+        }
+        if (!shopModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') shopModal.classList.add('hidden');
           return;
         }
         if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); handleBtnA(); }
