@@ -65,7 +65,7 @@ jobs:
           bg_xml = os.path.join(res_dir, "values/ic_launcher_background.xml")
           os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
           with open(bg_xml, "w", encoding="utf-8") as f:
-              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#f2f2f4</color>\n</resources>\n')
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#e9ebf0</color>\n</resources>\n')
           print("Custom Android launcher icons applied!")
           PYEOF
 

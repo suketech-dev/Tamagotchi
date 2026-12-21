@@ -1,8 +1,8 @@
 {
-  "version": "4.1.0",
+  "version": "4.1.1",
   "notes": [
-    "อัปเกรด Tech Stack หลักเป็น Capacitor 8 LTS (^8.7.1) รองรับ Android 16 (API 36)",
-    "อัปเกรด Runtime CI เป็น Node 22 LTS + Temurin JDK 21 + Python 3.12 และ Lucide 1.94.0",
-    "เพิ่ม Security Headers และ Cache ระยะยาวสำหรับไอคอนใน vercel.json"
+    "แก้บั๊กไม่ให้หน้าจอมินิเกม \"รับดาวตก\" กระพริบรีเฟรชทุก 1 วินาทีระหว่างเล่น",
+    "ซิงก์สี theme-color และพื้นหลังไอคอน Android (#e9ebf0) ให้ตรงกับธีม Optical Liquid Glass",
+    "เพิ่มรองรับปุ่มลูกศรซ้าย-ขวาในมินิเกม, aria-label บนจอ LCD และ Auto-Focus เมื่อเปิดโมดอล"
   ]
 }
