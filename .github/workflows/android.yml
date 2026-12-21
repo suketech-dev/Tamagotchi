@@ -5,13 +5,16 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -19,6 +22,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
       - name: Install dependencies
         run: npm install
@@ -30,12 +37,54 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Apply custom Tamagotchi launcher icons
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - << 'PYEOF'
+          import os
+          from PIL import Image
+
+          icon = Image.open("assets/icon.png").convert("RGBA")
+          fg = Image.open("assets/icon-foreground.png").convert("RGBA")
+          res_dir = "android/app/src/main/res"
+
+          sizes = {
+              "mipmap-mdpi": (48, 108),
+              "mipmap-hdpi": (72, 162),
+              "mipmap-xhdpi": (96, 216),
+              "mipmap-xxhdpi": (144, 324),
+              "mipmap-xxxhdpi": (192, 432),
+          }
+          for folder, (legacy_sz, fg_sz) in sizes.items():
+              out_dir = os.path.join(res_dir, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              icon.resize((legacy_sz, legacy_sz), Image.Resampling.LANCZOS).save(os.path.join(out_dir, "ic_launcher.png"))
+              icon.resize((legacy_sz, legacy_sz), Image.Resampling.LANCZOS).save(os.path.join(out_dir, "ic_launcher_round.png"))
+              fg.resize((fg_sz, fg_sz), Image.Resampling.LANCZOS).save(os.path.join(out_dir, "ic_launcher_foreground.png"))
+
+          bg_xml = os.path.join(res_dir, "values/ic_launcher_background.xml")
+          os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
+          with open(bg_xml, "w", encoding="utf-8") as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#f2f2f4</color>\n</resources>\n')
+          print("Custom Android launcher icons applied!")
+          PYEOF
+
       - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug
+
+      - name: Prepare Tamagotchi.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Tamagotchi.apk
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: tamagotchi-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Tamagotchi.apk
+
+      - name: Publish APK Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Tamagotchi Latest APK
+          files: Tamagotchi.apk

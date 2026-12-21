@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f2f2f4" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <title>ทามาก็อตจิ • Pocket Console</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -323,7 +325,7 @@
           </span>
         </div>
         <div class="flex items-center gap-1.5 text-[10px] font-semibold" style="color: var(--text-muted);">
-          <button id="versionBadge" type="button" class="px-1.5 py-0.5 rounded-full tabular-nums text-[9px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v2.8.1</button>
+          <button id="versionBadge" type="button" class="px-1.5 py-0.5 rounded-full tabular-nums text-[9px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v2.8.2</button>
           <span id="careScoreValue">100%</span>
           <div class="speaker-grille" aria-hidden="true">
             <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -521,7 +523,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[10px] font-medium tabular-nums transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v2.8.1</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[10px] font-medium tabular-nums transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v2.8.2</button>
         <button id="checkUpdateBtn" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -539,7 +541,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v2.8.1</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v2.8.2</span>
       </div>
       <div class="rounded-2xl p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[10px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -556,12 +558,12 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '2.8.1';
+      const APP_VERSION = '2.8.2';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'เปิดโหมดบังคับอัปเดต (Force Update) เมื่อพบแพตช์ใหม่',
-        'ซ่อนปุ่มไว้ทีหลังและล็อกการแตะ/คีย์บอร์ดจนกว่าจะกดอัปเดตแพตช์',
-        'หน้าต่างดูบันทึกแพตช์เดิมยังปิดด้วยปุ่มรับทราบได้ตามปกติ'
+        'อัปเดตไอคอนแอป Android & PWA เป็น Mametchi พื้น #f2f2f4 แทนโลโก้ Capacitor เดิม',
+        'เพิ่ม favicon และ apple-touch-icon ความละเอียดสูง',
+        'สร้างไอคอนทุกขนาด mipmap อัตโนมัติใน GitHub Actions'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
