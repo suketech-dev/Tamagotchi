@@ -2,6 +2,10 @@
   "appId": "com.pocket.tamagotchi",
   "appName": "Tamagotchi",
   "webDir": "www",
+  "server": {
+    "url": "https://<YOUR-VERCEL-URL>.vercel.app",
+    "cleartext": false
+  },
   "android": {
     "allowMixedContent": false
   }
