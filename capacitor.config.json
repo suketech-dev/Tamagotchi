@@ -2,9 +2,7 @@
   "appId": "com.pocket.tamagotchi",
   "appName": "Tamagotchi",
   "webDir": "www",
-  "backgroundColor": "#f7f3ed",
   "android": {
-    "backgroundColor": "#f7f3ed",
     "allowMixedContent": false
   }
 }
