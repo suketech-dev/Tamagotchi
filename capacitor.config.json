@@ -3,7 +3,7 @@
   "appName": "Tamagotchi",
   "webDir": "www",
   "server": {
-    "url": "https://<YOUR-VERCEL-URL>.vercel.app",
+    "url": "https://tamagotchi-ten-iota.vercel.app",
     "cleartext": false
   },
   "android": {
