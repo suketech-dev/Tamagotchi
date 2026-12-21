@@ -388,24 +388,29 @@
     }
 
     .pad-btn.needs-attention {
+      overflow: visible;
       border-color: rgba(255, 114, 159, 0.72);
-      box-shadow: 0 0 0 2px rgba(255, 114, 159, 0.22), var(--btn-shadow);
+      box-shadow: 0 0 0 2px rgba(255, 114, 159, 0.22), var(--pill-shadow);
       animation: padPulse 1.6s ease-in-out infinite;
     }
     .pad-btn.needs-attention::after {
       content: "";
       position: absolute;
-      top: 6px;
-      right: 7px;
-      width: 7px;
-      height: 7px;
+      top: 2px;
+      right: 11px;
+      width: 9px;
+      height: 9px;
       border-radius: 999px;
       background: #ff5d8f;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.96), 0 2px 6px rgba(255, 93, 143, 0.45);
+      pointer-events: none;
+    }
+    body[data-theme="graphite"] .pad-btn.needs-attention::after {
+      box-shadow: 0 0 0 2px rgba(24, 24, 34, 0.95), 0 2px 6px rgba(255, 93, 143, 0.55);
     }
     @keyframes padPulse {
-      0%, 100% { transform: translateY(0); box-shadow: 0 0 0 2px rgba(255, 114, 159, 0.20), var(--btn-shadow); }
-      50% { transform: translateY(-1px); box-shadow: 0 0 0 4px rgba(255, 114, 159, 0.34), var(--btn-shadow); }
+      0%, 100% { transform: translateY(0); box-shadow: 0 0 0 2px rgba(255, 114, 159, 0.20), var(--pill-shadow); }
+      50% { transform: translateY(-1px); box-shadow: 0 0 0 4px rgba(255, 114, 159, 0.34), var(--pill-shadow); }
     }
     #toastBar.is-urgent {
       color: #d9487b !important;
@@ -632,7 +637,7 @@
     <div class="flex flex-col items-center gap-1 text-center">
       <div class="flex items-center gap-2">
         <span class="text-[20px] font-bold tracking-tight" style="color: var(--text-main);">Pocket Pet</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v5.3.1</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v5.3.2</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกเจ้าตัวน้อย</span>
@@ -691,7 +696,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v5.3.1</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v5.3.2</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -932,7 +937,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v5.3.1</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v5.3.2</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -950,7 +955,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v5.3.1</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v5.3.2</span>
       </div>
       <div class="rounded-2xl p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -967,7 +972,7 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '5.3.1';
+      const APP_VERSION = '5.3.2';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
         'รีดีไซน์ใหม่สไตล์ Cute & Minimal: โทนพาสเทลนมสด (Milky Cloud / Matcha Milk / Starry Night)',
