@@ -1,4 +1,4 @@
-# Tamagotchi • Pocket Console (v5.0.1)
+# Tamagotchi • Pocket Console (v5.1.0)
 
 **Apple HIG Optical Liquid Glass** virtual pet web & Android app powered by **Capacitor 8 (Android 16 / API 36) + Vercel Instant OTA + GitHub Actions**.
 
@@ -30,13 +30,13 @@
 │   ├── icon.png                 # 1024×1024 master launcher icon
 │   └── icon-foreground.png      # Android adaptive icon foreground
 ├── www/
-│   ├── index.html               # Single-file Pocket Console app (v5.0.1)
+│   ├── index.html               # Single-file Pocket Console app (v5.1.0)
 │   ├── manifest.json            # Fullscreen PWA manifest (#f7f4f8)
-│   ├── version.json             # Single source of truth for OTA & APK version (5.0.1)
+│   ├── version.json             # Single source of truth for OTA & APK version (5.1.0)
 │   ├── icon-192.png
 │   ├── icon-512.png
 │   └── apple-touch-icon.png
-├── package.json                 # v5.0.1
+├── package.json                 # v5.1.0
 ├── capacitor.config.json        # Capacitor 8 (Android 16 / API 36) Instant OTA config (#f7f4f8)
 ├── vercel.json                  # no-cache rules for Instant OTA
 └── .github/workflows/android.yml
