@@ -1,4 +1,4 @@
-# Tamagotchi • Pocket Console (v5.3.2)
+# Tamagotchi • Pocket Console (v6.0.0)
 
 **Apple HIG Optical Liquid Glass** virtual pet web & Android app powered by **Capacitor 8 (Android 16 / API 36) + Vercel Instant OTA + GitHub Actions**.
 
@@ -30,13 +30,13 @@
 │   ├── icon.png                 # 1024×1024 master launcher icon
 │   └── icon-foreground.png      # Android adaptive icon foreground
 ├── www/
-│   ├── index.html               # Single-file Pocket Console app (v5.3.2)
+│   ├── index.html               # Single-file Pocket Console app (v6.0.0)
 │   ├── manifest.json            # Fullscreen PWA manifest (#f7f4f8)
-│   ├── version.json             # Single source of truth for OTA & APK version (5.3.2)
+│   ├── version.json             # Single source of truth for OTA & APK version (6.0.0)
 │   ├── icon-192.png
 │   ├── icon-512.png
 │   └── apple-touch-icon.png
-├── package.json                 # v5.3.2
+├── package.json                 # v6.0.0
 ├── capacitor.config.json        # Capacitor 8 (Android 16 / API 36) Instant OTA config (#f7f4f8)
 ├── vercel.json                  # no-cache rules for Instant OTA
 └── .github/workflows/android.yml
@@ -48,3 +48,16 @@
 2. Commit and push to `main`:
    - **Vercel** deploys instantly → installed apps trigger **Force Update**.
    - **GitHub Actions** automatically syncs Android `versionName` & `versionCode` (`MAJOR*10000 + MINOR*100 + PATCH`), applies custom icons & immersive fullscreen, and publishes `Tamagotchi.apk`.
+
+## Signed Release APK & Google Play AAB (Production)
+GitHub Actions รองรับการบิลด์ `Tamagotchi.apk` (Signed Release) และ `Tamagotchi.aab` อัตโนมัติเมื่อเพิ่ม Repository Secrets 4 ค่า:
+1. สร้าง Keystore 1 ครั้ง:
+   ```bash
+   keytool -genkey -v -keystore release.keystore -alias tamagotchi -keyalg RSA -keysize 2048 -validity 10000
+   base64 -w 0 release.keystore > keystore.b64
+   ```
+2. เพิ่มใน **GitHub Repo → Settings → Secrets and variables → Actions**:
+   - `ANDROID_KEYSTORE_BASE64` (เนื้อหาจาก `keystore.b64`)
+   - `ANDROID_KEYSTORE_PASSWORD`
+   - `ANDROID_KEY_ALIAS` (`tamagotchi`)
+   - `ANDROID_KEY_PASSWORD`

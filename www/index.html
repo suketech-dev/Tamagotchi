@@ -637,7 +637,7 @@
     <div class="flex flex-col items-center gap-1 text-center">
       <div class="flex items-center gap-2">
         <span class="text-[20px] font-bold tracking-tight" style="color: var(--text-main);">Pocket Pet</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v5.3.2</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v6.0.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกเจ้าตัวน้อย</span>
@@ -696,7 +696,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v5.3.2</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v6.0.0</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -937,7 +937,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v5.3.2</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v6.0.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -955,7 +955,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v5.3.2</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v6.0.0</span>
       </div>
       <div class="rounded-2xl p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -972,7 +972,7 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '5.3.2';
+      const APP_VERSION = '6.0.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
         'รีดีไซน์ใหม่สไตล์ Cute & Minimal: โทนพาสเทลนมสด (Milky Cloud / Matcha Milk / Starry Night)',
@@ -1331,6 +1331,36 @@
         if (state.alertLog.length > 12) state.alertLog.length = 12;
       }
 
+      function getNativeLocalNotif() {
+        return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications
+          ? window.Capacitor.Plugins.LocalNotifications
+          : null;
+      }
+
+      const BG_REMINDER_ID = 9001;
+      let nativeNotifSeq = 100;
+
+      function scheduleBackgroundReminder() {
+        const nativeNotif = getNativeLocalNotif();
+        if (!nativeNotif || !state.notificationsEnabled) return;
+        if (state.stage === 'egg' || state.stage === 'ghost') return;
+        const delayMs = state.careMode === 'normal' ? 30 * 60 * 1000 : 15 * 60 * 1000;
+        nativeNotif.schedule({
+          notifications: [{
+            id: BG_REMINDER_ID,
+            title: `${state.name} คิดถึงแล้ว!`,
+            body: 'แวะกลับมาเช็กอาหาร ความสะอาด และความสุขของน้องหน่อยนะ',
+            schedule: { at: new Date(Date.now() + delayMs) }
+          }]
+        }).catch(() => {});
+      }
+
+      function cancelBackgroundReminder() {
+        const nativeNotif = getNativeLocalNotif();
+        if (!nativeNotif) return;
+        nativeNotif.cancel({ notifications: [{ id: BG_REMINDER_ID }] }).catch(() => {});
+      }
+
       function sendCareNotification(type, title, body, level = 'urgent') {
         pushAlertLog(body, level);
         const now = Date.now();
@@ -1340,6 +1370,20 @@
         }
         if (!state.notificationsEnabled) return;
         if (now - (lastNotifSent[type] || 0) < 60000) return;
+        const nativeNotif = getNativeLocalNotif();
+        if (nativeNotif) {
+          lastNotifSent[type] = now;
+          nativeNotifSeq = (nativeNotifSeq % 900) + 100;
+          nativeNotif.schedule({
+            notifications: [{
+              id: nativeNotifSeq,
+              title,
+              body,
+              schedule: { at: new Date(Date.now() + 800) }
+            }]
+          }).catch(() => {});
+          return;
+        }
         if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
           try {
             lastNotifSent[type] = now;
@@ -1387,8 +1431,26 @@
       }
 
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) document.title = BASE_DOC_TITLE;
+        if (document.hidden) {
+          scheduleBackgroundReminder();
+        } else {
+          document.title = BASE_DOC_TITLE;
+          cancelBackgroundReminder();
+        }
       });
+
+      window.addEventListener('offline', () => {
+        setToast('กำลังใช้งานโหมดออฟไลน์ (เซฟเกมเก็บไว้ในเครื่อง)');
+      });
+      window.addEventListener('online', () => {
+        setToast('กลับมาออนไลน์แล้ว!');
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
 
       function spawnParticle(symbol, count = 3) {
         for (let i = 0; i < count; i++) {
@@ -2901,7 +2963,35 @@
         sfxClick();
         if (state.notificationsEnabled) {
           state.notificationsEnabled = false;
+          cancelBackgroundReminder();
           setToast('ปิดการแจ้งเตือนระบบแล้ว');
+          saveState();
+          renderUI();
+          return;
+        }
+        const nativeNotif = getNativeLocalNotif();
+        if (nativeNotif) {
+          try {
+            const res = await nativeNotif.requestPermissions();
+            const granted = res && res.display === 'granted';
+            state.notificationsEnabled = granted;
+            if (granted) {
+              setToast('เปิดการแจ้งเตือนบนเครื่อง Android แล้ว!');
+              nativeNotif.schedule({
+                notifications: [{
+                  id: 9000,
+                  title: 'Tamagotchi Pocket',
+                  body: `เปิดแจ้งเตือนดูแล ${state.name} เรียบร้อยแล้ว!`,
+                  schedule: { at: new Date(Date.now() + 800) }
+                }]
+              }).catch(() => {});
+            } else {
+              setToast('ไม่ได้รับสิทธิ์แจ้งเตือน Android (เปิดได้ใน Settings แอป)');
+            }
+          } catch {
+            state.notificationsEnabled = true;
+            setToast('เปิดการแจ้งเตือนในแอปแล้ว');
+          }
           saveState();
           renderUI();
           return;

@@ -128,6 +128,20 @@ jobs:
               print("Patched fullscreen MainActivity:", jf)
           PYEOF
 
+      - name: Enable Android 13+ Notification Permission
+        run: |
+          python3 - << 'PYEOF'
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r", encoding="utf-8") as f:
+              xml = f.read()
+          perm = '<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />'
+          if perm not in xml:
+              xml = xml.replace("<application", f"    {perm}\n\n    <application", 1)
+              with open(manifest_path, "w", encoding="utf-8") as f:
+                  f.write(xml)
+              print("Injected POST_NOTIFICATIONS into AndroidManifest.xml")
+          PYEOF
+
       - name: Sync Android versionName & versionCode from www/version.json
         run: |
           python3 - << 'PYEOF'
@@ -150,22 +164,76 @@ jobs:
           print(f"Synced Android build.gradle -> versionName={ver}, versionCode={ver_code}")
           PYEOF
 
-      - name: Build Debug APK
+      - name: Configure Signed Release Keystore (if secrets provided)
+        id: signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ] && [ -n "$ANDROID_KEYSTORE_PASSWORD" ] && [ -n "$ANDROID_KEY_ALIAS" ] && [ -n "$ANDROID_KEY_PASSWORD" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+            python3 - << 'PYEOF'
+          gradle_path = "android/app/build.gradle"
+          with open(gradle_path, "r", encoding="utf-8") as f:
+              g = f.read()
+          if "signingConfigs {" not in g:
+              sign_block = '''    signingConfigs {
+              release {
+                  storeFile file("release.keystore")
+                  storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                  keyAlias System.getenv("ANDROID_KEY_ALIAS")
+                  keyPassword System.getenv("ANDROID_KEY_PASSWORD")
+              }
+          }
+          buildTypes {'''
+              g = g.replace("    buildTypes {", sign_block, 1)
+              g = g.replace("        release {", "        release {
+            signingConfig signingConfigs.release", 1)
+              with open(gradle_path, "w", encoding="utf-8") as f:
+                  f.write(g)
+          print("Configured signed release build in build.gradle")
+          PYEOF
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Keystore secrets not set; building unsigned debug APK fallback."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build Signed Release APK & AAB
+        if: steps.signing.outputs.signed == 'true'
         working-directory: android
-        run: ./gradlew assembleDebug
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          ./gradlew assembleRelease bundleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../Tamagotchi.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../Tamagotchi.aab
 
-      - name: Prepare Tamagotchi.apk
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Tamagotchi.apk
+      - name: Build Debug APK (Fallback)
+        if: steps.signing.outputs.signed != 'true'
+        working-directory: android
+        run: |
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../Tamagotchi.apk
 
-      - name: Upload APK Artifact
+      - name: Upload Build Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: tamagotchi-debug-apk
-          path: Tamagotchi.apk
+          name: tamagotchi-android-build
+          path: |
+            Tamagotchi.apk
+            Tamagotchi.aab
+          if-no-files-found: ignore
 
-      - name: Publish APK Release
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Tamagotchi Latest APK
-          files: Tamagotchi.apk
+          name: Tamagotchi Latest Release
+          files: |
+            Tamagotchi.apk
+            Tamagotchi.aab

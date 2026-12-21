@@ -1,7 +1,8 @@
 {
-  "version": "5.3.2",
+  "version": "6.0.0",
   "notes": [
-    "แก้ไขจุดแจ้งเตือนสีชมพูบนปุ่มแคปซูลไม่ให้โดนขอบโค้งตัด (overflow: visible + จัดตำแหน่งบนไหล่ปุ่มให้กลมสวยทุกปุ่ม)",
-    "แก้เงาปุ่มขณะกระพริบเตือนให้ใช้ var(--pill-shadow) ให้เงาแก้วคงที่สวยงาม"
+    "อัปเกรดระดับ Production: เพิ่ม Offline Service Worker (sw.js) แคชไฟล์หลักและไอคอนให้เปิดเล่นออฟไลน์ได้ พร้อมแจ้งสถานะออนไลน์/ออฟไลน์",
+    "รองรับ Native Android Local Notifications (@capacitor/local-notifications + สิทธิ์ POST_NOTIFICATIONS) พร้อมตั้งแจ้งเตือนพื้นหลังอัตโนมัติเมื่อพับแอป",
+    "อัปเกรด GitHub Actions CI ให้รองรับการ Sign Release APK + Google Play AAB อัตโนมัติเมื่อใส่ Keystore Secrets (มี Fallback เป็น Debug APK)"
   ]
 }
