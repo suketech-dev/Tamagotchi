@@ -259,6 +259,68 @@
       background: var(--text-main);
     }
 
+    /* Single Unified Control Pad inside Console */
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pad-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 54px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, var(--btn-face-top) 0%, var(--btn-face-bot) 100%);
+      border: 1.5px solid var(--btn-ring);
+      box-shadow:
+        0 4px 0 var(--btn-ring),
+        0 7px 12px rgba(0, 0, 0, 0.14),
+        inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+    }
+
+    .pad-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.2;
+      color: var(--accent);
+    }
+
+    .pad-btn-primary {
+      background: linear-gradient(160deg, var(--accent) 0%, var(--accent) 100%);
+      border-color: rgba(0, 0, 0, 0.22);
+      box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.28),
+        0 7px 14px rgba(0, 0, 0, 0.18),
+        inset 0 1px 3px rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    .pad-btn-primary svg {
+      color: #fff;
+    }
+
+    .pad-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 var(--btn-ring),
+        0 3px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    .pad-btn-primary:active {
+      box-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.28),
+        0 3px 6px rgba(0, 0, 0, 0.16);
+    }
+
     /* Bottom Dock */
     .action-dock {
       background: var(--dock-bg);
@@ -352,7 +414,7 @@
 </head>
 <body data-theme="alabaster">
   <!-- Slim Top Bar -->
-  <header class="w-full max-w-[400px] flex items-center justify-between gap-2 shrink-0">
+  <header class="w-full max-w-[440px] flex items-center justify-between gap-2 shrink-0">
     <div class="top-pill px-2.5 py-1 flex items-center gap-2 min-w-0">
       <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent);"></span>
       <input
@@ -386,8 +448,8 @@
   </header>
 
   <!-- Main Handheld Console -->
-  <main class="w-full max-w-[400px] flex-1 min-h-0 flex items-center justify-center my-2">
-    <div class="console-chassis w-full px-4 pt-4 pb-5 flex flex-col gap-3">
+  <main class="w-full max-w-[440px] flex-1 min-h-0 flex flex-col pt-2">
+    <div class="console-chassis w-full flex-1 min-h-0 px-3.5 pt-3.5 pb-4 flex flex-col gap-3">
       <!-- Console Brand Strip -->
       <div class="flex items-center justify-between px-1">
         <div class="flex items-center gap-2">
@@ -405,20 +467,10 @@
       </div>
 
       <!-- Glass Bezel + LCD Screen -->
-      <div class="screen-bezel">
-        <div id="lcdWrap" class="lcd-viewport w-full">
-          <!-- Top LCD Menu Icons -->
-          <div class="lcd-icon-row relative z-10" role="toolbar" aria-label="เมนูคำสั่งบนหน้าจอ">
-            <button type="button" class="lcd-icon-btn active" data-menu="0" aria-label="ให้อาหาร"><i data-lucide="utensils"></i></button>
-            <button type="button" class="lcd-icon-btn" data-menu="1" aria-label="เปิดหรือปิดไฟ"><i data-lucide="lightbulb"></i></button>
-            <button type="button" class="lcd-icon-btn" data-menu="2" aria-label="เล่นมินิเกม"><i data-lucide="gamepad-2"></i></button>
-            <button type="button" class="lcd-icon-btn" data-menu="3" aria-label="ให้ยา"><i data-lucide="pill"></i></button>
-            <button type="button" class="lcd-icon-btn" data-menu="4" aria-label="ทำความสะอาด"><i data-lucide="bath"></i></button>
-            <button type="button" class="lcd-icon-btn" data-menu="5" aria-label="ดูสถานะ"><i data-lucide="bar-chart-3"></i></button>
-          </div>
-
+      <div class="screen-bezel flex-1 min-h-0 flex flex-col">
+        <div id="lcdWrap" class="lcd-viewport w-full flex-1 min-h-0 flex flex-col">
           <!-- LCD Canvas Viewport -->
-          <div class="relative w-full aspect-[4/3]">
+          <div class="relative w-full flex-1 min-h-[180px]">
             <canvas id="petCanvas"></canvas>
             <div class="lcd-grid"></div>
             <div id="lcdOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-2 text-center"></div>
@@ -496,63 +548,39 @@
 
       <!-- Inline Console Toast -->
       <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-[11px]" style="background: rgba(0, 0, 0, 0.055); color: var(--text-main);">
-        <span class="flex items-center gap-1.5 min-w-0"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0 opacity-70"></i><span id="toastMessage" class="truncate">แตะไข่หรือกด B เพื่อช่วยฟักตัว</span></span>
+        <span class="flex items-center gap-1.5 min-w-0"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0 opacity-70"></i><span id="toastMessage" class="truncate">แตะไข่บนหน้าจอเพื่อช่วยฟักตัว</span></span>
         <span id="toastTime" class="text-[9px] shrink-0" style="color: var(--text-muted);"></span>
       </div>
 
-      <!-- Tactile Hardware Buttons A / B / C -->
-      <div class="flex items-center justify-center gap-7 pt-1 pb-0.5">
-        <div class="flex flex-col items-center gap-1">
-          <button id="btnA" type="button" class="hw-btn" aria-label="ปุ่ม A เลือกเมนู">
-            <span class="pixel-font text-xs font-bold">A</span>
-          </button>
-          <span class="text-[10px] font-semibold" style="color: var(--text-muted);">เลือก</span>
-        </div>
-
-        <div class="flex flex-col items-center gap-1 -translate-y-1">
-          <button id="btnB" type="button" class="hw-btn hw-btn-primary" aria-label="ปุ่ม B ยืนยัน">
-            <span class="pixel-font text-sm font-bold">B</span>
-          </button>
-          <span class="text-[10px] font-semibold" style="color: var(--accent);">ตกลง</span>
-        </div>
-
-        <div class="flex flex-col items-center gap-1">
-          <button id="btnC" type="button" class="hw-btn" aria-label="ปุ่ม C ยกเลิก">
-            <span class="pixel-font text-xs font-bold">C</span>
-          </button>
-          <span class="text-[10px] font-semibold" style="color: var(--text-muted);">กลับ</span>
-        </div>
+      <!-- Single Unified Control Pad -->
+      <div class="pad-grid pt-1" role="toolbar" aria-label="ปุ่มควบคุมหลัก">
+        <button id="qaMeal" type="button" class="pad-btn">
+          <i data-lucide="utensils"></i>
+          <span>ข้าว</span>
+        </button>
+        <button id="qaSnack" type="button" class="pad-btn">
+          <i data-lucide="cake-slice"></i>
+          <span>ขนม</span>
+        </button>
+        <button id="qaPlay" type="button" class="pad-btn pad-btn-primary">
+          <i data-lucide="gamepad-2"></i>
+          <span>เกม</span>
+        </button>
+        <button id="qaClean" type="button" class="pad-btn">
+          <i data-lucide="bath"></i>
+          <span>อาบน้ำ</span>
+        </button>
+        <button id="qaLights" type="button" class="pad-btn">
+          <i data-lucide="lightbulb"></i>
+          <span>ไฟ</span>
+        </button>
+        <button id="qaMed" type="button" class="pad-btn">
+          <i data-lucide="pill"></i>
+          <span>ยา</span>
+        </button>
       </div>
     </div>
   </main>
-
-  <!-- Bottom Floating Action Dock -->
-  <nav class="action-dock w-full max-w-[400px] grid grid-cols-6 gap-1 p-1.5 shrink-0" aria-label="ปุ่มดูแลด่วน">
-    <button id="qaMeal" type="button" class="dock-btn">
-      <i data-lucide="utensils"></i>
-      <span>ข้าว</span>
-    </button>
-    <button id="qaSnack" type="button" class="dock-btn">
-      <i data-lucide="cake-slice"></i>
-      <span>ขนม</span>
-    </button>
-    <button id="qaPlay" type="button" class="dock-btn">
-      <i data-lucide="gamepad-2"></i>
-      <span>เกม</span>
-    </button>
-    <button id="qaClean" type="button" class="dock-btn">
-      <i data-lucide="bath"></i>
-      <span>อาบ</span>
-    </button>
-    <button id="qaLights" type="button" class="dock-btn">
-      <i data-lucide="lightbulb"></i>
-      <span>ไฟ</span>
-    </button>
-    <button id="qaMed" type="button" class="dock-btn">
-      <i data-lucide="pill"></i>
-      <span>ยา</span>
-    </button>
-  </nav>
 
   <!-- In-page Reset Confirmation Modal -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
@@ -1337,12 +1365,12 @@
           const status = gameState.phase === 'pick' ? 'ทายทางกระโดด!' : gameState.lastWin ? 'ถูก!' : 'ผิดจ้า~';
           lcdOverlay.innerHTML = `
             <div class="mt-auto w-full bg-[#1e2a19]/90 text-[#c8d5b3] rounded-lg px-2 py-1.5 pixel-font text-[10px] flex items-center justify-between gap-2">
-              <button type="button" id="ovLeft" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">← A</button>
+              <button type="button" id="ovLeft" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">← ซ้าย</button>
               <div class="leading-tight text-center">
                 <div>R${gameState.round}/${gameState.maxRounds} • ${gameState.score}pt</div>
                 <div class="text-[9px]">${status}</div>
               </div>
-              <button type="button" id="ovRight" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">B →</button>
+              <button type="button" id="ovRight" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">ขวา →</button>
             </div>
           `;
           document.getElementById('ovLeft')?.addEventListener('click', () => pickGameDirection('left'));
@@ -1660,9 +1688,6 @@
       });
 
       // -------------------- Bindings --------------------
-      document.getElementById('btnA').addEventListener('click', handleBtnA);
-      document.getElementById('btnB').addEventListener('click', handleBtnB);
-      document.getElementById('btnC').addEventListener('click', handleBtnC);
 
       canvas.addEventListener('click', () => { if (state.stage === 'egg') warmEgg(); });
 
