@@ -1,8 +1,8 @@
 {
-  "version": "2.8.2",
+  "version": "2.9.0",
   "notes": [
-    "อัปเดตไอคอนแอป Android & PWA เป็น Mametchi พื้น #f2f2f4 แทนโลโก้ Capacitor เดิม",
-    "เพิ่ม favicon และ apple-touch-icon ความละเอียดสูง",
-    "สร้างไอคอนทุกขนาด mipmap อัตโนมัติใน GitHub Actions"
+    "อัปเกรด UI เป็น Apple HIG + Liquid Glass (iOS 26/27 & macOS Tahoe)",
+    "ใช้ชุดสี Starter Tokens: #f5f5f7 / #0071e3 (สว่าง) และ #000000 / #2997ff (มืด)",
+    "มุมโค้งซ้อนชั้นแบบ Concentric (26px → 16px) ปุ่มแตะขนาด 44pt+ และแอนิเมชันสปริง"
   ]
 }
