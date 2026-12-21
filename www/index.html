@@ -13,67 +13,56 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Theme 1: Alabaster (Warm Matte Handheld) */
-      --bg-outer: #e7dfd4;
-      --bg-radial: #f7f3ec;
-      --body-top: #fbf8f3;
-      --body-bot: #e8e0d3;
-      --body-border: rgba(90, 74, 58, 0.14);
-      --body-shadow-in: rgba(90, 74, 58, 0.16);
-      --accent: #d96b4e;
-      --accent-soft: #f5ddd6;
-      --text-main: #2a241f;
-      --text-muted: #7b6f63;
-      --bezel: #22201e;
-      --lcd-bg: #c8d5b3;
-      --lcd-bg-night: #19241b;
-      --lcd-ink: #1e2a19;
-      --lcd-ink-night: #a9e68d;
-      --btn-face-top: #fefcf9;
-      --btn-face-bot: #dcd2c4;
-      --btn-ring: #b9ab99;
-      --dock-bg: rgba(255, 253, 250, 0.88);
-      --item-bg: rgba(255, 255, 255, 0.55);
+      --bg-outer: #faf9f6;
+      --bg-radial: #faf9f6;
+      --body-top: #faf9f6;
+      --body-bot: #faf9f6;
+      --body-border: rgba(0, 0, 0, 0.08);
+      --accent: #1f1f1d;
+      --accent-soft: rgba(0, 0, 0, 0.06);
+      --text-main: #1f1f1d;
+      --text-muted: #78766f;
+      --bezel: transparent;
+      --lcd-bg: #eef0e6;
+      --lcd-bg-night: #1d211e;
+      --lcd-ink: #222621;
+      --lcd-ink-night: #c2d9b8;
+      --item-bg: rgba(0, 0, 0, 0.03);
+      --dock-bg: transparent;
     }
 
     body[data-theme="sage"] {
-      --bg-outer: #d7e1d5;
-      --bg-radial: #eff5ed;
-      --body-top: #f2f7f0;
-      --body-bot: #d4e2cf;
-      --body-border: rgba(54, 82, 52, 0.16);
-      --body-shadow-in: rgba(54, 82, 52, 0.2);
-      --accent: #3d7d52;
-      --accent-soft: #d6eadc;
-      --text-main: #1f2d21;
-      --text-muted: #5a705d;
-      --bezel: #1d261f;
-      --btn-face-top: #f8fbf7;
-      --btn-face-bot: #c9d9c4;
-      --btn-ring: #9ab394;
-      --dock-bg: rgba(246, 250, 244, 0.9);
-      --item-bg: rgba(255, 255, 255, 0.55);
+      --bg-outer: #f2f5f1;
+      --bg-radial: #f2f5f1;
+      --body-top: #f2f5f1;
+      --body-bot: #f2f5f1;
+      --body-border: rgba(45, 70, 48, 0.11);
+      --accent: #2f5e3b;
+      --accent-soft: rgba(47, 94, 59, 0.09);
+      --text-main: #1d2b1f;
+      --text-muted: #627565;
+      --lcd-bg: #e2ebe0;
+      --lcd-bg-night: #19221a;
+      --lcd-ink: #1e2d20;
+      --lcd-ink-night: #b9dbb3;
+      --item-bg: rgba(45, 70, 48, 0.04);
     }
 
     body[data-theme="graphite"] {
-      --bg-outer: #17181b;
-      --bg-radial: #25282e;
-      --body-top: #2c2f36;
-      --body-bot: #1f2126;
-      --body-border: rgba(255, 255, 255, 0.08);
-      --body-shadow-in: rgba(0, 0, 0, 0.55);
-      --accent: #f0a83e;
-      --accent-soft: rgba(240, 168, 62, 0.18);
+      --bg-outer: #141517;
+      --bg-radial: #141517;
+      --body-top: #141517;
+      --body-bot: #141517;
+      --body-border: rgba(255, 255, 255, 0.09);
+      --accent: #f3f1ed;
+      --accent-soft: rgba(255, 255, 255, 0.09);
       --text-main: #f3f1ed;
-      --text-muted: #989ca6;
-      --bezel: #111215;
-      --lcd-bg: #b8c9a3;
-      --lcd-bg-night: #121a14;
-      --btn-face-top: #3c4049;
-      --btn-face-bot: #262930;
-      --btn-ring: #121317;
-      --dock-bg: rgba(34, 37, 43, 0.92);
-      --item-bg: rgba(255, 255, 255, 0.06);
+      --text-muted: #8b8d94;
+      --lcd-bg: #222523;
+      --lcd-bg-night: #0f1110;
+      --lcd-ink: #dce4d6;
+      --lcd-ink-night: #9ec093;
+      --item-bg: rgba(255, 255, 255, 0.05);
     }
 
     * {
@@ -89,7 +78,7 @@
 
     body {
       font-family: 'IBM Plex Sans Thai', 'Inter', system-ui, sans-serif;
-      background: radial-gradient(circle at 50% 0%, var(--bg-radial) 0%, var(--bg-outer) 78%);
+      background: var(--bg-outer);
       color: var(--text-main);
       height: 100dvh;
       display: flex;
@@ -97,51 +86,44 @@
       align-items: center;
       justify-content: space-between;
       padding:
-        max(10px, env(safe-area-inset-top))
-        max(12px, env(safe-area-inset-right))
-        max(10px, env(safe-area-inset-bottom))
-        max(12px, env(safe-area-inset-left));
-      transition: background 0.3s ease, color 0.3s ease;
+        max(12px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .pixel-font {
       font-family: 'Silkscreen', monospace;
     }
 
-    /* Modern Matte Handheld Console */
+    /* Flat borderless minimal layout */
     .console-chassis {
-      background: linear-gradient(170deg, var(--body-top) 0%, var(--body-bot) 100%);
-      border: 1.5px solid var(--body-border);
-      border-radius: 34px;
-      box-shadow:
-        0 24px 48px -18px rgba(0, 0, 0, 0.28),
-        inset 0 2px 1px rgba(255, 255, 255, 0.5),
-        inset 0 -8px 18px var(--body-shadow-in);
-      transition: background 0.3s ease, box-shadow 0.3s ease;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0;
     }
 
-    /* Recessed Glass Bezel */
     .screen-bezel {
-      background: var(--bezel);
-      border-radius: 22px;
-      padding: 10px 10px 8px;
-      box-shadow:
-        inset 0 2px 8px rgba(0, 0, 0, 0.7),
-        0 2px 0 rgba(255, 255, 255, 0.12);
+      background: transparent;
+      border-radius: 18px;
+      padding: 0;
+      box-shadow: none;
     }
 
     .lcd-viewport {
       position: relative;
       background: var(--lcd-bg);
-      border-radius: 12px;
+      border: 1px solid var(--body-border);
+      border-radius: 18px;
       overflow: hidden;
-      box-shadow: inset 0 4px 14px rgba(15, 25, 12, 0.38);
-      transition: background 0.3s ease;
+      transition: background 0.25s ease;
     }
 
     .lcd-viewport.lights-off {
       background: var(--lcd-bg-night);
-      box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.78);
     }
 
     .lcd-grid {
@@ -149,117 +131,59 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(30, 42, 25, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 42, 25, 0.055) 1px, transparent 1px);
-      background-size: 6px 6px;
+        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+      background-size: 8px 8px;
     }
 
-    .lights-off .lcd-grid {
+    .lights-off .lcd-grid,
+    body[data-theme="graphite"] .lcd-grid {
       background-image:
-        linear-gradient(to right, rgba(169, 230, 141, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(169, 230, 141, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     }
 
-    .lcd-icon-row {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 2px;
-      padding: 4px 5px;
-      border-bottom: 1.5px solid rgba(30, 42, 25, 0.14);
-      font-size: 13px;
+    .lcd-sheen {
+      display: none;
     }
 
-    .lights-off .lcd-icon-row {
-      border-bottom-color: rgba(169, 230, 141, 0.14);
-    }
-
-    .lcd-icon-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 24px;
-      border-radius: 6px;
-      opacity: 0.3;
-      filter: grayscale(100%) contrast(1.5);
-      transition: opacity 0.15s, background 0.15s, transform 0.1s;
-      cursor: pointer;
-    }
-
-    .lcd-icon-btn:hover {
-      opacity: 0.7;
-    }
-
-    .lcd-icon-btn.active {
-      opacity: 1;
-      background: rgba(30, 42, 25, 0.16);
-      transform: scale(1.06);
-    }
-
-    .lights-off .lcd-icon-btn.active {
-      background: rgba(169, 230, 141, 0.22);
-      filter: grayscale(0%);
-    }
-
-    /* Tactile Hardware Buttons */
-    .hw-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      background: linear-gradient(155deg, var(--btn-face-top) 0%, var(--btn-face-bot) 100%);
-      border: 2px solid var(--btn-ring);
-      box-shadow:
-        0 5px 0 var(--btn-ring),
-        0 9px 14px rgba(0, 0, 0, 0.22),
-        inset 0 2px 3px rgba(255, 255, 255, 0.55);
-      color: var(--text-main);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-    }
-
-    .hw-btn-primary {
-      width: 54px;
-      height: 54px;
-      background: linear-gradient(155deg, var(--accent) 0%, var(--accent) 100%);
-      border-color: rgba(0, 0, 0, 0.25);
-      box-shadow:
-        0 5px 0 rgba(0, 0, 0, 0.32),
-        0 9px 16px rgba(0, 0, 0, 0.24),
-        inset 0 2px 4px rgba(255, 255, 255, 0.35);
-      color: #fff;
-    }
-
-    .hw-btn:active {
-      transform: translateY(3px);
-      box-shadow:
-        0 2px 0 var(--btn-ring),
-        0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    .hw-btn-primary:active {
-      box-shadow:
-        0 2px 0 rgba(0, 0, 0, 0.32),
-        0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Speaker dots */
     .speaker-grille {
-      display: grid;
-      grid-template-columns: repeat(4, 4px);
-      gap: 4px;
-      opacity: 0.28;
-    }
-    .speaker-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 999px;
-      background: var(--text-main);
+      display: none;
     }
 
-    /* Single Unified Control Pad inside Console */
+    .led-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      transition: background 0.25s;
+    }
+    .led-dot.sleeping {
+      background: #f59e0b;
+    }
+    .led-dot.alert {
+      background: #ef4444;
+      animation: ledPulse 1.2s ease-in-out infinite;
+    }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Minimal hairline stat items (no heavy cards) */
+    .stat-well {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 2px 0;
+      box-shadow: none;
+    }
+
+    .stat-fill {
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    /* Flat minimal 3x2 buttons */
     .pad-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -271,96 +195,69 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 54px;
-      border-radius: 16px;
-      background: linear-gradient(160deg, var(--btn-face-top) 0%, var(--btn-face-bot) 100%);
-      border: 1.5px solid var(--btn-ring);
-      box-shadow:
-        0 4px 0 var(--btn-ring),
-        0 7px 12px rgba(0, 0, 0, 0.14),
-        inset 0 1px 2px rgba(255, 255, 255, 0.6);
+      height: 48px;
+      border-radius: 14px;
+      background: var(--item-bg);
+      border: 1px solid var(--body-border);
       color: var(--text-main);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      transition: background 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
     }
 
     .pad-btn svg {
-      width: 16px;
-      height: 16px;
-      stroke-width: 2.2;
-      color: var(--accent);
+      width: 15px;
+      height: 15px;
+      stroke-width: 1.9;
+      color: var(--text-main);
+      opacity: 0.82;
     }
 
     .pad-btn-primary {
-      background: linear-gradient(160deg, var(--accent) 0%, var(--accent) 100%);
-      border-color: rgba(0, 0, 0, 0.22);
-      box-shadow:
-        0 4px 0 rgba(0, 0, 0, 0.28),
-        0 7px 14px rgba(0, 0, 0, 0.18),
-        inset 0 1px 3px rgba(255, 255, 255, 0.35);
-      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg-outer);
+      font-weight: 600;
     }
 
     .pad-btn-primary svg {
-      color: #fff;
+      color: var(--bg-outer);
+      opacity: 1;
     }
 
     .pad-btn:active {
-      transform: translateY(3px);
-      box-shadow:
-        0 1px 0 var(--btn-ring),
-        0 3px 6px rgba(0, 0, 0, 0.16);
+      transform: scale(0.97);
     }
 
-    .pad-btn-primary:active {
-      box-shadow:
-        0 1px 0 rgba(0, 0, 0, 0.28),
-        0 3px 6px rgba(0, 0, 0, 0.16);
-    }
-
-    /* Bottom Dock */
-    .action-dock {
-      background: var(--dock-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--body-border);
-      border-radius: 22px;
-      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.18);
-    }
-
-    .dock-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 8px 4px;
-      border-radius: 14px;
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-main);
-      transition: background 0.15s, transform 0.1s;
-    }
-
-    .dock-btn:hover {
+    .pad-btn.is-night {
+      border-color: var(--accent);
       background: var(--accent-soft);
     }
 
-    .dock-btn:active {
-      transform: scale(0.93);
-      background: var(--accent-soft);
-    }
-
-    /* Mini Chip & Controls */
     .top-pill {
-      background: var(--dock-bg);
+      background: transparent;
       border: 1px solid var(--body-border);
       color: var(--text-main);
       border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      transition: background 0.15s ease;
+    }
+    .top-pill:hover {
+      background: var(--item-bg);
+    }
+
+    .hud-icon svg {
+      width: 13px;
+      height: 13px;
+      stroke-width: 1.9;
+      color: var(--text-muted);
+    }
+
+    .top-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 1.9;
     }
 
     canvas#petCanvas {
@@ -368,40 +265,6 @@
       width: 100%;
       height: 100%;
       image-rendering: pixelated;
-    }
-
-
-    .lcd-icon-btn svg {
-      width: 14px;
-      height: 14px;
-      stroke-width: 2.2;
-      color: var(--lcd-ink);
-    }
-    .lights-off .lcd-icon-btn svg {
-      color: var(--lcd-ink-night);
-    }
-    .lcd-icon-btn {
-      filter: none;
-    }
-    .dock-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke-width: 2;
-    }
-    .hud-icon svg {
-      width: 13px;
-      height: 13px;
-      stroke-width: 2.2;
-      color: var(--text-muted);
-    }
-    .top-icon svg {
-      width: 14px;
-      height: 14px;
-      stroke-width: 2.2;
-    }
-
-    .stat-fill {
-      transition: width 0.35s ease, background-color 0.35s ease;
     }
 
     @media (max-height: 600px) {
@@ -414,7 +277,7 @@
 </head>
 <body data-theme="alabaster">
   <!-- Slim Top Bar -->
-  <header class="w-full max-w-[440px] flex items-center justify-between gap-2 shrink-0">
+  <header class="w-full max-w-[400px] flex items-center justify-between gap-2 shrink-0">
     <div class="top-pill px-2.5 py-1 flex items-center gap-2 min-w-0">
       <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent);"></span>
       <input
@@ -436,7 +299,7 @@
     <div class="flex items-center gap-1.5 shrink-0">
       <!-- Theme dots -->
       <div class="top-pill px-1.5 py-1 flex items-center gap-1" role="group" aria-label="เลือกธีมเครื่อง">
-        <button id="themeAlabaster" type="button" data-theme-btn="alabaster" class="w-4 h-4 rounded-full bg-[#e6dfd4] ring-2 ring-[#d96b4e] transition" aria-label="ธีมครีมอบอุ่น"></button>
+        <button id="themeAlabaster" type="button" data-theme-btn="alabaster" class="w-4 h-4 rounded-full bg-[#e6dfd4] ring-2 ring-[#1f1f1d] transition" aria-label="ธีมครีมอบอุ่น"></button>
         <button id="themeSage" type="button" data-theme-btn="sage" class="w-4 h-4 rounded-full bg-[#b9d2b2] transition" aria-label="ธีมเขียวเสจ"></button>
         <button id="themeGraphite" type="button" data-theme-btn="graphite" class="w-4 h-4 rounded-full bg-[#2b2e35] transition" aria-label="ธีมกราไฟต์มืด"></button>
       </div>
@@ -448,12 +311,13 @@
   </header>
 
   <!-- Main Handheld Console -->
-  <main class="w-full max-w-[440px] flex-1 min-h-0 flex flex-col pt-2">
-    <div class="console-chassis w-full flex-1 min-h-0 px-3.5 pt-3.5 pb-4 flex flex-col gap-3">
+  <main class="w-full max-w-[400px] flex-1 min-h-0 flex flex-col justify-center py-2">
+    <div class="console-chassis w-full flex flex-col gap-4">
       <!-- Console Brand Strip -->
       <div class="flex items-center justify-between px-1">
         <div class="flex items-center gap-2">
-          <span class="pixel-font text-[10px] tracking-[0.2em] font-bold" style="color: var(--text-muted);">POCKET PET</span>
+          <span id="ledDot" class="led-dot" aria-hidden="true"></span>
+          <span class="pixel-font text-[10px] tracking-[0.22em] font-bold" style="color: var(--text-muted);">POCKET PET</span>
           <span class="text-[10px] font-medium" style="color: var(--text-muted);">
             • <span id="ageValue">0 ปี</span> • <span id="weightValue">5g</span>
           </span>
@@ -467,12 +331,13 @@
       </div>
 
       <!-- Glass Bezel + LCD Screen -->
-      <div class="screen-bezel flex-1 min-h-0 flex flex-col">
-        <div id="lcdWrap" class="lcd-viewport w-full flex-1 min-h-0 flex flex-col">
+      <div class="screen-bezel flex flex-col">
+        <div id="lcdWrap" class="lcd-viewport w-full flex flex-col">
           <!-- LCD Canvas Viewport -->
-          <div class="relative w-full flex-1 min-h-[180px]">
+          <div class="relative w-full aspect-[4/3] max-h-[34dvh]">
             <canvas id="petCanvas"></canvas>
             <div class="lcd-grid"></div>
+            <div class="lcd-sheen"></div>
             <div id="lcdOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-2 text-center"></div>
           </div>
 
@@ -485,69 +350,69 @@
 
         <!-- Subtle evolution bar inside bottom bezel -->
         <div class="mt-2 px-1 flex items-center gap-2">
-          <span id="evoLabel" class="text-[9px] text-white/60 whitespace-nowrap truncate">ฟักตัว</span>
-          <div class="flex-1 h-1 bg-white/15 rounded-full overflow-hidden">
+          <span id="evoLabel" class="text-[10px] whitespace-nowrap truncate" style="color: var(--text-muted);">ฟักตัว</span>
+          <div class="flex-1 h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
             <div id="evoBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
           </div>
-          <span id="evoPct" class="text-[9px] font-semibold text-white/75 tabular-nums">0%</span>
+          <span id="evoPct" class="text-[10px] font-medium tabular-nums" style="color: var(--text-muted);">0%</span>
         </div>
       </div>
 
       <!-- Compact 5-Stat HUD Strip -->
-      <div class="grid grid-cols-5 gap-1.5 px-0.5">
-        <div class="flex flex-col gap-1">
+      <div class="grid grid-cols-5 gap-1.5">
+        <div class="stat-well flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
             <span class="hud-icon"><i data-lucide="utensils"></i></span>
             <span id="valHunger" class="font-bold tabular-nums" style="color: var(--text-main);">80</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
             <div id="barHunger" class="stat-fill h-full rounded-full bg-emerald-500" style="width: 80%"></div>
           </div>
         </div>
 
-        <div class="flex flex-col gap-1">
+        <div class="stat-well flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
             <span class="hud-icon"><i data-lucide="heart"></i></span>
             <span id="valHappy" class="font-bold tabular-nums" style="color: var(--text-main);">80</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
             <div id="barHappy" class="stat-fill h-full rounded-full bg-pink-500" style="width: 80%"></div>
           </div>
         </div>
 
-        <div class="flex flex-col gap-1">
+        <div class="stat-well flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
             <span class="hud-icon"><i data-lucide="zap"></i></span>
             <span id="valEnergy" class="font-bold tabular-nums" style="color: var(--text-main);">90</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
             <div id="barEnergy" class="stat-fill h-full rounded-full bg-amber-500" style="width: 90%"></div>
           </div>
         </div>
 
-        <div class="flex flex-col gap-1">
+        <div class="stat-well flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
             <span class="hud-icon"><i data-lucide="sparkles"></i></span>
             <span id="valClean" class="font-bold tabular-nums" style="color: var(--text-main);">100</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
             <div id="barClean" class="stat-fill h-full rounded-full bg-sky-500" style="width: 100%"></div>
           </div>
         </div>
 
-        <div class="flex flex-col gap-1">
+        <div class="stat-well flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
             <span class="hud-icon"><i data-lucide="heart-pulse"></i></span>
             <span id="valHealth" class="font-bold tabular-nums" style="color: var(--text-main);">100</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
             <div id="barHealth" class="stat-fill h-full rounded-full bg-teal-500" style="width: 100%"></div>
           </div>
         </div>
       </div>
 
       <!-- Inline Console Toast -->
-      <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-[11px]" style="background: rgba(0, 0, 0, 0.055); color: var(--text-main);">
+      <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-[11px]" style="background: transparent; color: var(--text-muted); border-top: 1px solid var(--body-border); border-radius: 0; padding: 8px 2px 2px;">
         <span class="flex items-center gap-1.5 min-w-0"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0 opacity-70"></i><span id="toastMessage" class="truncate">แตะไข่บนหน้าจอเพื่อช่วยฟักตัว</span></span>
         <span id="toastTime" class="text-[9px] shrink-0" style="color: var(--text-muted);"></span>
       </div>
@@ -752,10 +617,11 @@
         osc.stop(now + duration + 0.02);
       }
 
-      function sfxClick() { playTone(880, 0.04, 'square', 0.04); }
-      function sfxConfirm() { playTone(660, 0.05, 'square', 0.045); playTone(990, 0.07, 'square', 0.045, 0.055); }
+      function haptic(ms = 10) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch {} }
+      function sfxClick() { haptic(8); playTone(880, 0.04, 'square', 0.04); }
+      function sfxConfirm() { haptic(12); playTone(660, 0.05, 'square', 0.045); playTone(990, 0.07, 'square', 0.045, 0.055); }
       function sfxBack() { playTone(520, 0.05, 'square', 0.04); playTone(360, 0.07, 'square', 0.035, 0.055); }
-      function sfxHappy() {
+      function sfxHappy() { haptic([10, 30, 12]);
         playTone(523, 0.065, 'square', 0.045, 0);
         playTone(659, 0.065, 'square', 0.045, 0.075);
         playTone(784, 0.1, 'square', 0.05, 0.15);
@@ -1015,9 +881,10 @@
         const cols = grid[0].length;
         const startX = Math.round(cx - (cols * pixelSize) / 2);
         const startY = Math.round(cy - (rows * pixelSize) / 2);
-        const ink = night ? '#a9e68d' : '#1e2a19';
-        const fill = night ? '#243624' : '#dfe8cf';
-        const blush = night ? '#6db86a' : '#586d4c';
+        const isGraphite = document.body.dataset.theme === 'graphite';
+        const ink = night ? '#c2d9b8' : (isGraphite ? '#dce4d6' : '#222621');
+        const fill = night ? '#262f26' : (isGraphite ? '#2f3430' : '#f7f8f2');
+        const blush = night ? '#7c9c74' : (isGraphite ? '#8fa08c' : '#6f7d68');
 
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
@@ -1401,18 +1268,25 @@
         document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
           const active = btn.dataset.themeBtn === state.theme;
           btn.classList.toggle('ring-2', active);
-          btn.classList.toggle('ring-[#d96b4e]', active && state.theme === 'alabaster');
-          btn.classList.toggle('ring-[#3d7d52]', active && state.theme === 'sage');
-          btn.classList.toggle('ring-[#f0a83e]', active && state.theme === 'graphite');
+          btn.classList.toggle('ring-[#1f1f1d]', active && state.theme === 'alabaster');
+          btn.classList.toggle('ring-[#2f5e3b]', active && state.theme === 'sage');
+          btn.classList.toggle('ring-[#f3f1ed]', active && state.theme === 'graphite');
         });
 
         lcdWrap.classList.toggle('lights-off', !state.lightsOn);
+        const ledDot = document.getElementById('ledDot');
+        if (ledDot) {
+          ledDot.classList.toggle('alert', state.sick || state.health < 35 || state.hunger < 15);
+          ledDot.classList.toggle('sleeping', !state.lightsOn && !state.sick && state.health >= 35);
+        }
+        const lightsBtn = document.getElementById('qaLights');
+        if (lightsBtn) lightsBtn.classList.toggle('is-night', !state.lightsOn);
         document.querySelectorAll('.lcd-icon-btn').forEach((btn) => {
           btn.classList.toggle('active', Number(btn.dataset.menu) === selectedMenu);
         });
 
         const lcdFooter = document.getElementById('lcdFooter');
-        if (lcdFooter) lcdFooter.style.color = state.lightsOn ? '#1e2a19' : '#a9e68d';
+        if (lcdFooter) lcdFooter.style.color = state.lightsOn ? 'var(--lcd-ink)' : 'var(--lcd-ink-night)';
         lcdStageText.textContent = state.stage.replace('_', ' ').toUpperCase();
         const alerts = [];
         if (state.sick) alerts.push('SICK!');
@@ -1433,11 +1307,11 @@
         const coinShop = document.getElementById('shopCoinText');
         if (coinShop) coinShop.textContent = `${state.coins}`;
 
-        setBar('barHunger', 'valHunger', state.hunger, (v) => (v < 25 ? '#ef4444' : v < 55 ? '#f59e0b' : '#10b981'));
-        setBar('barHappy', 'valHappy', state.happy, (v) => (v < 25 ? '#ef4444' : '#ec4899'));
-        setBar('barEnergy', 'valEnergy', state.energy, (v) => (v < 25 ? '#ef4444' : '#f59e0b'));
-        setBar('barClean', 'valClean', state.clean, (v) => (v < 30 ? '#ef4444' : '#0ea5e9'));
-        setBar('barHealth', 'valHealth', state.health, (v) => (v < 35 ? '#ef4444' : '#14b8a6'));
+        setBar('barHunger', 'valHunger', state.hunger, (v) => (v < 25 ? '#dc2626' : 'var(--accent)'));
+        setBar('barHappy', 'valHappy', state.happy, (v) => (v < 25 ? '#dc2626' : 'var(--accent)'));
+        setBar('barEnergy', 'valEnergy', state.energy, (v) => (v < 25 ? '#dc2626' : 'var(--accent)'));
+        setBar('barClean', 'valClean', state.clean, (v) => (v < 30 ? '#dc2626' : 'var(--accent)'));
+        setBar('barHealth', 'valHealth', state.health, (v) => (v < 35 ? '#dc2626' : 'var(--accent)'));
 
         const stageMeta = STAGE_THRESHOLDS.find((s) => s.stage === state.stage);
         if (state.stage === 'ghost') {
@@ -1482,9 +1356,14 @@
         ctx.clearRect(0, 0, canvasW, canvasH);
         const night = !state.lightsOn;
 
-        ctx.fillStyle = night ? 'rgba(169, 230, 141, 0.2)' : 'rgba(30, 42, 25, 0.2)';
         const groundY = canvasH * 0.82;
-        ctx.fillRect(16, groundY, canvasW - 32, 3);
+        const pxEnv = Math.max(3, Math.floor(Math.min(canvasW, canvasH) / 48));
+
+        // Crisp minimal ground line
+        
+        ctx.fillStyle = night ? 'rgba(169, 230, 141, 0.22)' : 'rgba(30, 42, 25, 0.22)';
+        ctx.fillRect(14, groundY, canvasW - 28, 3);
+        
 
         if (uiMode === 'home' && state.lightsOn && state.stage !== 'egg' && state.stage !== 'ghost') {
           petX += petDir * 0.003;
@@ -1494,7 +1373,7 @@
           petX *= 0.92;
         }
 
-        const pixelSize = Math.max(5, Math.floor(Math.min(canvasW, canvasH) / 28));
+        const pixelSize = Math.max(5, Math.min(9, Math.floor(Math.min(canvasW, canvasH) / 26)));
         let cx = canvasW / 2 + petX * (canvasW * 0.34);
         let bounce = 0;
 
@@ -1581,7 +1460,7 @@
           const owned = isGear && Boolean(state.unlocked?.[item.id]);
           const equipped = isGear && Boolean(state.equipped?.[item.id]);
           let btnLabel = `${item.price} เหรียญ`;
-          let btnStyle = 'background: var(--accent); color: #fff;';
+          let btnStyle = 'background: var(--accent); color: var(--bg-outer);';
           let disabled = false;
           if (owned) {
             btnLabel = equipped ? 'ถอดออก' : 'สวมใส่';
