@@ -1,8 +1,8 @@
 {
-  "version": "3.3.0",
+  "version": "3.4.0",
   "notes": [
-    "ถอดแบบ Liquid Glass ตามหน้า Apple Developer Design (developer.apple.com/design)",
-    "พื้นหลังสีเงินสตูดิโอพร้อมเส้นกริดวงกลม และแถบสีเขียว/ฟ้า-ม่วงลอดใต้ขอบแก้วใสคม",
-    "กระจกใส optical blur(6px) พร้อมขอบเส้นบาง 0.75px และเงาโค้ง Meniscus ทั้งหน้า"
+    "ปรับเลย์เอาต์เต็มจอ (Edge-to-Edge) ขยายกรอบแก้ว LCD เต็มพื้นที่แนวตั้งไร้ช่องว่างเหลือ",
+    "เปิดโหมด Fullscreen ใน manifest.json และ Android APK (ซ่อนแถบบน-ล่างแบบ Immersive)",
+    "คงเอฟเฟกต์ Optical Liquid Glass และแอนิเมชันฟักไข่หน้าโหลดแอปครบถ้วน"
   ]
 }

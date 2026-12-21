@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#e9ebf0" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -125,10 +128,10 @@
       justify-content: flex-start;
       letter-spacing: -0.015em;
       padding:
-        max(14px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
+        max(10px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
       transition: background-color 0.35s var(--spring), color 0.25s ease;
     }
 
@@ -606,7 +609,7 @@
     <div class="flex flex-col items-center gap-1 text-center">
       <div class="flex items-center gap-2">
         <span class="text-[20px] font-bold tracking-tight" style="color: var(--text-main);">Pocket Pet</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent);">v3.3.0</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent);">v3.4.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกเจ้าตัวน้อย</span>
@@ -623,7 +626,7 @@
   </div>
 
   <!-- Slim Top Bar -->
-  <header class="w-full max-w-[400px] flex items-center justify-between gap-2 shrink-0">
+  <header class="w-full max-w-[480px] flex items-center justify-between gap-2 shrink-0">
     <div class="top-pill h-11 px-3.5 flex items-center gap-2 min-w-0">
       <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent);"></span>
       <input
@@ -651,8 +654,8 @@
   </header>
 
   <!-- Main Handheld Console -->
-  <main class="w-full max-w-[400px] flex-1 min-h-0 flex flex-col justify-evenly py-2">
-    <div class="console-chassis w-full flex flex-col gap-4">
+  <main class="w-full max-w-[480px] flex-1 min-h-0 flex flex-col pt-2.5 pb-1">
+    <div class="console-chassis w-full h-full flex-1 min-h-0 flex flex-col gap-3">
       <!-- Console Brand Strip -->
       <div class="flex items-center justify-between px-1">
         <div class="flex items-center gap-2">
@@ -663,7 +666,7 @@
           </span>
         </div>
         <div class="flex items-center gap-1.5 text-[10px] font-semibold" style="color: var(--text-muted);">
-          <button id="versionBadge" type="button" class="px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v3.3.0</button>
+          <button id="versionBadge" type="button" class="px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v3.4.0</button>
           <span id="careScoreValue">100%</span>
           <div class="speaker-grille" aria-hidden="true">
             <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -672,10 +675,10 @@
       </div>
 
       <!-- Glass Bezel + LCD Screen -->
-      <div class="screen-bezel flex flex-col">
-        <div id="lcdWrap" class="lcd-viewport w-full flex flex-col">
+      <div class="screen-bezel flex-1 min-h-0 flex flex-col">
+        <div id="lcdWrap" class="lcd-viewport w-full flex-1 min-h-0 flex flex-col">
           <!-- LCD Canvas Viewport -->
-          <div class="relative w-full aspect-[4/3] max-h-[38dvh]">
+          <div class="relative w-full flex-1 min-h-[220px]">
             <canvas id="petCanvas"></canvas>
             <div class="lcd-grid"></div>
             <div class="lcd-sheen"></div>
@@ -763,7 +766,7 @@
       </div>
 
       <!-- Single Unified Control Pad -->
-      <div class="pad-grid pt-1" role="toolbar" aria-label="ปุ่มควบคุมหลัก">
+      <div class="pad-grid shrink-0 pt-0.5" role="toolbar" aria-label="ปุ่มควบคุมหลัก">
         <button id="qaMeal" type="button" class="pad-btn">
           <i data-lucide="utensils"></i>
           <span>ข้าว</span>
@@ -861,7 +864,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v3.3.0</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v3.4.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -879,7 +882,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v3.3.0</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v3.4.0</span>
       </div>
       <div class="rounded-2xl p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -896,12 +899,12 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '3.3.0';
+      const APP_VERSION = '3.4.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'ถอดแบบ Liquid Glass ตามหน้า Apple Developer Design (developer.apple.com/design)',
-        'พื้นหลังสีเงินสตูดิโอพร้อมเส้นกริดวงกลม และแถบสีเขียว/ฟ้า-ม่วงลอดใต้ขอบแก้วใสคม',
-        'กระจกใส optical blur(6px) พร้อมขอบเส้นบาง 0.75px และเงาโค้ง Meniscus ทั้งหน้า'
+        'ปรับเลย์เอาต์เต็มจอ (Edge-to-Edge) ขยายกรอบแก้ว LCD เต็มพื้นที่แนวตั้งไร้ช่องว่างเหลือ',
+        'เปิดโหมด Fullscreen ใน manifest.json และ Android APK (ซ่อนแถบบน-ล่างแบบ Immersive)',
+        'คงเอฟเฟกต์ Optical Liquid Glass และแอนิเมชันฟักไข่หน้าโหลดแอปครบถ้วน'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {

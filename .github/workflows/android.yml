@@ -69,6 +69,65 @@ jobs:
           print("Custom Android launcher icons applied!")
           PYEOF
 
+      - name: Enable Android Edge-to-Edge Fullscreen
+        run: |
+          python3 - << 'PYEOF'
+          import glob, os, re
+
+          # 1. Patch MainActivity.java for true immersive edge-to-edge fullscreen
+          java_files = glob.glob("android/app/src/main/java/**/MainActivity.java", recursive=True)
+          for jf in java_files:
+              with open(jf, "r", encoding="utf-8") as f:
+                  code = f.read()
+              if "setDecorFitsSystemWindows" in code:
+                  continue
+              imports = (
+                  "import android.graphics.Color;\n"
+                  "import android.os.Build;\n"
+                  "import android.os.Bundle;\n"
+                  "import android.view.WindowManager;\n"
+                  "import androidx.core.view.WindowCompat;\n"
+                  "import androidx.core.view.WindowInsetsCompat;\n"
+                  "import androidx.core.view.WindowInsetsControllerCompat;\n"
+              )
+              code = code.replace(
+                  "import com.getcapacitor.BridgeActivity;",
+                  "import com.getcapacitor.BridgeActivity;\n" + imports,
+                  1
+              )
+              method = (
+                  "\n    @Override\n"
+                  "    protected void onCreate(Bundle savedInstanceState) {\n"
+                  "        super.onCreate(savedInstanceState);\n"
+                  "        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);\n"
+                  "        getWindow().setStatusBarColor(Color.TRANSPARENT);\n"
+                  "        getWindow().setNavigationBarColor(Color.TRANSPARENT);\n"
+                  "        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {\n"
+                  "            WindowManager.LayoutParams lp = getWindow().getAttributes();\n"
+                  "            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;\n"
+                  "            getWindow().setAttributes(lp);\n"
+                  "        }\n"
+                  "        applyImmersive();\n"
+                  "    }\n\n"
+                  "    @Override\n"
+                  "    public void onWindowFocusChanged(boolean hasFocus) {\n"
+                  "        super.onWindowFocusChanged(hasFocus);\n"
+                  "        if (hasFocus) applyImmersive();\n"
+                  "    }\n\n"
+                  "    private void applyImmersive() {\n"
+                  "        WindowInsetsControllerCompat ctrl = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());\n"
+                  "        if (ctrl != null) {\n"
+                  "            ctrl.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);\n"
+                  "            ctrl.hide(WindowInsetsCompat.Type.systemBars());\n"
+                  "        }\n"
+                  "    }\n"
+              )
+              code = re.sub(r"extends BridgeActivity\s*\{\s*\}", "extends BridgeActivity {" + method + "}", code, count=1)
+              with open(jf, "w", encoding="utf-8") as f:
+                  f.write(code)
+              print("Patched fullscreen MainActivity:", jf)
+          PYEOF
+
       - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug
