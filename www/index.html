@@ -3,38 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#f4b6c2" />
+  <meta name="theme-color" content="#eae3d8" />
   <link rel="manifest" href="./manifest.json" />
-  <title>ทามาก็อตจิ • Retro Virtual Pet</title>
+  <title>ทามาก็อตจิ • Pocket Console</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --shell-main: #f4b6c2;
-      --shell-accent: #e07a93;
-      --shell-deep: #b84d69;
-      --shell-shine: #ffe4ec;
-      --lcd-bg: #c6d4b3;
-      --lcd-bg-night: #1d291f;
+      /* Theme 1: Alabaster (Warm Matte Handheld) */
+      --bg-outer: #e7dfd4;
+      --bg-radial: #f7f3ec;
+      --body-top: #fbf8f3;
+      --body-bot: #e8e0d3;
+      --body-border: rgba(90, 74, 58, 0.14);
+      --body-shadow-in: rgba(90, 74, 58, 0.16);
+      --accent: #d96b4e;
+      --accent-soft: #f5ddd6;
+      --text-main: #2a241f;
+      --text-muted: #7b6f63;
+      --bezel: #22201e;
+      --lcd-bg: #c8d5b3;
+      --lcd-bg-night: #19241b;
       --lcd-ink: #1e2a19;
-      --lcd-ink-soft: rgba(30, 42, 25, 0.14);
-      --lcd-ink-night: #b9e69b;
+      --lcd-ink-night: #a9e68d;
+      --btn-face-top: #fefcf9;
+      --btn-face-bot: #dcd2c4;
+      --btn-ring: #b9ab99;
+      --dock-bg: rgba(255, 253, 250, 0.88);
     }
 
-    body[data-theme="matcha"] {
-      --shell-main: #b7d9b0;
-      --shell-accent: #73a86b;
-      --shell-deep: #487343;
-      --shell-shine: #e9f5e6;
+    body[data-theme="sage"] {
+      --bg-outer: #d7e1d5;
+      --bg-radial: #eff5ed;
+      --body-top: #f2f7f0;
+      --body-bot: #d4e2cf;
+      --body-border: rgba(54, 82, 52, 0.16);
+      --body-shadow-in: rgba(54, 82, 52, 0.2);
+      --accent: #3d7d52;
+      --accent-soft: #d6eadc;
+      --text-main: #1f2d21;
+      --text-muted: #5a705d;
+      --bezel: #1d261f;
+      --btn-face-top: #f8fbf7;
+      --btn-face-bot: #c9d9c4;
+      --btn-ring: #9ab394;
+      --dock-bg: rgba(246, 250, 244, 0.9);
     }
 
-    body[data-theme="sky"] {
-      --shell-main: #a9d0ee;
-      --shell-accent: #5e9ed1;
-      --shell-deep: #366996;
-      --shell-shine: #e4f3ff;
+    body[data-theme="graphite"] {
+      --bg-outer: #17181b;
+      --bg-radial: #25282e;
+      --body-top: #2c2f36;
+      --body-bot: #1f2126;
+      --body-border: rgba(255, 255, 255, 0.08);
+      --body-shadow-in: rgba(0, 0, 0, 0.55);
+      --accent: #f0a83e;
+      --accent-soft: rgba(240, 168, 62, 0.18);
+      --text-main: #f3f1ed;
+      --text-muted: #989ca6;
+      --bezel: #111215;
+      --lcd-bg: #b8c9a3;
+      --lcd-bg-night: #121a14;
+      --btn-face-top: #3c4049;
+      --btn-face-bot: #262930;
+      --btn-ring: #121317;
+      --dock-bg: rgba(34, 37, 43, 0.92);
     }
 
     * {
@@ -44,117 +79,94 @@
 
     html, body {
       height: 100%;
-      overflow-x: hidden;
+      margin: 0;
+      overflow: hidden;
     }
 
     body {
       font-family: 'IBM Plex Sans Thai', 'Inter', system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.85), transparent 45%),
-        radial-gradient(circle at 80% 85%, rgba(235, 224, 210, 0.7), transparent 50%),
-        linear-gradient(145deg, #f7f3ed 0%, #ebe5dc 100%);
-      color: #2c2825;
-      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, var(--bg-radial) 0%, var(--bg-outer) 78%);
+      color: var(--text-main);
       height: 100dvh;
-      margin: 0;
-      padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-      overflow: hidden;
-    }
-
-    @media (max-height: 620px) {
-      body {
-        overflow-y: auto;
-        height: auto;
-      }
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding:
+        max(10px, env(safe-area-inset-top))
+        max(12px, env(safe-area-inset-right))
+        max(10px, env(safe-area-inset-bottom))
+        max(12px, env(safe-area-inset-left));
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     .pixel-font {
       font-family: 'Silkscreen', monospace;
     }
 
-    /* Tamagotchi Egg Shell */
-    .egg-shell {
-      position: relative;
-      background:
-        radial-gradient(circle at 30% 20%, var(--shell-shine) 0%, var(--shell-main) 38%, var(--shell-accent) 100%);
-      border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+    /* Modern Matte Handheld Console */
+    .console-chassis {
+      background: linear-gradient(170deg, var(--body-top) 0%, var(--body-bot) 100%);
+      border: 1.5px solid var(--body-border);
+      border-radius: 34px;
       box-shadow:
-        0 26px 50px -14px rgba(45, 30, 32, 0.32),
-        inset 0 10px 22px rgba(255, 255, 255, 0.55),
-        inset 0 -16px 26px var(--shell-deep);
-      border: 3px solid rgba(255, 255, 255, 0.55);
-      transition: background 0.35s ease, box-shadow 0.35s ease;
+        0 24px 48px -18px rgba(0, 0, 0, 0.28),
+        inset 0 2px 1px rgba(255, 255, 255, 0.5),
+        inset 0 -8px 18px var(--body-shadow-in);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .egg-chain-ring {
-      position: absolute;
-      top: -18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 30px;
-      height: 24px;
-      border: 5px solid #cbd2d9;
-      border-bottom-color: transparent;
-      border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-      pointer-events: none;
-    }
-
-    .bezel {
-      background: rgba(255, 255, 255, 0.88);
-      border-radius: 24px;
+    /* Recessed Glass Bezel */
+    .screen-bezel {
+      background: var(--bezel);
+      border-radius: 22px;
+      padding: 10px 10px 8px;
       box-shadow:
-        inset 0 2px 6px rgba(0, 0, 0, 0.14),
-        0 4px 10px rgba(0, 0, 0, 0.08);
-      border: 2px solid var(--shell-deep);
+        inset 0 2px 8px rgba(0, 0, 0, 0.7),
+        0 2px 0 rgba(255, 255, 255, 0.12);
     }
 
-    .lcd-screen-wrap {
+    .lcd-viewport {
       position: relative;
       background: var(--lcd-bg);
-      border-radius: 14px;
-      border: 3px solid #3c4734;
-      box-shadow:
-        inset 0 4px 12px rgba(20, 32, 16, 0.35),
-        inset 0 0 0 2px rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
       overflow: hidden;
+      box-shadow: inset 0 4px 14px rgba(15, 25, 12, 0.38);
       transition: background 0.3s ease;
     }
 
-    .lcd-screen-wrap.lights-off {
+    .lcd-viewport.lights-off {
       background: var(--lcd-bg-night);
-      border-color: #101712;
-      box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.7);
+      box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.78);
     }
 
-    .lcd-grid-overlay {
+    .lcd-grid {
       position: absolute;
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(30, 42, 25, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 42, 25, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(30, 42, 25, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 42, 25, 0.055) 1px, transparent 1px);
       background-size: 6px 6px;
     }
 
-    .lights-off .lcd-grid-overlay {
+    .lights-off .lcd-grid {
       background-image:
-        linear-gradient(to right, rgba(185, 230, 155, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(185, 230, 155, 0.04) 1px, transparent 1px);
+        linear-gradient(to right, rgba(169, 230, 141, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(169, 230, 141, 0.04) 1px, transparent 1px);
     }
 
     .lcd-icon-row {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 2px;
-      padding: 4px 6px;
-      border-bottom: 1.5px solid var(--lcd-ink-soft);
+      padding: 4px 5px;
+      border-bottom: 1.5px solid rgba(30, 42, 25, 0.14);
       font-size: 13px;
-      line-height: 1;
     }
 
     .lights-off .lcd-icon-row {
-      border-bottom-color: rgba(185, 230, 155, 0.15);
+      border-bottom-color: rgba(169, 230, 141, 0.14);
     }
 
     .lcd-icon-btn {
@@ -163,15 +175,14 @@
       justify-content: center;
       height: 24px;
       border-radius: 6px;
-      opacity: 0.32;
-      filter: grayscale(100%) contrast(1.6);
+      opacity: 0.3;
+      filter: grayscale(100%) contrast(1.5);
       transition: opacity 0.15s, background 0.15s, transform 0.1s;
       cursor: pointer;
     }
 
     .lcd-icon-btn:hover {
       opacity: 0.7;
-      background: rgba(30, 42, 25, 0.08);
     }
 
     .lcd-icon-btn.active {
@@ -181,57 +192,109 @@
     }
 
     .lights-off .lcd-icon-btn.active {
-      background: rgba(185, 230, 155, 0.2);
-      filter: grayscale(0%) brightness(1.1);
+      background: rgba(169, 230, 141, 0.22);
+      filter: grayscale(0%);
     }
 
-    /* Physical Shell Buttons */
-    .shell-btn {
-      width: 44px;
-      height: 44px;
+    /* Tactile Hardware Buttons */
+    .hw-btn {
+      width: 48px;
+      height: 48px;
       border-radius: 999px;
-      background: radial-gradient(circle at 35% 30%, #fffdf8, #e6dccb 70%, #cbbda7 100%);
-      border: 2.5px solid var(--shell-deep);
+      background: linear-gradient(155deg, var(--btn-face-top) 0%, var(--btn-face-bot) 100%);
+      border: 2px solid var(--btn-ring);
       box-shadow:
-        0 6px 0 var(--shell-deep),
-        0 10px 14px rgba(0, 0, 0, 0.24),
-        inset 0 2px 4px rgba(255, 255, 255, 0.85);
-      color: #463c35;
-      font-weight: 700;
-      font-size: 13px;
+        0 5px 0 var(--btn-ring),
+        0 9px 14px rgba(0, 0, 0, 0.22),
+        inset 0 2px 3px rgba(255, 255, 255, 0.55);
+      color: var(--text-main);
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .hw-btn-primary {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(155deg, var(--accent) 0%, var(--accent) 100%);
+      border-color: rgba(0, 0, 0, 0.25);
+      box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.32),
+        0 9px 16px rgba(0, 0, 0, 0.24),
+        inset 0 2px 4px rgba(255, 255, 255, 0.35);
+      color: #fff;
+    }
+
+    .hw-btn:active {
+      transform: translateY(3px);
+      box-shadow:
+        0 2px 0 var(--btn-ring),
+        0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .hw-btn-primary:active {
+      box-shadow:
+        0 2px 0 rgba(0, 0, 0, 0.32),
+        0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Speaker dots */
+    .speaker-grille {
+      display: grid;
+      grid-template-columns: repeat(4, 4px);
+      gap: 4px;
+      opacity: 0.28;
+    }
+    .speaker-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--text-main);
+    }
+
+    /* Bottom Dock */
+    .action-dock {
+      background: var(--dock-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--body-border);
+      border-radius: 22px;
+      box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.18);
+    }
+
+    .dock-btn {
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
-      user-select: none;
-      cursor: pointer;
+      gap: 2px;
+      padding: 8px 4px;
+      border-radius: 14px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: background 0.15s, transform 0.1s;
     }
 
-    .shell-btn:hover {
-      filter: brightness(1.03);
+    .dock-btn:hover {
+      background: var(--accent-soft);
     }
 
-    .shell-btn:active,
-    .shell-btn.pressed {
-      transform: translateY(4px);
-      box-shadow:
-        0 2px 0 var(--shell-deep),
-        0 4px 8px rgba(0, 0, 0, 0.22),
-        inset 0 2px 5px rgba(0, 0, 0, 0.12);
+    .dock-btn:active {
+      transform: scale(0.93);
+      background: var(--accent-soft);
     }
 
-    @media (min-width: 1024px) {
-      .shell-btn {
-        width: 52px;
-        height: 52px;
-      }
-    }
-
-    .shell-btn:focus-visible,
-    .lcd-icon-btn:focus-visible {
-      outline: 3px solid #1e293b;
-      outline-offset: 2px;
+    /* Mini Chip & Controls */
+    .top-pill {
+      background: var(--dock-bg);
+      border: 1px solid var(--body-border);
+      color: var(--text-main);
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
     canvas#petCanvas {
@@ -241,254 +304,229 @@
       image-rendering: pixelated;
     }
 
-    .stat-bar-fill {
-      transition: width 0.3s ease, background-color 0.3s ease;
+    .stat-fill {
+      transition: width 0.35s ease, background-color 0.35s ease;
+    }
+
+    @media (max-height: 600px) {
+      html, body {
+        overflow-y: auto;
+        height: auto;
+      }
     }
   </style>
 </head>
-<body data-theme="sakura" class="flex flex-col items-center justify-between lg:justify-center">
-  <!-- Top Compact Controls -->
-  <header class="w-full max-w-4xl flex items-center justify-between gap-2 shrink-0 mb-1.5 lg:mb-4">
-    <div class="flex items-center gap-2 min-w-0">
-      <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/80 shadow-sm border border-stone-200 flex items-center justify-center text-sm sm:text-base shrink-0">
-        🥚
-      </div>
-      <div class="min-w-0">
-        <h1 class="text-sm sm:text-base font-bold tracking-tight text-stone-800 leading-tight truncate">
-          ทามาก็อตจิ
-        </h1>
-        <p class="hidden sm:block text-[11px] text-stone-500 leading-tight">ดูแลสัตว์เลี้ยงดิจิทัลสไตล์ย้อนยุค</p>
-      </div>
+<body data-theme="alabaster">
+  <!-- Slim Top Bar -->
+  <header class="w-full max-w-[400px] flex items-center justify-between gap-2 shrink-0">
+    <div class="top-pill px-2.5 py-1 flex items-center gap-2 min-w-0">
+      <span class="w-2 h-2 rounded-full shrink-0" style="background: var(--accent);"></span>
+      <input
+        id="petNameInput"
+        type="text"
+        maxlength="14"
+        value="Mochi"
+        aria-label="ชื่อสัตว์เลี้ยง"
+        class="w-20 sm:w-24 text-xs font-bold bg-transparent focus:outline-none truncate"
+        style="color: var(--text-main);"
+      />
+      <span
+        id="stageBadge"
+        class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full whitespace-nowrap"
+        style="background: var(--accent-soft); color: var(--accent);"
+      >ไข่</span>
     </div>
 
     <div class="flex items-center gap-1.5 shrink-0">
-      <!-- Shell Theme Selector -->
-      <div class="flex items-center gap-1 bg-white/75 backdrop-blur px-1.5 py-1 rounded-full border border-stone-200 shadow-sm" role="group" aria-label="เลือกสีเครื่อง">
-        <button id="themeSakura" type="button" data-theme-btn="sakura" class="w-4 h-4 rounded-full border-2 border-white ring-2 ring-rose-400 bg-rose-300 transition" title="Sakura Pink" aria-label="สีชมพูซากุระ"></button>
-        <button id="themeMatcha" type="button" data-theme-btn="matcha" class="w-4 h-4 rounded-full border-2 border-white bg-emerald-300 transition" title="Matcha Mint" aria-label="สีเขียวมัทฉะ"></button>
-        <button id="themeSky" type="button" data-theme-btn="sky" class="w-4 h-4 rounded-full border-2 border-white bg-sky-300 transition" title="Sky Cream" aria-label="สีฟ้าครีม"></button>
+      <!-- Theme dots -->
+      <div class="top-pill px-1.5 py-1 flex items-center gap-1" role="group" aria-label="เลือกธีมเครื่อง">
+        <button id="themeAlabaster" type="button" data-theme-btn="alabaster" class="w-3.5 h-3.5 rounded-full bg-[#e6dfd4] ring-2 ring-[#d96b4e] transition" aria-label="ธีมครีมอบอุ่น"></button>
+        <button id="themeSage" type="button" data-theme-btn="sage" class="w-3.5 h-3.5 rounded-full bg-[#b9d2b2] transition" aria-label="ธีมเขียวเสจ"></button>
+        <button id="themeGraphite" type="button" data-theme-btn="graphite" class="w-3.5 h-3.5 rounded-full bg-[#2b2e35] transition" aria-label="ธีมกราไฟต์มืด"></button>
       </div>
-
-      <!-- Speed Toggle -->
-      <button id="speedBtn" type="button" class="px-2 py-1 rounded-full bg-white/80 hover:bg-white border border-stone-200 shadow-sm text-[11px] font-semibold text-stone-700 transition" aria-label="ปรับความเร็วเวลา">
-        ⏱ 1x
-      </button>
-
-      <!-- Sound Toggle -->
-      <button id="muteBtn" type="button" class="px-2 py-1 rounded-full bg-white/80 hover:bg-white border border-stone-200 shadow-sm text-[11px] font-semibold text-stone-700 transition" aria-label="เปิดหรือปิดเสียง">
-        🔊
-      </button>
-
-      <!-- Reset Button -->
-      <button id="resetBtn" type="button" class="px-2 py-1 rounded-full bg-white/80 hover:bg-rose-50 border border-stone-200 hover:border-rose-200 shadow-sm text-[11px] font-semibold text-rose-600 transition" aria-label="เริ่มเลี้ยงไข่ใบใหม่">
-        ↻
-      </button>
+      <button id="speedBtn" type="button" class="top-pill px-2 py-1 text-[10px] font-bold" aria-label="ปรับความเร็วเวลา">1x</button>
+      <button id="muteBtn" type="button" class="top-pill w-7 h-7 flex items-center justify-center text-xs" aria-label="เปิดหรือปิดเสียง">🔊</button>
+      <button id="resetBtn" type="button" class="top-pill w-7 h-7 flex items-center justify-center text-xs font-bold" style="color: var(--accent);" aria-label="เริ่มเลี้ยงไข่ใบใหม่">↻</button>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="w-full max-w-4xl flex-1 min-h-0 flex flex-col justify-between lg:grid lg:grid-cols-12 lg:gap-6 lg:items-center lg:flex-none">
-    <!-- Left: Handheld Egg Device -->
-    <section class="lg:col-span-7 flex flex-col items-center justify-center flex-1 min-h-0 py-1 lg:py-2">
-      <div class="egg-shell w-full max-w-[295px] sm:max-w-[330px] lg:max-w-[355px] px-5 pt-5 pb-4 sm:px-6 sm:pt-7 sm:pb-6 lg:px-7 lg:pt-8 lg:pb-7">
-        <div class="egg-chain-ring hidden sm:block" aria-hidden="true"></div>
-
-        <!-- Logo Print -->
-        <div class="text-center mb-1.5 lg:mb-2.5">
-          <span class="pixel-font text-[10px] tracking-[0.2em] font-bold uppercase" style="color: var(--shell-deep); opacity: 0.9;">
-            TAMAGOTCHI
+  <!-- Main Handheld Console -->
+  <main class="w-full max-w-[400px] flex-1 min-h-0 flex items-center justify-center my-2">
+    <div class="console-chassis w-full px-4 pt-4 pb-5 flex flex-col gap-3">
+      <!-- Console Brand Strip -->
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2">
+          <span class="pixel-font text-[10px] tracking-[0.2em] font-bold" style="color: var(--text-muted);">POCKET PET</span>
+          <span class="text-[10px] font-medium" style="color: var(--text-muted);">
+            • <span id="ageValue">0 ปี</span> • <span id="weightValue">5g</span>
           </span>
         </div>
-
-        <!-- Screen Bezel -->
-        <div class="bezel p-1.5 sm:p-2">
-          <div id="lcdWrap" class="lcd-screen-wrap w-full">
-            <!-- Top LCD Icon Menu -->
-            <div class="lcd-icon-row relative z-10" role="toolbar" aria-label="เมนูคำสั่งบนหน้าจอ">
-              <button type="button" class="lcd-icon-btn active" data-menu="0" title="ให้อาหาร (Feed)" aria-label="ให้อาหาร">🍙</button>
-              <button type="button" class="lcd-icon-btn" data-menu="1" title="เปิด/ปิดไฟ (Lights)" aria-label="เปิดหรือปิดไฟ">💡</button>
-              <button type="button" class="lcd-icon-btn" data-menu="2" title="เล่นมินิเกม (Play)" aria-label="เล่นมินิเกม">🎮</button>
-              <button type="button" class="lcd-icon-btn" data-menu="3" title="ให้ยา (Medicine)" aria-label="ให้ยา">💊</button>
-              <button type="button" class="lcd-icon-btn" data-menu="4" title="ทำความสะอาด (Clean)" aria-label="ทำความสะอาด">🛁</button>
-              <button type="button" class="lcd-icon-btn" data-menu="5" title="ดูสถานะ (Stats)" aria-label="ดูสถานะ">📊</button>
-            </div>
-
-            <!-- Canvas Viewport -->
-            <div class="relative w-full aspect-[4/3]">
-              <canvas id="petCanvas"></canvas>
-              <div class="lcd-grid-overlay"></div>
-
-              <!-- LCD Sub-Overlay (for Feed menu / Mini-game prompt / Status summary) -->
-              <div id="lcdOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-2 text-center"></div>
-            </div>
-
-            <!-- Bottom LCD Strip -->
-            <div class="relative z-10 flex items-center justify-between px-2 py-0.5 border-t border-[rgba(30,42,25,0.14)] text-[9px] sm:text-[10px] pixel-font" id="lcdFooter">
-              <span id="lcdStageText">EGG</span>
-              <span id="lcdAlertText"></span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Physical Buttons A / B / C -->
-        <div class="flex items-end justify-center gap-5 mt-3 lg:mt-5">
-          <div class="flex flex-col items-center gap-0.5">
-            <button id="btnA" type="button" class="shell-btn" aria-label="ปุ่ม A เลือกเมนู">
-              <span class="pixel-font text-xs lg:text-sm leading-none">A</span>
-            </button>
-            <span class="text-[9px] font-semibold text-white/95 drop-shadow-sm">เลือก</span>
-          </div>
-          <div class="flex flex-col items-center gap-0.5 translate-y-1.5 lg:translate-y-2">
-            <button id="btnB" type="button" class="shell-btn" aria-label="ปุ่ม B ยืนยัน">
-              <span class="pixel-font text-xs lg:text-sm leading-none">B</span>
-            </button>
-            <span class="text-[9px] font-semibold text-white/95 drop-shadow-sm">ตกลง</span>
-          </div>
-          <div class="flex flex-col items-center gap-0.5">
-            <button id="btnC" type="button" class="shell-btn" aria-label="ปุ่ม C ยกเลิก">
-              <span class="pixel-font text-xs lg:text-sm leading-none">C</span>
-            </button>
-            <span class="text-[9px] font-semibold text-white/95 drop-shadow-sm">กลับ</span>
+        <div class="flex items-center gap-1.5 text-[10px] font-semibold" style="color: var(--text-muted);">
+          <span id="careScoreValue">100%</span>
+          <div class="speaker-grille" aria-hidden="true">
+            <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
           </div>
         </div>
       </div>
 
-      <p class="hidden lg:block mt-4 text-[11px] text-stone-500 text-center">
-        ใช้ปุ่ม <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">A</kbd> / <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">←→</kbd> เลือก •
-        <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">B</kbd> / <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">Enter</kbd> ตกลง •
-        <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">C</kbd> / <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">Esc</kbd> กลับ
-      </p>
-    </section>
-
-    <!-- Right: Status Dashboard & Quick Actions -->
-    <aside class="lg:col-span-5 flex flex-col gap-2 lg:gap-3 shrink-0 w-full">
-      <!-- Pet Card -->
-      <div class="bg-white/85 backdrop-blur rounded-2xl px-3.5 py-2.5 lg:p-4 border border-stone-200/80 shadow-sm">
-        <div class="flex items-center justify-between gap-2 mb-2 lg:mb-3">
-          <div class="flex items-center gap-2 min-w-0 flex-1">
-            <input id="petNameInput" type="text" maxlength="16" value="Mochi" aria-label="ชื่อสัตว์เลี้ยง" class="w-28 sm:w-36 text-base lg:text-lg font-bold text-stone-800 bg-transparent border-b border-dashed border-stone-300 focus:border-stone-600 focus:outline-none py-0" />
-            <span class="text-[10px] text-stone-500 whitespace-nowrap">
-              <span id="ageValue" class="font-semibold text-stone-700">0 ปี</span> •
-              <span id="weightValue" class="font-semibold text-stone-700">5 g</span> •
-              <span id="careScoreValue" class="font-semibold text-stone-700">100%</span>
-            </span>
-          </div>
-          <span id="stageBadge" class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] lg:text-xs font-semibold bg-amber-100 text-amber-800">
-            ไข่
-          </span>
-        </div>
-
-        <!-- Stat Bars (Compact 2-col on mobile, 1-col on desktop) -->
-        <div class="grid grid-cols-2 lg:grid-cols-1 gap-x-3 gap-y-1.5 lg:gap-y-2.5" id="statsBars">
-          <div>
-            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
-              <span class="text-stone-600">🍙 อิ่ม</span>
-              <span id="valHunger" class="font-bold text-stone-800">80%</span>
-            </div>
-            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
-              <div id="barHunger" class="stat-bar-fill h-full bg-emerald-500 rounded-full" style="width: 80%"></div>
-            </div>
+      <!-- Glass Bezel + LCD Screen -->
+      <div class="screen-bezel">
+        <div id="lcdWrap" class="lcd-viewport w-full">
+          <!-- Top LCD Menu Icons -->
+          <div class="lcd-icon-row relative z-10" role="toolbar" aria-label="เมนูคำสั่งบนหน้าจอ">
+            <button type="button" class="lcd-icon-btn active" data-menu="0" aria-label="ให้อาหาร">🍙</button>
+            <button type="button" class="lcd-icon-btn" data-menu="1" aria-label="เปิดหรือปิดไฟ">💡</button>
+            <button type="button" class="lcd-icon-btn" data-menu="2" aria-label="เล่นมินิเกม">🎮</button>
+            <button type="button" class="lcd-icon-btn" data-menu="3" aria-label="ให้ยา">💊</button>
+            <button type="button" class="lcd-icon-btn" data-menu="4" aria-label="ทำความสะอาด">🛁</button>
+            <button type="button" class="lcd-icon-btn" data-menu="5" aria-label="ดูสถานะ">📊</button>
           </div>
 
-          <div>
-            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
-              <span class="text-stone-600">💖 สุข</span>
-              <span id="valHappy" class="font-bold text-stone-800">80%</span>
-            </div>
-            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
-              <div id="barHappy" class="stat-bar-fill h-full bg-pink-500 rounded-full" style="width: 80%"></div>
-            </div>
+          <!-- LCD Canvas Viewport -->
+          <div class="relative w-full aspect-[4/3]">
+            <canvas id="petCanvas"></canvas>
+            <div class="lcd-grid"></div>
+            <div id="lcdOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-2 text-center"></div>
           </div>
 
-          <div>
-            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
-              <span class="text-stone-600">⚡ พลัง</span>
-              <span id="valEnergy" class="font-bold text-stone-800">90%</span>
-            </div>
-            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
-              <div id="barEnergy" class="stat-bar-fill h-full bg-amber-500 rounded-full" style="width: 90%"></div>
-            </div>
-          </div>
-
-          <div>
-            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
-              <span class="text-stone-600">🫧 สะอาด</span>
-              <span id="valClean" class="font-bold text-stone-800">100%</span>
-            </div>
-            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
-              <div id="barClean" class="stat-bar-fill h-full bg-sky-500 rounded-full" style="width: 100%"></div>
-            </div>
-          </div>
-
-          <div class="col-span-2 lg:col-span-1">
-            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
-              <span class="text-stone-600">🩺 สุขภาพ</span>
-              <span id="valHealth" class="font-bold text-stone-800">100%</span>
-            </div>
-            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
-              <div id="barHealth" class="stat-bar-fill h-full bg-teal-500 rounded-full" style="width: 100%"></div>
-            </div>
+          <!-- LCD Bottom Footer -->
+          <div id="lcdFooter" class="relative z-10 flex items-center justify-between px-2.5 py-1 border-t border-[rgba(30,42,25,0.14)] text-[9px] pixel-font">
+            <span id="lcdStageText">EGG</span>
+            <span id="lcdAlertText"></span>
           </div>
         </div>
 
-        <!-- Evolution Progress -->
-        <div class="mt-2 pt-2 lg:mt-3 lg:pt-3 border-t border-stone-100">
-          <div class="flex justify-between text-[10px] text-stone-500 mb-0.5">
-            <span id="evoLabel">ความคืบหน้าการฟักตัว</span>
-            <span id="evoPct" class="font-semibold text-stone-700">0%</span>
+        <!-- Subtle evolution bar inside bottom bezel -->
+        <div class="mt-2 px-1 flex items-center gap-2">
+          <span id="evoLabel" class="text-[9px] text-white/60 whitespace-nowrap truncate">ฟักตัว</span>
+          <div class="flex-1 h-1 bg-white/15 rounded-full overflow-hidden">
+            <div id="evoBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
           </div>
-          <div class="w-full h-1.5 bg-stone-200 rounded-full overflow-hidden">
-            <div id="evoBar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <span id="evoPct" class="text-[9px] font-semibold text-white/75 tabular-nums">0%</span>
+        </div>
+      </div>
+
+      <!-- Compact 5-Stat HUD Strip -->
+      <div class="grid grid-cols-5 gap-1.5 px-0.5">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-[10px]">
+            <span>🍙</span>
+            <span id="valHunger" class="font-bold tabular-nums" style="color: var(--text-main);">80</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+            <div id="barHunger" class="stat-fill h-full rounded-full bg-emerald-500" style="width: 80%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-[10px]">
+            <span>💖</span>
+            <span id="valHappy" class="font-bold tabular-nums" style="color: var(--text-main);">80</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+            <div id="barHappy" class="stat-fill h-full rounded-full bg-pink-500" style="width: 80%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-[10px]">
+            <span>⚡</span>
+            <span id="valEnergy" class="font-bold tabular-nums" style="color: var(--text-main);">90</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+            <div id="barEnergy" class="stat-fill h-full rounded-full bg-amber-500" style="width: 90%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-[10px]">
+            <span>🫧</span>
+            <span id="valClean" class="font-bold tabular-nums" style="color: var(--text-main);">100</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+            <div id="barClean" class="stat-fill h-full rounded-full bg-sky-500" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between text-[10px]">
+            <span>🩺</span>
+            <span id="valHealth" class="font-bold tabular-nums" style="color: var(--text-main);">100</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
+            <div id="barHealth" class="stat-fill h-full rounded-full bg-teal-500" style="width: 100%"></div>
           </div>
         </div>
       </div>
 
-      <!-- Quick Action Pad (1-row on mobile, 3x2 on desktop) -->
-      <div class="bg-white/85 backdrop-blur rounded-2xl p-2 lg:p-3.5 border border-stone-200/80 shadow-sm">
-        <div class="grid grid-cols-6 lg:grid-cols-3 gap-1.5 lg:gap-2">
-          <button id="qaMeal" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
-            <span class="text-base lg:text-lg leading-none">🍙</span>
-            <span>ข้าว</span>
-          </button>
-          <button id="qaSnack" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-pink-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
-            <span class="text-base lg:text-lg leading-none">🍰</span>
-            <span>ขนม</span>
-          </button>
-          <button id="qaPlay" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-indigo-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
-            <span class="text-base lg:text-lg leading-none">🎮</span>
-            <span>เกม</span>
-          </button>
-          <button id="qaClean" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-sky-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
-            <span class="text-base lg:text-lg leading-none">🛁</span>
-            <span>อาบ</span>
-          </button>
-          <button id="qaLights" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-slate-100 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
-            <span class="text-base lg:text-lg leading-none">💡</span>
-            <span>ไฟ</span>
-          </button>
-          <button id="qaMed" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-emerald-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
-            <span class="text-base lg:text-lg leading-none">💊</span>
-            <span>ยา</span>
-          </button>
-        </div>
+      <!-- Inline Console Toast -->
+      <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-[11px]" style="background: rgba(0, 0, 0, 0.055); color: var(--text-main);">
+        <span id="toastMessage" class="truncate">🥚 แตะไข่หรือกด B เพื่อช่วยฟักตัว!</span>
+        <span id="toastTime" class="text-[9px] shrink-0" style="color: var(--text-muted);"></span>
       </div>
 
-      <!-- Status Toast / Activity Log -->
-      <div id="statusToast" class="bg-stone-800 text-stone-100 text-[11px] px-3 py-1.5 lg:px-4 lg:py-2.5 rounded-xl shadow-sm flex items-center justify-between gap-2">
-        <span id="toastMessage" class="truncate">🥚 แตะไข่หรือกดปุ่มเพื่อเร่งการฟักตัว!</span>
-        <span id="toastTime" class="text-stone-400 shrink-0 text-[10px]"></span>
+      <!-- Tactile Hardware Buttons A / B / C -->
+      <div class="flex items-center justify-center gap-7 pt-1 pb-0.5">
+        <div class="flex flex-col items-center gap-1">
+          <button id="btnA" type="button" class="hw-btn" aria-label="ปุ่ม A เลือกเมนู">
+            <span class="pixel-font text-xs font-bold">A</span>
+          </button>
+          <span class="text-[9px] font-semibold" style="color: var(--text-muted);">เลือก</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-1 -translate-y-1">
+          <button id="btnB" type="button" class="hw-btn hw-btn-primary" aria-label="ปุ่ม B ยืนยัน">
+            <span class="pixel-font text-sm font-bold">B</span>
+          </button>
+          <span class="text-[9px] font-semibold" style="color: var(--accent);">ตกลง</span>
+        </div>
+
+        <div class="flex flex-col items-center gap-1">
+          <button id="btnC" type="button" class="hw-btn" aria-label="ปุ่ม C ยกเลิก">
+            <span class="pixel-font text-xs font-bold">C</span>
+          </button>
+          <span class="text-[9px] font-semibold" style="color: var(--text-muted);">กลับ</span>
+        </div>
       </div>
-    </aside>
+    </div>
   </main>
 
+  <!-- Bottom Floating Action Dock -->
+  <nav class="action-dock w-full max-w-[400px] grid grid-cols-6 gap-1 p-1.5 shrink-0" aria-label="ปุ่มดูแลด่วน">
+    <button id="qaMeal" type="button" class="dock-btn">
+      <span class="text-lg leading-none">🍙</span>
+      <span>ข้าว</span>
+    </button>
+    <button id="qaSnack" type="button" class="dock-btn">
+      <span class="text-lg leading-none">🍰</span>
+      <span>ขนม</span>
+    </button>
+    <button id="qaPlay" type="button" class="dock-btn">
+      <span class="text-lg leading-none">🎮</span>
+      <span>เกม</span>
+    </button>
+    <button id="qaClean" type="button" class="dock-btn">
+      <span class="text-lg leading-none">🛁</span>
+      <span>อาบ</span>
+    </button>
+    <button id="qaLights" type="button" class="dock-btn">
+      <span class="text-lg leading-none">💡</span>
+      <span>ไฟ</span>
+    </button>
+    <button id="qaMed" type="button" class="dock-btn">
+      <span class="text-lg leading-none">💊</span>
+      <span>ยา</span>
+    </button>
+  </nav>
+
   <!-- In-page Reset Confirmation Modal -->
-  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-xl border border-stone-200">
-      <h2 id="resetModalTitle" class="text-base font-bold text-stone-800 mb-2">เริ่มเลี้ยงไข่ใบใหม่?</h2>
-      <p class="text-sm text-stone-600 mb-5">ข้อมูลและอายุของสัตว์เลี้ยงตัวปัจจุบันจะถูกรีเซ็ตเป็นไข่ใบใหม่</p>
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="rounded-2xl p-5 max-w-xs w-full shadow-2xl border" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+      <h2 id="resetModalTitle" class="text-base font-bold mb-1.5">เริ่มเลี้ยงไข่ใบใหม่?</h2>
+      <p class="text-xs mb-4" style="color: var(--text-muted);">ข้อมูลและอายุของสัตว์เลี้ยงตัวปัจจุบันจะถูกรีเซ็ตเป็นไข่ใบใหม่</p>
       <div class="flex justify-end gap-2">
-        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 transition">ยกเลิก</button>
-        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">ยืนยันเริ่มใหม่</button>
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-black/10 hover:bg-black/15 transition">ยกเลิก</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white transition" style="background: var(--accent);">ยืนยันเริ่มใหม่</button>
       </div>
     </div>
   </div>
@@ -501,30 +539,29 @@
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
         egg: 'ไข่',
-        baby: 'วัยทารก',
-        child: 'วัยเด็ก',
+        baby: 'ทารก',
+        child: 'เด็ก',
         teen: 'วัยรุ่น',
-        adult_star: 'โตเต็มวัย ★',
-        adult_neko: 'โตเต็มวัย แมว',
-        adult_dino: 'โตเต็มวัย ไดโน',
+        adult_star: 'ดาว ★',
+        adult_neko: 'แมว',
+        adult_dino: 'ไดโน',
         ghost: 'กลับดาว'
       };
       const STAGE_THRESHOLDS = [
-        { stage: 'egg', nextAt: 15, label: 'ความคืบหน้าการฟักตัว' },
-        { stage: 'baby', nextAt: 75, label: 'เติบโตสู่วัยเด็ก' },
-        { stage: 'child', nextAt: 180, label: 'เติบโตสู่วัยรุ่น' },
-        { stage: 'teen', nextAt: 330, label: 'วิวัฒนาการร่างเต็มวัย' }
+        { stage: 'egg', nextAt: 15, label: 'ฟักตัว' },
+        { stage: 'baby', nextAt: 75, label: 'วัยเด็ก' },
+        { stage: 'child', nextAt: 180, label: 'วัยรุ่น' },
+        { stage: 'teen', nextAt: 330, label: 'เต็มวัย' }
       ];
 
-      // -------------------- State --------------------
       function defaultState() {
         return {
           name: 'Mochi',
           stage: 'egg',
           ageSec: 0,
-          hunger: 80,
-          happy: 80,
-          energy: 90,
+          hunger: 85,
+          happy: 85,
+          energy: 95,
           clean: 100,
           health: 100,
           weight: 5,
@@ -534,23 +571,29 @@
           careMistakes: 0,
           careGoodActions: 0,
           eggWarmth: 0,
-          theme: 'sakura',
+          theme: 'alabaster',
           muted: false,
           speed: 1,
           lastSavedAt: Date.now()
         };
       }
 
+      function normalizeTheme(t) {
+        if (t === 'alabaster' || t === 'sage' || t === 'graphite') return t;
+        return 'alabaster';
+      }
+
       let state = loadState();
+      state.theme = normalizeTheme(state.theme);
 
       // Ephemeral UI & animation state
-      let selectedMenu = 0; // 0..5
-      let uiMode = 'home'; // 'home' | 'feedMenu' | 'game' | 'stats' | 'action'
-      let feedCursor = 0; // 0: meal, 1: snack
-      let actionAnim = null; // { type, until }
-      let particles = []; // [{ x, y, vx, vy, symbol, life, maxLife }]
-      let gameState = null; // { round, score, petDir, result, waitUntil }
-      let petX = 0; // -1..1 normalized offset
+      let selectedMenu = 0;
+      let uiMode = 'home'; // 'home' | 'feedMenu' | 'game' | 'stats'
+      let feedCursor = 0;
+      let actionAnim = null;
+      let particles = [];
+      let gameState = null;
+      let petX = 0;
       let petDir = 1;
       let animTime = 0;
       let simTimer = null;
@@ -559,7 +602,6 @@
       let canvasW = 300;
       let canvasH = 225;
 
-      // -------------------- Persistence --------------------
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -576,11 +618,11 @@
           state.lastSavedAt = Date.now();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch {
-          // Ignore storage errors in restricted environments
+          // ignore
         }
       }
 
-      // -------------------- Sound Engine (Web Audio) --------------------
+      // -------------------- Audio --------------------
       function ensureAudio() {
         if (state.muted) return null;
         if (!audioCtx) {
@@ -594,7 +636,7 @@
         return audioCtx;
       }
 
-      function playTone(freq, duration = 0.08, type = 'square', gainPeak = 0.06, delay = 0) {
+      function playTone(freq, duration = 0.08, type = 'square', gainPeak = 0.055, delay = 0) {
         const ctx = ensureAudio();
         if (!ctx) return;
         const now = ctx.currentTime + delay;
@@ -611,28 +653,27 @@
         osc.stop(now + duration + 0.02);
       }
 
-      function sfxClick() { playTone(880, 0.045, 'square', 0.045); }
-      function sfxConfirm() { playTone(660, 0.055, 'square', 0.05); playTone(990, 0.075, 'square', 0.05, 0.06); }
-      function sfxBack() { playTone(520, 0.06, 'square', 0.045); playTone(360, 0.08, 'square', 0.04, 0.06); }
+      function sfxClick() { playTone(880, 0.04, 'square', 0.04); }
+      function sfxConfirm() { playTone(660, 0.05, 'square', 0.045); playTone(990, 0.07, 'square', 0.045, 0.055); }
+      function sfxBack() { playTone(520, 0.05, 'square', 0.04); playTone(360, 0.07, 'square', 0.035, 0.055); }
       function sfxHappy() {
-        playTone(523, 0.07, 'square', 0.05, 0);
-        playTone(659, 0.07, 'square', 0.05, 0.08);
-        playTone(784, 0.11, 'square', 0.055, 0.16);
+        playTone(523, 0.065, 'square', 0.045, 0);
+        playTone(659, 0.065, 'square', 0.045, 0.075);
+        playTone(784, 0.1, 'square', 0.05, 0.15);
       }
       function sfxEvolve() {
-        [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.1, 'square', 0.06, i * 0.09));
+        [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.095, 'square', 0.055, i * 0.085));
       }
       function sfxAlert() {
-        playTone(300, 0.11, 'sawtooth', 0.05, 0);
-        playTone(260, 0.14, 'sawtooth', 0.05, 0.13);
+        playTone(300, 0.1, 'sawtooth', 0.045, 0);
+        playTone(260, 0.13, 'sawtooth', 0.045, 0.12);
       }
       function sfxSad() {
-        playTone(440, 0.1, 'triangle', 0.06, 0);
-        playTone(349, 0.12, 'triangle', 0.06, 0.11);
-        playTone(261, 0.2, 'triangle', 0.06, 0.24);
+        playTone(440, 0.1, 'triangle', 0.055, 0);
+        playTone(349, 0.12, 'triangle', 0.055, 0.11);
+        playTone(261, 0.2, 'triangle', 0.055, 0.24);
       }
 
-      // -------------------- Helpers --------------------
       function clamp(v, min = 0, max = 100) {
         return Math.max(min, Math.min(max, Number.isFinite(v) ? v : min));
       }
@@ -648,30 +689,29 @@
         const timeEl = document.getElementById('toastTime');
         if (el) el.textContent = msg;
         if (timeEl) {
-          const d = new Date();
-          timeEl.textContent = d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+          timeEl.textContent = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
         }
       }
 
       function spawnParticle(symbol, count = 3) {
         for (let i = 0; i < count; i++) {
           particles.push({
-            x: 0.5 + (Math.random() - 0.5) * 0.32,
+            x: 0.5 + (Math.random() - 0.5) * 0.3,
             y: 0.45 + (Math.random() - 0.5) * 0.12,
-            vx: (Math.random() - 0.5) * 0.18,
-            vy: -0.25 - Math.random() * 0.15,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: -0.24 - Math.random() * 0.14,
             symbol,
             life: 0,
-            maxLife: 1.1 + Math.random() * 0.4
+            maxLife: 1.05 + Math.random() * 0.35
           });
         }
       }
 
-      function triggerActionAnim(type, durationMs = 1400) {
+      function triggerActionAnim(type, durationMs = 1200) {
         actionAnim = { type, until: performance.now() + durationMs };
       }
 
-      // -------------------- DOM Elements --------------------
+      // -------------------- DOM --------------------
       const canvas = document.getElementById('petCanvas');
       const ctx = canvas.getContext('2d');
       const lcdWrap = document.getElementById('lcdWrap');
@@ -691,8 +731,7 @@
       const resetBtn = document.getElementById('resetBtn');
       const resetModal = document.getElementById('resetModal');
 
-      // -------------------- Pixel Sprite Art --------------------
-      // Grids: '.' transparent, '#' dark ink, 'w' highlight/white, 'r' cheek/blush
+      // -------------------- Sprites --------------------
       const SPRITES = {
         egg: [
           '....####....',
@@ -804,27 +843,23 @@
         const cols = grid[0].length;
         const startX = Math.round(cx - (cols * pixelSize) / 2);
         const startY = Math.round(cy - (rows * pixelSize) / 2);
-
-        const ink = night ? '#b9e69b' : '#1e2a19';
-        const fill = night ? '#273a28' : '#dde8cf';
-        const blush = night ? '#6db86a' : '#556949';
+        const ink = night ? '#a9e68d' : '#1e2a19';
+        const fill = night ? '#243624' : '#dfe8cf';
+        const blush = night ? '#6db86a' : '#586d4c';
 
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
             const ch = grid[r][flipX ? cols - 1 - c : c];
             if (ch === '.') continue;
-            if (ch === '#') ctx.fillStyle = ink;
-            else if (ch === 'w') ctx.fillStyle = fill;
-            else if (ch === 'r') ctx.fillStyle = blush;
+            ctx.fillStyle = ch === '#' ? ink : ch === 'w' ? fill : blush;
             ctx.fillRect(startX + c * pixelSize, startY + r * pixelSize, pixelSize, pixelSize);
           }
         }
       }
 
-      // -------------------- Simulation & Evolution --------------------
+      // -------------------- Simulation (Cozy Balanced) --------------------
       function evolveIfReady() {
         if (state.stage === 'ghost') return;
-
         if (state.stage === 'egg' && (state.ageSec >= 15 || state.eggWarmth >= 100)) {
           state.stage = 'baby';
           state.eggWarmth = 0;
@@ -858,13 +893,12 @@
           state.weight = Math.max(state.weight, 26);
           sfxEvolve();
           spawnParticle('👑', 5);
-          setToast(`👑 ${state.name} วิวัฒนาการเป็น ${STAGE_LABELS[state.stage]}!`);
+          setToast(`👑 ${state.name} โตเต็มวัยเป็นร่าง${STAGE_LABELS[state.stage]}!`);
         }
       }
 
       function tickSimulation() {
         if (state.stage === 'ghost') return;
-
         const dt = state.speed;
         state.ageSec += dt;
 
@@ -875,7 +909,6 @@
           return;
         }
 
-        // Cozy, balanced decay & sleep logic (slow enough for casual mobile play)
         if (!state.lightsOn) {
           state.energy = clamp(state.energy + 2.5 * dt);
           state.hunger = clamp(state.hunger - 0.02 * dt);
@@ -887,23 +920,20 @@
           state.clean = clamp(state.clean - 0.04 * dt);
         }
 
-        // Occasional poop drop (about once every ~6-7 min at 1x)
         if (state.lightsOn && state.poops < 3 && Math.random() < 0.0025 * dt) {
           state.poops += 1;
           state.clean = clamp(state.clean - 12);
           sfxAlert();
-          setToast(`💩 ${state.name} อึแล้ว! กดอาบน้ำทำความสะอาดด้วยนะ`);
+          setToast(`💩 ${state.name} อึแล้ว! กดปุ่มอาบน้ำนะ`);
         }
 
-        // Sickness chance only after prolonged neglect
         const poorCondition = state.clean < 15 || state.poops >= 3 || state.hunger < 10;
         if (!state.sick && poorCondition && Math.random() < 0.005 * dt) {
           state.sick = true;
           sfxAlert();
-          setToast(`🤒 ${state.name} ไม่สบาย! รีบให้ยาเลย`);
+          setToast(`🤒 ${state.name} ไม่สบาย! รีบกดให้ยาเลย`);
         }
 
-        // Gentle health impact + faster natural recovery
         if (state.sick && state.hunger === 0) {
           state.health = clamp(state.health - 0.18 * dt);
           if (Math.random() < 0.04 * dt) state.careMistakes += 1;
@@ -914,17 +944,15 @@
           state.health = clamp(state.health + 0.5 * dt);
         }
 
-        // Low energy sleepy hint
-        if (state.energy < 15 && state.lightsOn && Math.random() < 0.08) {
-          setToast(`😴 ${state.name} ง่วงแล้ว ลองปิดไฟให้นอนพักดูนะ`);
+        if (state.energy < 15 && state.lightsOn && Math.random() < 0.06) {
+          setToast(`😴 ${state.name} ง่วงแล้ว ปิดไฟให้นอนพักได้นะ`);
         }
 
-        // Check ghost (game over)
         if (state.health <= 0) {
           state.stage = 'ghost';
           uiMode = 'home';
           sfxSad();
-          setToast(`👻 ${state.name} เดินทางกลับดาวแล้ว กด "ไข่ใหม่" เพื่อเริ่มเล่นใหม่`);
+          setToast(`👻 ${state.name} กลับดาวแล้ว กด ↻ เพื่อเริ่มไข่ใหม่`);
         } else {
           evolveIfReady();
         }
@@ -940,38 +968,29 @@
 
       // -------------------- Actions --------------------
       function doFeed(kind) {
-        if (state.stage === 'ghost' || state.stage === 'egg') {
-          if (state.stage === 'egg') warmEgg();
-          return;
-        }
-        if (!state.lightsOn) {
-          setToast('💡 เปิดไฟก่อนให้อาหารนะ');
-          sfxAlert();
-          return;
-        }
+        if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
+        if (state.stage === 'egg') { warmEgg(); return; }
+        if (!state.lightsOn) { setToast('💡 เปิดไฟก่อนให้อาหารนะ'); sfxAlert(); return; }
+
         if (kind === 'meal') {
-          if (state.hunger >= 98) {
-            setToast(`${state.name} อิ่มมากแล้ว!`);
-            sfxBack();
-            return;
-          }
+          if (state.hunger >= 98) { setToast(`${state.name} อิ่มมากแล้ว!`); sfxBack(); return; }
           state.hunger = clamp(state.hunger + 30);
           state.energy = clamp(state.energy + 6);
           state.weight = Math.min(99, state.weight + 2);
           state.careGoodActions += 1;
           spawnParticle('🍙', 3);
-          triggerActionAnim('eat', 1300);
+          triggerActionAnim('eat', 1200);
           sfxHappy();
-          setToast(`🍙 ป้อนข้าว ${state.name} แล้ว (+30% ความอิ่ม)`);
+          setToast(`🍙 ป้อนข้าว ${state.name} แล้ว (+30% อิ่ม)`);
         } else {
           state.hunger = clamp(state.hunger + 12);
           state.happy = clamp(state.happy + 22);
           state.weight = Math.min(99, state.weight + 3);
           state.careGoodActions += 1;
           spawnParticle('💖', 4);
-          triggerActionAnim('eat', 1300);
+          triggerActionAnim('eat', 1200);
           sfxHappy();
-          setToast(`🍰 ให้ขนม ${state.name} แล้ว (+22% ความสุข)`);
+          setToast(`🍰 ให้ขนม ${state.name} แล้ว (+22% สุข)`);
         }
         uiMode = 'home';
         saveState();
@@ -983,24 +1002,20 @@
         state.lightsOn = !state.lightsOn;
         uiMode = 'home';
         sfxClick();
-        if (state.lightsOn) {
-          setToast(`☀️ เปิดไฟแล้ว อรุณสวัสดิ์ ${state.name}!`);
-        } else {
-          setToast(`🌙 ปิดไฟแล้ว ราตรีสวัสดิ์ ${state.name} (กำลังฟื้นพลังงาน)`);
-        }
+        setToast(state.lightsOn ? `☀️ อรุณสวัสดิ์ ${state.name}!` : `🌙 ราตรีสวัสดิ์ ${state.name} (กำลังชาร์จพลัง)`);
         saveState();
         renderUI();
       }
 
       function doClean() {
-        if (state.stage === 'ghost') return;
+        if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
         state.poops = 0;
         state.clean = 100;
         state.happy = clamp(state.happy + 10);
         state.careGoodActions += 1;
         spawnParticle('🫧', 5);
-        triggerActionAnim('clean', 1300);
+        triggerActionAnim('clean', 1200);
         sfxHappy();
         uiMode = 'home';
         setToast(`🛁 อาบน้ำให้ ${state.name} สะอาดวิบวับ!`);
@@ -1009,7 +1024,7 @@
       }
 
       function doMedicine() {
-        if (state.stage === 'ghost') return;
+        if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
         if (!state.sick && state.health >= 95) {
           setToast(`${state.name} แข็งแรงดี ยังไม่ต้องกินยานะ`);
           sfxBack();
@@ -1033,29 +1048,18 @@
         spawnParticle('💖', 2);
         triggerActionAnim('shake', 600);
         sfxConfirm();
-        if (state.eggWarmth >= 100) {
-          evolveIfReady();
-        } else {
-          setToast(`🥚 ไข่เริ่มขยับแล้ว! (${state.eggWarmth}%)`);
-        }
+        if (state.eggWarmth >= 100) evolveIfReady();
+        else setToast(`🥚 ไข่เริ่มขยับแล้ว! (${state.eggWarmth}%)`);
         saveState();
         renderUI();
       }
 
-      // -------------------- Mini-Game (Look Left / Right) --------------------
+      // -------------------- Mini-Game --------------------
       function startMiniGame() {
-        if (state.stage === 'ghost') return;
+        if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
-        if (!state.lightsOn) {
-          setToast('💡 เปิดไฟก่อนเล่นเกมนะ');
-          sfxAlert();
-          return;
-        }
-        if (state.energy < 10) {
-          setToast(`😴 ${state.name} เหนื่อยเกินไป ปิดไฟให้นอนก่อนนะ`);
-          sfxAlert();
-          return;
-        }
+        if (!state.lightsOn) { setToast('💡 เปิดไฟก่อนเล่นเกมนะ'); sfxAlert(); return; }
+        if (state.energy < 10) { setToast(`😴 ${state.name} ง่วงเกินไป ปิดไฟนอนก่อนนะ`); sfxAlert(); return; }
         uiMode = 'game';
         gameState = { round: 1, maxRounds: 5, score: 0, phase: 'pick', petDir: null, lastWin: null };
         sfxConfirm();
@@ -1072,13 +1076,8 @@
         petX = petPick === 'left' ? -0.55 : 0.55;
         petDir = petPick === 'left' ? -1 : 1;
 
-        if (win) {
-          gameState.score += 1;
-          sfxHappy();
-          spawnParticle('⭐', 3);
-        } else {
-          sfxBack();
-        }
+        if (win) { gameState.score += 1; sfxHappy(); spawnParticle('⭐', 3); }
+        else { sfxBack(); }
         renderUI();
 
         setTimeout(() => {
@@ -1086,11 +1085,11 @@
           if (gameState.round >= gameState.maxRounds) {
             const rewardHappy = 10 + gameState.score * 6;
             state.happy = clamp(state.happy + rewardHappy);
-            state.energy = clamp(state.energy - 12);
-            state.hunger = clamp(state.hunger - 6);
+            state.energy = clamp(state.energy - 8);
+            state.hunger = clamp(state.hunger - 4);
             state.weight = Math.max(5, state.weight - 1);
             state.careGoodActions += 1;
-            setToast(`🎮 จบเกม! ทายถูก ${gameState.score}/${gameState.maxRounds} ครั้ง (+${rewardHappy}% ความสุข)`);
+            setToast(`🎮 ทายถูก ${gameState.score}/${gameState.maxRounds} (+${rewardHappy}% ความสุข)`);
             uiMode = 'home';
             gameState = null;
             petX = 0;
@@ -1103,65 +1102,33 @@
             petX = 0;
             renderUI();
           }
-        }, 850);
+        }, 800);
       }
 
-      // -------------------- Button Handlers (A / B / C) --------------------
+      // -------------------- Buttons A / B / C --------------------
       function handleBtnA() {
         sfxClick();
-        if (uiMode === 'feedMenu') {
-          feedCursor = feedCursor === 0 ? 1 : 0;
-          renderUI();
-          return;
-        }
-        if (uiMode === 'game') {
-          pickGameDirection('left');
-          return;
-        }
+        if (uiMode === 'feedMenu') { feedCursor = feedCursor === 0 ? 1 : 0; renderUI(); return; }
+        if (uiMode === 'game') { pickGameDirection('left'); return; }
         selectedMenu = (selectedMenu + 1) % MENU_NAMES.length;
         renderUI();
       }
 
       function handleBtnB() {
-        if (state.stage === 'egg' && uiMode === 'home') {
-          warmEgg();
-          return;
-        }
-        if (uiMode === 'feedMenu') {
-          doFeed(feedCursor === 0 ? 'meal' : 'snack');
-          return;
-        }
-        if (uiMode === 'game') {
-          pickGameDirection('right');
-          return;
-        }
-        if (uiMode === 'stats') {
-          uiMode = 'home';
-          sfxBack();
-          renderUI();
-          return;
-        }
+        if (state.stage === 'egg' && uiMode === 'home') { warmEgg(); return; }
+        if (uiMode === 'feedMenu') { doFeed(feedCursor === 0 ? 'meal' : 'snack'); return; }
+        if (uiMode === 'game') { pickGameDirection('right'); return; }
+        if (uiMode === 'stats') { uiMode = 'home'; sfxBack(); renderUI(); return; }
 
         const action = MENU_NAMES[selectedMenu];
         if (action === 'feed') {
-          if (state.stage === 'ghost') return;
-          uiMode = 'feedMenu';
-          feedCursor = 0;
-          sfxConfirm();
-          renderUI();
-        } else if (action === 'lights') {
-          doToggleLights();
-        } else if (action === 'play') {
-          startMiniGame();
-        } else if (action === 'medicine') {
-          doMedicine();
-        } else if (action === 'clean') {
-          doClean();
-        } else if (action === 'stats') {
-          uiMode = 'stats';
-          sfxConfirm();
-          renderUI();
-        }
+          if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
+          uiMode = 'feedMenu'; feedCursor = 0; sfxConfirm(); renderUI();
+        } else if (action === 'lights') doToggleLights();
+        else if (action === 'play') startMiniGame();
+        else if (action === 'medicine') doMedicine();
+        else if (action === 'clean') doClean();
+        else if (action === 'stats') { uiMode = 'stats'; sfxConfirm(); renderUI(); }
       }
 
       function handleBtnC() {
@@ -1176,12 +1143,12 @@
         }
       }
 
-      // -------------------- UI Rendering --------------------
+      // -------------------- UI Render --------------------
       function setBar(barId, valId, value, colorFn) {
         const bar = document.getElementById(barId);
         const val = document.getElementById(valId);
         const v = Math.round(clamp(value));
-        if (val) val.textContent = `${v}%`;
+        if (val) val.textContent = `${v}`;
         if (bar) {
           bar.style.width = `${v}%`;
           bar.style.backgroundColor = colorFn(v);
@@ -1198,12 +1165,12 @@
 
         if (uiMode === 'feedMenu') {
           lcdOverlay.innerHTML = `
-            <div class="bg-[#c6d4b3]/95 border-2 border-[#1e2a19] rounded-xl px-4 py-3 text-[#1e2a19] pixel-font shadow-sm w-[82%]">
-              <div class="text-[11px] font-bold mb-2 border-b border-[#1e2a19]/30 pb-1">เลือกอาหาร</div>
-              <button type="button" id="ovMeal" class="w-full text-left px-2 py-1.5 rounded text-xs flex items-center justify-between ${feedCursor === 0 ? 'bg-[#1e2a19] text-[#c6d4b3]' : 'hover:bg-[#1e2a19]/10'}">
+            <div class="bg-[#c8d5b3]/95 border-2 border-[#1e2a19] rounded-xl px-4 py-2.5 text-[#1e2a19] pixel-font shadow-sm w-[78%]">
+              <div class="text-[11px] font-bold mb-1.5 border-b border-[#1e2a19]/30 pb-1">เลือกอาหาร</div>
+              <button type="button" id="ovMeal" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between ${feedCursor === 0 ? 'bg-[#1e2a19] text-[#c8d5b3]' : ''}">
                 <span>${feedCursor === 0 ? '▸' : ' '} ข้าว</span><span>+30</span>
               </button>
-              <button type="button" id="ovSnack" class="w-full text-left px-2 py-1.5 rounded text-xs flex items-center justify-between mt-1 ${feedCursor === 1 ? 'bg-[#1e2a19] text-[#c6d4b3]' : 'hover:bg-[#1e2a19]/10'}">
+              <button type="button" id="ovSnack" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between mt-1 ${feedCursor === 1 ? 'bg-[#1e2a19] text-[#c8d5b3]' : ''}">
                 <span>${feedCursor === 1 ? '▸' : ' '} ขนม</span><span>+สุข</span>
               </button>
             </div>
@@ -1214,20 +1181,15 @@
         }
 
         if (uiMode === 'game' && gameState) {
-          const status =
-            gameState.phase === 'pick'
-              ? 'ทายทางกระโดด!'
-              : gameState.lastWin
-              ? 'ทายถูก! ⭐'
-              : 'ผิดจ้า~';
+          const status = gameState.phase === 'pick' ? 'ทายทางกระโดด!' : gameState.lastWin ? 'ถูก! ⭐' : 'ผิดจ้า~';
           lcdOverlay.innerHTML = `
-            <div class="mt-auto w-full bg-[#1e2a19]/88 text-[#c6d4b3] rounded-lg px-2.5 py-2 pixel-font text-[10px] flex items-center justify-between gap-2">
-              <button type="button" id="ovLeft" class="px-2 py-1 rounded bg-[#c6d4b3] text-[#1e2a19] font-bold active:scale-95">← A</button>
-              <div class="text-center leading-tight">
+            <div class="mt-auto w-full bg-[#1e2a19]/90 text-[#c8d5b3] rounded-lg px-2 py-1.5 pixel-font text-[10px] flex items-center justify-between gap-2">
+              <button type="button" id="ovLeft" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">← A</button>
+              <div class="leading-tight text-center">
                 <div>R${gameState.round}/${gameState.maxRounds} • ${gameState.score}★</div>
-                <div class="text-[9px] opacity-90">${status}</div>
+                <div class="text-[9px]">${status}</div>
               </div>
-              <button type="button" id="ovRight" class="px-2 py-1 rounded bg-[#c6d4b3] text-[#1e2a19] font-bold active:scale-95">B →</button>
+              <button type="button" id="ovRight" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">B →</button>
             </div>
           `;
           document.getElementById('ovLeft')?.addEventListener('click', () => pickGameDirection('left'));
@@ -1236,47 +1198,40 @@
         }
 
         if (uiMode === 'stats') {
-          const ageYears = Math.floor(state.ageSec / 60);
+          const ageMin = Math.floor(state.ageSec / 60);
           lcdOverlay.innerHTML = `
-            <div class="bg-[#c6d4b3]/95 border-2 border-[#1e2a19] rounded-xl px-4 py-3 text-[#1e2a19] pixel-font shadow-sm w-[86%] text-left text-[11px] space-y-1">
+            <div class="bg-[#c8d5b3]/95 border-2 border-[#1e2a19] rounded-xl px-4 py-2.5 text-[#1e2a19] pixel-font shadow-sm w-[82%] text-left text-[11px] space-y-1">
               <div class="font-bold border-b border-[#1e2a19]/30 pb-1 flex justify-between">
-                <span>${state.name}</span><span>${ageYears}Y</span>
+                <span>${state.name}</span><span>${ageMin}Y</span>
               </div>
               <div class="flex justify-between"><span>HUNGER</span><span>${Math.round(state.hunger)}%</span></div>
               <div class="flex justify-between"><span>HAPPY</span><span>${Math.round(state.happy)}%</span></div>
               <div class="flex justify-between"><span>ENERGY</span><span>${Math.round(state.energy)}%</span></div>
               <div class="flex justify-between"><span>WEIGHT</span><span>${state.weight}g</span></div>
               <div class="flex justify-between"><span>CARE</span><span>${computeCareScore()}%</span></div>
-              <div class="pt-1 text-center text-[9px] opacity-75">กด B/C เพื่อปิด</div>
+              <div class="pt-0.5 text-center text-[9px] opacity-75">กด B/C ปิด</div>
             </div>
           `;
         }
       }
 
       function renderUI() {
-        // Theme
         document.body.dataset.theme = state.theme;
         document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
           const active = btn.dataset.themeBtn === state.theme;
           btn.classList.toggle('ring-2', active);
-          btn.classList.toggle('ring-rose-400', active && state.theme === 'sakura');
-          btn.classList.toggle('ring-emerald-500', active && state.theme === 'matcha');
-          btn.classList.toggle('ring-sky-500', active && state.theme === 'sky');
+          btn.classList.toggle('ring-[#d96b4e]', active && state.theme === 'alabaster');
+          btn.classList.toggle('ring-[#3d7d52]', active && state.theme === 'sage');
+          btn.classList.toggle('ring-[#f0a83e]', active && state.theme === 'graphite');
         });
 
-        // LCD Night Mode
         lcdWrap.classList.toggle('lights-off', !state.lightsOn);
-
-        // LCD Icons
         document.querySelectorAll('.lcd-icon-btn').forEach((btn) => {
           btn.classList.toggle('active', Number(btn.dataset.menu) === selectedMenu);
         });
 
-        // LCD Footer
         const lcdFooter = document.getElementById('lcdFooter');
-        if (lcdFooter) {
-          lcdFooter.style.color = state.lightsOn ? '#1e2a19' : '#b9e69b';
-        }
+        if (lcdFooter) lcdFooter.style.color = state.lightsOn ? '#1e2a19' : '#a9e68d';
         lcdStageText.textContent = state.stage.replace('_', ' ').toUpperCase();
         const alerts = [];
         if (state.sick) alerts.push('SICK!');
@@ -1284,39 +1239,30 @@
         if (!state.lightsOn) alerts.push('ZZZ');
         lcdAlertText.textContent = alerts.join(' ');
 
-        // Controls text
-        speedBtn.textContent = `⏱ ${state.speed}x`;
+        speedBtn.textContent = `${state.speed}x`;
         muteBtn.textContent = state.muted ? '🔇' : '🔊';
 
-        // Pet Info
-        if (document.activeElement !== petNameInput) {
-          petNameInput.value = state.name;
-        }
+        if (document.activeElement !== petNameInput) petNameInput.value = state.name;
         stageBadge.textContent = STAGE_LABELS[state.stage] || state.stage;
-        const ageMin = Math.floor(state.ageSec / 60);
-        ageValue.textContent = `${ageMin} ปี`;
-        weightValue.textContent = `${state.weight} g`;
+        ageValue.textContent = `${Math.floor(state.ageSec / 60)} ปี`;
+        weightValue.textContent = `${state.weight}g`;
         careScoreValue.textContent = `${computeCareScore()}%`;
 
-        // Bars
-        setBar('barHunger', 'valHunger', state.hunger, (v) => (v < 30 ? '#ef4444' : v < 60 ? '#f59e0b' : '#10b981'));
-        setBar('barHappy', 'valHappy', state.happy, (v) => (v < 30 ? '#ef4444' : '#ec4899'));
+        setBar('barHunger', 'valHunger', state.hunger, (v) => (v < 25 ? '#ef4444' : v < 55 ? '#f59e0b' : '#10b981'));
+        setBar('barHappy', 'valHappy', state.happy, (v) => (v < 25 ? '#ef4444' : '#ec4899'));
         setBar('barEnergy', 'valEnergy', state.energy, (v) => (v < 25 ? '#ef4444' : '#f59e0b'));
-        setBar('barClean', 'valClean', state.clean, (v) => (v < 35 ? '#ef4444' : '#0ea5e9'));
+        setBar('barClean', 'valClean', state.clean, (v) => (v < 30 ? '#ef4444' : '#0ea5e9'));
         setBar('barHealth', 'valHealth', state.health, (v) => (v < 35 ? '#ef4444' : '#14b8a6'));
 
-        // Evolution Bar
         const stageMeta = STAGE_THRESHOLDS.find((s) => s.stage === state.stage);
         if (state.stage === 'ghost') {
-          evoLabel.textContent = 'สิ้นสุดการเดินทาง';
+          evoLabel.textContent = 'กลับดาว';
           evoPct.textContent = '—';
           evoBar.style.width = '100%';
-          evoBar.className = 'h-full bg-stone-400 rounded-full';
         } else if (stageMeta) {
           let pct = 0;
-          if (state.stage === 'egg') {
-            pct = Math.max((state.ageSec / stageMeta.nextAt) * 100, state.eggWarmth);
-          } else {
+          if (state.stage === 'egg') pct = Math.max((state.ageSec / stageMeta.nextAt) * 100, state.eggWarmth);
+          else {
             const prevIdx = STAGE_THRESHOLDS.findIndex((s) => s.stage === state.stage) - 1;
             const prevAt = prevIdx >= 0 ? STAGE_THRESHOLDS[prevIdx].nextAt : 0;
             pct = ((state.ageSec - prevAt) / (stageMeta.nextAt - prevAt)) * 100;
@@ -1325,18 +1271,16 @@
           evoLabel.textContent = stageMeta.label;
           evoPct.textContent = `${pct}%`;
           evoBar.style.width = `${pct}%`;
-          evoBar.className = 'h-full bg-indigo-500 rounded-full transition-all duration-300';
         } else {
-          evoLabel.textContent = 'เติบโตเต็มที่แล้ว';
+          evoLabel.textContent = 'เต็มวัย';
           evoPct.textContent = 'MAX';
           evoBar.style.width = '100%';
-          evoBar.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
         }
 
         renderOverlay();
       }
 
-      // -------------------- Canvas Resize & Animation Loop --------------------
+      // -------------------- Canvas --------------------
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1350,18 +1294,15 @@
       function renderCanvas(now) {
         const dt = 0.016;
         animTime += dt;
-
         ctx.clearRect(0, 0, canvasW, canvasH);
         const night = !state.lightsOn;
 
-        // Subtle pixel ground line
-        ctx.fillStyle = night ? 'rgba(185, 230, 155, 0.22)' : 'rgba(30, 42, 25, 0.22)';
+        ctx.fillStyle = night ? 'rgba(169, 230, 141, 0.2)' : 'rgba(30, 42, 25, 0.2)';
         const groundY = canvasH * 0.82;
         ctx.fillRect(16, groundY, canvasW - 32, 3);
 
-        // Idle wandering
         if (uiMode === 'home' && state.lightsOn && state.stage !== 'egg' && state.stage !== 'ghost') {
-          petX += petDir * 0.0032;
+          petX += petDir * 0.003;
           if (petX > 0.35) petDir = -1;
           if (petX < -0.35) petDir = 1;
         } else if (state.stage === 'egg' || state.stage === 'ghost' || !state.lightsOn) {
@@ -1369,12 +1310,11 @@
         }
 
         const pixelSize = Math.max(5, Math.floor(Math.min(canvasW, canvasH) / 28));
-        let cx = canvasW / 2 + petX * (canvasW * 0.36);
+        let cx = canvasW / 2 + petX * (canvasW * 0.34);
         let bounce = 0;
 
         if (state.stage === 'egg') {
-          const wobble = Math.sin(animTime * (actionAnim ? 16 : 3.5)) * (actionAnim ? 6 : 2);
-          cx += wobble;
+          cx += Math.sin(animTime * (actionAnim ? 16 : 3.5)) * (actionAnim ? 6 : 2);
           bounce = Math.abs(Math.sin(animTime * 2.5)) * 2;
         } else if (state.stage === 'ghost') {
           bounce = Math.sin(animTime * 2.2) * 6 + pixelSize * 3.5;
@@ -1384,57 +1324,42 @@
           bounce = Math.abs(Math.sin(animTime * (actionAnim ? 9 : 4.2))) * (actionAnim ? 10 : 5);
         }
 
-        // Clear expired action animation
-        if (actionAnim && now > actionAnim.until) {
-          actionAnim = null;
-        }
+        if (actionAnim && now > actionAnim.until) actionAnim = null;
 
-        const cy = groundY - (pixelSize * 5) - bounce;
+        const cy = groundY - pixelSize * 5 - bounce;
 
-        // Draw Poop piles on floor
         for (let i = 0; i < state.poops; i++) {
-          drawSprite(SPRITES.poop, canvasW - 34 - i * 32, groundY - pixelSize * 3, Math.max(4, pixelSize - 2), false, night);
+          drawSprite(SPRITES.poop, canvasW - 32 - i * 30, groundY - pixelSize * 3, Math.max(4, pixelSize - 2), false, night);
         }
 
-        // Draw Pet Sprite
         const sprite = SPRITES[state.stage] || SPRITES.baby;
         drawSprite(sprite, cx, cy, pixelSize, petDir < 0 && state.stage !== 'egg', night);
 
-        // Draw floating Zzz when lights are off
         if (!state.lightsOn && state.stage !== 'ghost') {
-          ctx.fillStyle = '#b9e69b';
+          ctx.fillStyle = '#a9e68d';
           ctx.font = `bold ${Math.max(12, pixelSize * 2)}px Silkscreen, monospace`;
           const zOff = (animTime * 18) % 24;
           ctx.globalAlpha = 1 - zOff / 24;
           ctx.fillText('Z', cx + pixelSize * 5, cy - pixelSize * 3 - zOff);
           ctx.globalAlpha = 0.7;
-          ctx.fillText('z', cx + pixelSize * 7.5, cy - pixelSize * 1.5 - zOff * 0.7);
+          ctx.fillText('z', cx + pixelSize * 7.2, cy - pixelSize * 1.5 - zOff * 0.7);
           ctx.globalAlpha = 1;
         }
 
-        // Draw Sick icon
-        if (state.sick && state.stage !== 'ghost') {
-          ctx.fillStyle = night ? '#b9e69b' : '#1e2a19';
+        if (state.sick && state.stage !== 'ghost' && Math.floor(animTime * 2) % 2 === 0) {
           ctx.font = `bold ${Math.max(14, pixelSize * 2.2)}px sans-serif`;
-          if (Math.floor(animTime * 2) % 2 === 0) {
-            ctx.fillText('💀', cx - pixelSize * 8, cy - pixelSize * 4);
-          }
+          ctx.fillText('💀', cx - pixelSize * 8, cy - pixelSize * 4);
         }
 
-        // Draw Action Particles
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.life += dt;
-          if (p.life >= p.maxLife) {
-            particles.splice(i, 1);
-            continue;
-          }
+          if (p.life >= p.maxLife) { particles.splice(i, 1); continue; }
           p.x += p.vx * dt;
           p.y += p.vy * dt;
-          const alpha = 1 - p.life / p.maxLife;
           ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.font = `${Math.max(14, pixelSize * 2.5)}px sans-serif`;
+          ctx.globalAlpha = 1 - p.life / p.maxLife;
+          ctx.font = `${Math.max(14, pixelSize * 2.4)}px sans-serif`;
           ctx.textAlign = 'center';
           ctx.fillText(p.symbol, p.x * canvasW, p.y * canvasH);
           ctx.restore();
@@ -1443,17 +1368,13 @@
         rafId = requestAnimationFrame(renderCanvas);
       }
 
-      // -------------------- Event Bindings --------------------
+      // -------------------- Bindings --------------------
       document.getElementById('btnA').addEventListener('click', handleBtnA);
       document.getElementById('btnB').addEventListener('click', handleBtnB);
       document.getElementById('btnC').addEventListener('click', handleBtnC);
 
-      // Tap directly on canvas to warm egg
-      canvas.addEventListener('click', () => {
-        if (state.stage === 'egg') warmEgg();
-      });
+      canvas.addEventListener('click', () => { if (state.stage === 'egg') warmEgg(); });
 
-      // Top LCD Icons
       document.querySelectorAll('.lcd-icon-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           selectedMenu = Number(btn.dataset.menu);
@@ -1461,7 +1382,6 @@
         });
       });
 
-      // Quick Actions
       document.getElementById('qaMeal').addEventListener('click', () => doFeed('meal'));
       document.getElementById('qaSnack').addEventListener('click', () => doFeed('snack'));
       document.getElementById('qaPlay').addEventListener('click', startMiniGame);
@@ -1469,26 +1389,23 @@
       document.getElementById('qaLights').addEventListener('click', doToggleLights);
       document.getElementById('qaMed').addEventListener('click', doMedicine);
 
-      // Theme buttons
       document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.theme = btn.dataset.themeBtn;
+          state.theme = normalizeTheme(btn.dataset.themeBtn);
           sfxClick();
           saveState();
           renderUI();
         });
       });
 
-      // Speed toggle (1x / 5x / 10x)
       speedBtn.addEventListener('click', () => {
         state.speed = state.speed === 1 ? 5 : state.speed === 5 ? 10 : 1;
         sfxClick();
-        setToast(`⏱ ปรับความเร็วเวลาเป็น ${state.speed}x`);
+        setToast(`⏱ ความเร็วเวลา ${state.speed}x`);
         saveState();
         renderUI();
       });
 
-      // Mute toggle
       muteBtn.addEventListener('click', () => {
         state.muted = !state.muted;
         if (!state.muted) sfxClick();
@@ -1496,21 +1413,13 @@
         renderUI();
       });
 
-      // Pet Name
       petNameInput.addEventListener('input', () => {
-        const clean = petNameInput.value.trim();
-        state.name = clean || 'Mochi';
+        state.name = petNameInput.value.trim() || 'Mochi';
         saveState();
       });
 
-      // Reset Modal
-      resetBtn.addEventListener('click', () => {
-        sfxClick();
-        resetModal.classList.remove('hidden');
-      });
-      document.getElementById('cancelResetBtn').addEventListener('click', () => {
-        resetModal.classList.add('hidden');
-      });
+      resetBtn.addEventListener('click', () => { sfxClick(); resetModal.classList.remove('hidden'); });
+      document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.add('hidden'));
       document.getElementById('confirmResetBtn').addEventListener('click', () => {
         const keptTheme = state.theme;
         const keptMuted = state.muted;
@@ -1525,36 +1434,23 @@
         sfxEvolve();
         saveState();
         renderUI();
-        setToast('🥚 ได้รับไข่ใบใหม่แล้ว! แตะไข่เพื่อช่วยฟักตัวได้เลย');
+        setToast('🥚 ได้รับไข่ใบใหม่แล้ว! แตะไข่เพื่อช่วยฟักตัว');
       });
 
-      // Keyboard Shortcuts
       window.addEventListener('keydown', (e) => {
         if (document.activeElement === petNameInput) return;
         if (!resetModal.classList.contains('hidden')) {
           if (e.key === 'Escape') resetModal.classList.add('hidden');
           return;
         }
-        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
-          e.preventDefault();
-          handleBtnA();
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          if (uiMode === 'game') pickGameDirection('right');
-          else handleBtnA();
-        } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'b' || e.key === 'B') {
-          e.preventDefault();
-          handleBtnB();
-        } else if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') {
-          e.preventDefault();
-          handleBtnC();
-        }
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); handleBtnA(); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); if (uiMode === 'game') pickGameDirection('right'); else handleBtnA(); }
+        else if (e.key === 'Enter' || e.key === ' ' || e.key === 'b' || e.key === 'B') { e.preventDefault(); handleBtnB(); }
+        else if (e.key === 'Escape' || e.key === 'c' || e.key === 'C') { e.preventDefault(); handleBtnC(); }
       });
 
-      // Resize handling
       window.addEventListener('resize', resizeCanvas);
 
-      // -------------------- Boot --------------------
       window.addEventListener('load', () => {
         resizeCanvas();
         renderUI();
