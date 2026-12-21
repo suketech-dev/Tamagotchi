@@ -1,8 +1,8 @@
 {
-  "version": "3.4.0",
+  "version": "3.4.1",
   "notes": [
-    "ปรับเลย์เอาต์เต็มจอ (Edge-to-Edge) ขยายกรอบแก้ว LCD เต็มพื้นที่แนวตั้งไร้ช่องว่างเหลือ",
-    "เปิดโหมด Fullscreen ใน manifest.json และ Android APK (ซ่อนแถบบน-ล่างแบบ Immersive)",
-    "คงเอฟเฟกต์ Optical Liquid Glass และแอนิเมชันฟักไข่หน้าโหลดแอปครบถ้วน"
+    "ซิงก์เลขเวอร์ชันทั้งระบบเป็น v3.4.1 (Web App, OTA, package.json, README และ Android APK)",
+    "Android build.gradle อ่าน versionName และ versionCode (30401) อัตโนมัติจาก version.json",
+    "คงฟีเจอร์ Optical Liquid Glass หน้าโหลดฟักไข่ และโหมดเต็มจอ Edge-to-Edge ครบถ้วน"
   ]
 }

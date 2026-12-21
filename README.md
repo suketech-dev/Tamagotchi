@@ -1,6 +1,6 @@
-# Tamagotchi • Pocket Console (v2.8.2)
+# Tamagotchi • Pocket Console (v3.4.1)
 
-Minimalist **Monochrome Apple HIG** virtual pet web & Android app powered by **Capacitor 6 + Vercel Instant OTA + GitHub Actions**.
+**Apple HIG Optical Liquid Glass** virtual pet web & Android app powered by **Capacitor 6 + Vercel Instant OTA + GitHub Actions**.
 
 - **Live Web App (OTA):** https://tamagotchi-ten-iota.vercel.app
 - **Android APK Release:** https://github.com/suketech-dev/Tamagotchi/releases/latest
@@ -13,10 +13,14 @@ Minimalist **Monochrome Apple HIG** virtual pet web & Android app powered by **C
 - **System-Managed Evolution & Collection:**
   - Natural lifecycle: `Egg` → `Babytchi` → `Marutchi` → `Tamatchi` → **Random Adult** (tiered by `Care Score`)
   - Read-only **Collection Gallery (`เต็มวัย X/16`)** with silhouettes (`???`) for undiscovered forms
-- **Crisp LED Display:** `3x DPR` HiDPI rendering, `4×4px` micro-matrix overlay, integer pixel snapping, balanced `45–50%` character scale
-- **Apple HIG Monochrome Console:** Light / Stone / OLED Dark themes, zero emojis (Lucide icons + pixel sprites), single unified 3×2 touch pad, `100dvh` no-scroll mobile layout
-- **Instant OTA & Mandatory Force Update:** Checks `www/version.json` (`Cache-Control: no-cache`) on launch and foreground resume; displays a blocking centered patch modal until updated
-- **Custom Launcher Icons:** Automated Android mipmap (`mdpi`–`xxxhdpi`) & PWA icons generated in GitHub Actions from `assets/icon.png`
+- **Apple Optical Liquid Glass (`developer.apple.com/design`):**
+  - Clean architectural silver backdrop (`#e9ebf0`), blueprint circle guides, vivid green & cyan-blue-violet color capsules behind crystal-clear `blur(6px)` glass rims, meniscus highlights
+  - Full-screen **Edge-to-Edge Immersive** layout (web + native Android `MainActivity.java` `WindowInsetsControllerCompat` + `manifest.json` `display: "fullscreen"`)
+  - Accessibility: `prefers-reduced-transparency`, `prefers-reduced-motion`, `:focus-visible`, `44pt+` touch targets, `11px` Caption 2 floor
+- **Cute Hatching Splash Screen:** Floating optical glass lens animating pixel `Egg` → `Babytchi` with sparkles and smooth progress bar
+- **Crisp LED Display:** `3x DPR` HiDPI rendering, `4×4px` micro-matrix overlay, integer pixel snapping, soft elliptical ambient ground shadow
+- **Instant OTA & Mandatory Force Update:** Checks `www/version.json` (`Cache-Control: no-cache`) on launch and foreground resume; blocks interaction until updated
+- **Synced Versioning & Custom Launcher Icons:** GitHub Actions reads `www/version.json` to sync Android `versionName` / `versionCode` and generates all 5 mipmap icon densities from `assets/icon.png`
 
 ## Project Structure
 
@@ -25,20 +29,21 @@ Minimalist **Monochrome Apple HIG** virtual pet web & Android app powered by **C
 │   ├── icon.png                 # 1024×1024 master launcher icon
 │   └── icon-foreground.png      # Android adaptive icon foreground
 ├── www/
-│   ├── index.html               # Single-file Pocket Console app (v2.8.2)
-│   ├── manifest.json            # PWA manifest (#f2f2f4)
-│   ├── version.json             # Remote OTA version & patch notes
+│   ├── index.html               # Single-file Pocket Console app (v3.4.1)
+│   ├── manifest.json            # Fullscreen PWA manifest (#e9ebf0)
+│   ├── version.json             # Single source of truth for OTA & APK version (3.4.1)
 │   ├── icon-192.png
 │   ├── icon-512.png
 │   └── apple-touch-icon.png
-├── capacitor.config.json        # Capacitor 6 Instant OTA config
+├── package.json                 # v3.4.1
+├── capacitor.config.json        # Capacitor 6 Instant OTA config (#e9ebf0)
 ├── vercel.json                  # no-cache rules for Instant OTA
 └── .github/workflows/android.yml
 ```
 
-## Release Flow (OTA Update)
+## Versioning & Release Flow (SemVer 2.0.0)
 
-1. Update `APP_VERSION` & `CHANGELOG_NOTES` in `www/index.html` and match them in `www/version.json`.
+1. Update `www/version.json` (single source of truth), `package.json`, `README.md`, and `APP_VERSION` / `CHANGELOG_NOTES` in `www/index.html` to the same SemVer string.
 2. Commit and push to `main`:
-   - **Vercel** deploys instantly → installed apps prompt **Force Update**.
-   - **GitHub Actions** builds and publishes `Tamagotchi.apk` (only needed to reinstall when native config or launcher icons change).
+   - **Vercel** deploys instantly → installed apps trigger **Force Update**.
+   - **GitHub Actions** automatically syncs Android `versionName` & `versionCode` (`MAJOR*10000 + MINOR*100 + PATCH`), applies custom icons & immersive fullscreen, and publishes `Tamagotchi.apk`.

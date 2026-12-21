@@ -128,6 +128,28 @@ jobs:
               print("Patched fullscreen MainActivity:", jf)
           PYEOF
 
+      - name: Sync Android versionName & versionCode from www/version.json
+        run: |
+          python3 - << 'PYEOF'
+          import json, re
+
+          with open("www/version.json", "r", encoding="utf-8") as f:
+              ver = json.load(f)["version"].strip()
+          parts = [int(x) for x in ver.split(".")[:3]]
+          while len(parts) < 3:
+              parts.append(0)
+          ver_code = parts[0] * 10000 + parts[1] * 100 + parts[2]
+
+          gradle_path = "android/app/build.gradle"
+          with open(gradle_path, "r", encoding="utf-8") as f:
+              g = f.read()
+          g = re.sub(r'versionCode\s+\d+', f'versionCode {ver_code}', g)
+          g = re.sub(r'versionName\s+"[^"]+"', f'versionName "{ver}"', g)
+          with open(gradle_path, "w", encoding="utf-8") as f:
+              f.write(g)
+          print(f"Synced Android build.gradle -> versionName={ver}, versionCode={ver_code}")
+          PYEOF
+
       - name: Build Debug APK
         working-directory: android
         run: ./gradlew assembleDebug
