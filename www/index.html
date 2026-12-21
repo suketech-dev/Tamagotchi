@@ -306,7 +306,6 @@
     </div>
 
     <div class="flex items-center gap-1.5 shrink-0">
-      <button id="shopBtn" type="button" class="top-pill top-icon px-2.5 h-8 flex items-center gap-1.5 text-[11px] font-semibold" aria-label="เปิดร้านค้า"><i data-lucide="shopping-bag"></i><span id="coinTopText" class="tabular-nums">30</span></button>
       <button id="settingsBtn" type="button" class="top-pill top-icon w-8 h-8 flex items-center justify-center" aria-label="เปิดการตั้งค่า"><i data-lucide="sliders-horizontal"></i></button>
     </div>
   </header>
@@ -465,30 +464,6 @@
   </div>
 
 
-  <!-- In-page Shop & Accessories Modal -->
-  <div id="shopModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shopModalTitle">
-    <div class="rounded-[24px] p-4 max-w-sm w-full shadow-2xl border max-h-[82dvh] flex flex-col" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
-      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b" style="border-color: var(--body-border);">
-        <div class="flex items-center gap-2">
-          <i data-lucide="shopping-bag" class="w-4 h-4" style="color: var(--accent);"></i>
-          <h2 id="shopModalTitle" class="text-sm font-bold">ร้านค้า & เครื่องประดับ</h2>
-        </div>
-        <div class="flex items-center gap-2">
-          <span class="top-pill px-2 py-0.5 text-[11px] font-bold flex items-center gap-1">
-            <i data-lucide="coins" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
-            <span id="shopCoinText" class="tabular-nums">30</span>
-          </span>
-          <button id="closeShopBtn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดร้านค้า">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-
-      <div id="shopList" class="space-y-2 overflow-y-auto pr-0.5 flex-1"></div>
-    </div>
-  </div>
-
-
   <!-- In-page Character Roster Modal -->
   <div id="charModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="charModalTitle">
     <div class="rounded-[24px] p-4 max-w-sm w-full shadow-2xl border max-h-[82dvh] flex flex-col" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
@@ -596,9 +571,6 @@
           theme: 'alabaster',
           muted: false,
           speed: 1,
-          coins: 30,
-          unlocked: { crown: false, shades: false },
-          equipped: { crown: false, shades: false },
           lastSavedAt: Date.now()
         };
       }
@@ -638,9 +610,6 @@
           return {
             ...def,
             ...parsed,
-            coins: Number.isFinite(parsed.coins) ? parsed.coins : def.coins,
-            unlocked: { ...def.unlocked, ...(parsed.unlocked || {}) },
-            equipped: { ...def.equipped, ...(parsed.equipped || {}) },
             lastSavedAt: Date.now()
           };
         } catch {
@@ -1155,17 +1124,6 @@
           '#####',
           '.###.',
           '.#.#.'
-        ],
-        crown: [
-          'k.k.k',
-          'yyyyy',
-          'yRyRy',
-          'kkkkk'
-        ],
-        shades: [
-          '######',
-          '#w##w#',
-          '.#..#.'
         ]
       };
 
@@ -1231,28 +1189,25 @@
           state.stage = 'baby';
           state.eggWarmth = 0;
           state.careGoodActions += 1;
-          state.coins += 20;
           sfxEvolve();
           spawnParticle('sparkle', 6);
-          setToast(`${state.name} ฟักออกจากไข่แล้ว! (+20 เหรียญ)`);
+          setToast(`${state.name} ฟักออกจากไข่แล้ว!`);
           return;
         }
         if (state.stage === 'baby' && state.ageSec >= 75) {
           state.stage = 'child';
           state.weight = Math.max(state.weight, 10);
-          state.coins += 30;
           sfxEvolve();
           spawnParticle('sparkle', 6);
-          setToast(`${state.name} โตเป็นวัยเด็กแล้ว! (+30 เหรียญ)`);
+          setToast(`${state.name} โตเป็นวัยเด็กแล้ว!`);
           return;
         }
         if (state.stage === 'child' && state.ageSec >= 180) {
           state.stage = 'teen';
           state.weight = Math.max(state.weight, 18);
-          state.coins += 40;
           sfxEvolve();
           spawnParticle('sparkle', 6);
-          setToast(`${state.name} เข้าสู่วัยรุ่นแล้ว! (+40 เหรียญ)`);
+          setToast(`${state.name} เข้าสู่วัยรุ่นแล้ว!`);
           return;
         }
         if (state.stage === 'teen' && state.ageSec >= 330) {
@@ -1457,14 +1412,12 @@
           if (!gameState || uiMode !== 'game') return;
           if (gameState.round >= gameState.maxRounds) {
             const rewardHappy = 10 + gameState.score * 6;
-            const rewardCoins = 8 + gameState.score * 5;
-            state.coins += rewardCoins;
             state.happy = clamp(state.happy + rewardHappy);
             state.energy = clamp(state.energy - 8);
             state.hunger = clamp(state.hunger - 4);
             state.weight = Math.max(5, state.weight - 1);
             state.careGoodActions += 1;
-            setToast(`ทายถูก ${gameState.score}/${gameState.maxRounds} (+${rewardHappy}% สุข, +${rewardCoins} เหรียญ)`);
+            setToast(`ทายถูก ${gameState.score}/${gameState.maxRounds} (+${rewardHappy}% สุข)`);
             uiMode = 'home';
             gameState = null;
             petX = 0;
@@ -1631,10 +1584,6 @@
         ageValue.textContent = `${Math.floor(state.ageSec / 60)} ปี`;
         weightValue.textContent = `${state.weight}g`;
         careScoreValue.textContent = `${computeCareScore()}%`;
-        const coinTop = document.getElementById('coinTopText');
-        if (coinTop) coinTop.textContent = `${state.coins}`;
-        const coinShop = document.getElementById('shopCoinText');
-        if (coinShop) coinShop.textContent = `${state.coins}`;
 
         setBar('barHunger', 'valHunger', state.hunger, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
         setBar('barHappy', 'valHappy', state.happy, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
@@ -1709,9 +1658,9 @@
         const sprite = spriteObj.p ? spriteObj : spriteObj.g;
         const sRows = spriteObj.h;
         const sCols = spriteObj.w;
-        const maxScale = spriteObj.p ? 6 : 8;
-        const minScale = spriteObj.p ? 2 : 4;
-        const pixelSize = Math.max(minScale, Math.min(maxScale, Math.floor(Math.min((canvasW * 0.62) / sCols, (canvasH * 0.72) / sRows))));
+        const maxScale = spriteObj.p ? 4 : 6;
+        const minScale = spriteObj.p ? 2 : 3;
+        const pixelSize = Math.max(minScale, Math.min(maxScale, Math.floor(Math.min((canvasW * 0.44) / sCols, (canvasH * 0.56) / sRows))));
         let cx = canvasW / 2 + petX * (canvasW * 0.34);
         let bounce = 0;
 
@@ -1766,17 +1715,6 @@
           }
         }
 
-        if (state.stage !== 'egg' && state.stage !== 'ghost') {
-          const uiPx = Math.max(3, Math.min(5, Math.floor(Math.min(canvasW, canvasH) / 56)));
-          if (state.equipped?.crown) {
-            const crownY = cy - (sRows * pixelSize) / 2 - uiPx * 2.2;
-            drawSprite(MINI_ICONS.crown, cx, crownY, uiPx, false, night);
-          }
-          if (state.equipped?.shades) {
-            drawSprite(MINI_ICONS.shades, cx, cy - Math.round(sRows * pixelSize * 0.08), uiPx + 1, false, night);
-          }
-        }
-
         if (!state.lightsOn && state.stage !== 'ghost') {
           ctx.fillStyle = '#e2e2e0';
           ctx.font = `bold ${Math.max(12, pixelSize * 2)}px Silkscreen, monospace`;
@@ -1808,132 +1746,6 @@
         rafId = requestAnimationFrame(renderCanvas);
       }
 
-
-      // -------------------- Shop & Accessories --------------------
-      const shopModal = document.getElementById('shopModal');
-      const shopList = document.getElementById('shopList');
-      const SHOP_ITEMS = [
-        { id: 'bento', name: 'ข้าวกล่องพรีเมียม', desc: '+50 อิ่ม, +15 สุข, +10 พลัง', price: 15, icon: 'utensils', type: 'consumable' },
-        { id: 'berry_cake', name: 'เค้กเบอร์รี่', desc: '+40 สุข, +10 อิ่ม', price: 12, icon: 'cake-slice', type: 'consumable' },
-        { id: 'tonic', name: 'โทนิคพลังงาน', desc: '+60 พลัง, +15 สุขภาพ', price: 18, icon: 'zap', type: 'consumable' },
-        { id: 'magic_soap', name: 'สบู่ฟองพิเศษ', desc: 'สะอาด 100%, +15 สุข', price: 10, icon: 'sparkles', type: 'consumable' },
-        { id: 'crown', name: 'มงกุฎพิกเซล', desc: 'สวมบนหัวสัตว์เลี้ยงได้ตลอด', price: 40, icon: 'crown', type: 'gear' },
-        { id: 'shades', name: 'แว่นกันแดดพิกเซล', desc: 'สวมเท่ ๆ บนหน้าจอ LCD', price: 30, icon: 'glasses', type: 'gear' }
-      ];
-
-      function renderShop() {
-        const coinShop = document.getElementById('shopCoinText');
-        if (coinShop) coinShop.textContent = `${state.coins}`;
-        shopList.innerHTML = SHOP_ITEMS.map((item) => {
-          const isGear = item.type === 'gear';
-          const owned = isGear && Boolean(state.unlocked?.[item.id]);
-          const equipped = isGear && Boolean(state.equipped?.[item.id]);
-          let btnLabel = `${item.price} เหรียญ`;
-          let btnStyle = 'background: var(--accent); color: var(--accent-ink);';
-          let disabled = false;
-          if (owned) {
-            btnLabel = equipped ? 'ถอดออก' : 'สวมใส่';
-            btnStyle = equipped ? 'background: var(--item-bg); color: var(--text-main); border: 0.5px solid var(--body-border);' : 'background: var(--accent); color: var(--accent-ink);';
-          } else if (state.coins < item.price) {
-            disabled = true;
-            btnStyle = 'background: var(--accent-soft); color: var(--text-muted); opacity: 0.65;';
-          }
-          return `
-            <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border" style="border-color: var(--body-border); background: var(--item-bg);">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
-                  <i data-lucide="${item.icon}" class="w-4 h-4"></i>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-xs font-bold truncate">${item.name}</div>
-                  <div class="text-[10px] truncate" style="color: var(--text-muted);">${item.desc}</div>
-                </div>
-              </div>
-              <button type="button" data-shop-id="${item.id}" ${disabled ? 'disabled' : ''} class="shrink-0 px-2.5 py-1.5 rounded-lg text-[10px] font-bold transition" style="${btnStyle}">${btnLabel}</button>
-            </div>
-          `;
-        }).join('');
-        if (window.lucide) lucide.createIcons({ nodes: [shopList] });
-        shopList.querySelectorAll('[data-shop-id]').forEach((btn) => {
-          btn.addEventListener('click', () => handleShopClick(btn.dataset.shopId));
-        });
-      }
-
-      function handleShopClick(id) {
-        const item = SHOP_ITEMS.find((x) => x.id === id);
-        if (!item) return;
-
-        if (item.type === 'gear' && state.unlocked?.[id]) {
-          state.equipped[id] = !state.equipped[id];
-          sfxClick();
-          setToast(state.equipped[id] ? `สวมใส่${item.name}แล้ว` : `ถอด${item.name}แล้ว`);
-          saveState();
-          renderUI();
-          renderShop();
-          return;
-        }
-
-        if (state.coins < item.price) {
-          sfxBack();
-          setToast('เหรียญยังไม่พอ ลองเล่นมินิเกมเก็บเพิ่มนะ');
-          return;
-        }
-        if (item.type === 'consumable' && (state.stage === 'egg' || state.stage === 'ghost')) {
-          sfxBack();
-          setToast('ฟักไข่ก่อนค่อยใช้ไอเทมนะ');
-          return;
-        }
-
-        state.coins -= item.price;
-        if (item.type === 'gear') {
-          state.unlocked[id] = true;
-          state.equipped[id] = true;
-          sfxEvolve();
-          spawnParticle('star', 5);
-          setToast(`ปลดล็อกและสวมใส่${item.name}แล้ว`);
-        } else if (id === 'bento') {
-          state.hunger = clamp(state.hunger + 50);
-          state.happy = clamp(state.happy + 15);
-          state.energy = clamp(state.energy + 10);
-          sfxHappy();
-          spawnParticle('meal', 4);
-          setToast(`ใช้${item.name}แล้ว`);
-        } else if (id === 'berry_cake') {
-          state.happy = clamp(state.happy + 40);
-          state.hunger = clamp(state.hunger + 10);
-          sfxHappy();
-          spawnParticle('heart', 5);
-          setToast(`ใช้${item.name}แล้ว`);
-        } else if (id === 'tonic') {
-          state.energy = clamp(state.energy + 60);
-          state.health = clamp(state.health + 15);
-          sfxHappy();
-          spawnParticle('sparkle', 5);
-          setToast(`ใช้${item.name}แล้ว`);
-        } else if (id === 'magic_soap') {
-          state.poops = 0;
-          state.clean = 100;
-          state.happy = clamp(state.happy + 15);
-          sfxHappy();
-          spawnParticle('drop', 6);
-          setToast(`ใช้${item.name}แล้ว สะอาดสุด ๆ`);
-        }
-        saveState();
-        renderUI();
-        renderShop();
-      }
-
-      document.getElementById('shopBtn').addEventListener('click', () => {
-        sfxClick();
-        renderShop();
-        shopModal.classList.remove('hidden');
-      });
-      document.getElementById('closeShopBtn').addEventListener('click', () => {
-        shopModal.classList.add('hidden');
-      });
-      shopModal.addEventListener('click', (e) => {
-        if (e.target === shopModal) shopModal.classList.add('hidden');
-      });
 
 
       // -------------------- Character Roster Picker --------------------
@@ -2134,10 +1946,6 @@
         if (document.activeElement === petNameInput) return;
         if (!resetModal.classList.contains('hidden')) {
           if (e.key === 'Escape') resetModal.classList.add('hidden');
-          return;
-        }
-        if (!shopModal.classList.contains('hidden')) {
-          if (e.key === 'Escape') shopModal.classList.add('hidden');
           return;
         }
         if (!charModal.classList.contains('hidden')) {
