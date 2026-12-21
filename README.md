@@ -1,4 +1,4 @@
-# Tamagotchi • Pocket Console (v4.1.3)
+# Tamagotchi • Pocket Console (v4.2.0)
 
 **Apple HIG Optical Liquid Glass** virtual pet web & Android app powered by **Capacitor 8 (Android 16 / API 36) + Vercel Instant OTA + GitHub Actions**.
 
@@ -14,7 +14,7 @@
   - Natural lifecycle: `Egg` → `Babytchi` → `Marutchi` → `Tamatchi` → **Random Adult** (tiered by `Care Score`)
   - Read-only **Collection Gallery (`เต็มวัย X/16`)** with silhouettes (`???`) for undiscovered forms
 - **Apple Optical Liquid Glass (`developer.apple.com/design`):**
-  - Clean architectural silver backdrop (`#e9ebf0`), blueprint circle guides, vivid green & cyan-blue-violet color capsules behind crystal-clear `blur(6px)` glass rims, meniscus highlights
+  - Clean architectural silver backdrop (`#f7f4f8`), blueprint circle guides, vivid green & cyan-blue-violet color capsules behind crystal-clear `blur(6px)` glass rims, meniscus highlights
   - Full-screen **Edge-to-Edge Immersive** layout (web + native Android `MainActivity.java` `WindowInsetsControllerCompat` + `manifest.json` `display: "fullscreen"`)
   - Accessibility: `prefers-reduced-transparency`, `prefers-reduced-motion`, `:focus-visible`, `44pt+` touch targets, `11px` Caption 2 floor
 - **Cute Hatching Splash Screen:** Floating optical glass lens animating pixel `Egg` → `Babytchi` with sparkles and smooth progress bar
@@ -30,14 +30,14 @@
 │   ├── icon.png                 # 1024×1024 master launcher icon
 │   └── icon-foreground.png      # Android adaptive icon foreground
 ├── www/
-│   ├── index.html               # Single-file Pocket Console app (v4.1.3)
-│   ├── manifest.json            # Fullscreen PWA manifest (#e9ebf0)
-│   ├── version.json             # Single source of truth for OTA & APK version (4.1.3)
+│   ├── index.html               # Single-file Pocket Console app (v4.2.0)
+│   ├── manifest.json            # Fullscreen PWA manifest (#f7f4f8)
+│   ├── version.json             # Single source of truth for OTA & APK version (4.2.0)
 │   ├── icon-192.png
 │   ├── icon-512.png
 │   └── apple-touch-icon.png
-├── package.json                 # v4.1.3
-├── capacitor.config.json        # Capacitor 8 (Android 16 / API 36) Instant OTA config (#e9ebf0)
+├── package.json                 # v4.2.0
+├── capacitor.config.json        # Capacitor 8 (Android 16 / API 36) Instant OTA config (#f7f4f8)
 ├── vercel.json                  # no-cache rules for Instant OTA
 └── .github/workflows/android.yml
 ```

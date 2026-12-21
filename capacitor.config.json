@@ -2,14 +2,14 @@
   "appId": "com.pocket.tamagotchi",
   "appName": "Tamagotchi",
   "webDir": "www",
-  "backgroundColor": "#e9ebf0",
+  "backgroundColor": "#f7f4f8",
   "server": {
     "url": "https://tamagotchi-ten-iota.vercel.app",
     "cleartext": false,
     "androidScheme": "https"
   },
   "android": {
-    "backgroundColor": "#e9ebf0",
+    "backgroundColor": "#f7f4f8",
     "allowMixedContent": false
   }
 }
