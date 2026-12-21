@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#eae3d8" />
+  <meta name="theme-color" content="#f2f2f4" />
   <link rel="manifest" href="./manifest.json" />
   <title>ทามาก็อตจิ • Pocket Console</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -13,56 +13,58 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-outer: #faf9f6;
-      --bg-radial: #faf9f6;
-      --body-top: #faf9f6;
-      --body-bot: #faf9f6;
-      --body-border: rgba(0, 0, 0, 0.08);
-      --accent: #1f1f1d;
-      --accent-soft: rgba(0, 0, 0, 0.06);
-      --text-main: #1f1f1d;
-      --text-muted: #78766f;
-      --bezel: transparent;
-      --lcd-bg: #eef0e6;
-      --lcd-bg-night: #1d211e;
-      --lcd-ink: #222621;
-      --lcd-ink-night: #c2d9b8;
-      --item-bg: rgba(0, 0, 0, 0.03);
-      --dock-bg: transparent;
+      /* Monochrome Light */
+      --bg-outer: #f2f2f4;
+      --body-top: #ffffff;
+      --body-border: rgba(0, 0, 0, 0.09);
+      --accent: #111111;
+      --accent-soft: rgba(0, 0, 0, 0.07);
+      --accent-ink: #ffffff;
+      --text-main: #111111;
+      --text-muted: #6e6e73;
+      --lcd-bg: #e9e9e7;
+      --lcd-bg-night: #171718;
+      --lcd-ink: #171717;
+      --lcd-ink-night: #e2e2e0;
+      --item-bg: rgba(0, 0, 0, 0.06);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px -6px rgba(0, 0, 0, 0.05);
+      --sep: rgba(0, 0, 0, 0.09);
     }
 
     body[data-theme="sage"] {
-      --bg-outer: #f2f5f1;
-      --bg-radial: #f2f5f1;
-      --body-top: #f2f5f1;
-      --body-bot: #f2f5f1;
-      --body-border: rgba(45, 70, 48, 0.11);
-      --accent: #2f5e3b;
-      --accent-soft: rgba(47, 94, 59, 0.09);
-      --text-main: #1d2b1f;
-      --text-muted: #627565;
-      --lcd-bg: #e2ebe0;
-      --lcd-bg-night: #19221a;
-      --lcd-ink: #1e2d20;
-      --lcd-ink-night: #b9dbb3;
-      --item-bg: rgba(45, 70, 48, 0.04);
+      /* Monochrome Warm Stone */
+      --bg-outer: #e6e5e2;
+      --body-top: #fafaf8;
+      --body-border: rgba(0, 0, 0, 0.11);
+      --accent: #2c2c2e;
+      --accent-soft: rgba(44, 44, 46, 0.09);
+      --accent-ink: #fafaf8;
+      --text-main: #1c1c1e;
+      --text-muted: #636366;
+      --lcd-bg: #deddd9;
+      --lcd-bg-night: #1a1a19;
+      --lcd-ink: #1e1e1c;
+      --lcd-ink-night: #dad9d4;
+      --item-bg: rgba(0, 0, 0, 0.06);
     }
 
     body[data-theme="graphite"] {
-      --bg-outer: #141517;
-      --bg-radial: #141517;
-      --body-top: #141517;
-      --body-bot: #141517;
-      --body-border: rgba(255, 255, 255, 0.09);
-      --accent: #f3f1ed;
-      --accent-soft: rgba(255, 255, 255, 0.09);
-      --text-main: #f3f1ed;
-      --text-muted: #8b8d94;
-      --lcd-bg: #222523;
-      --lcd-bg-night: #0f1110;
-      --lcd-ink: #dce4d6;
-      --lcd-ink-night: #9ec093;
-      --item-bg: rgba(255, 255, 255, 0.05);
+      /* Monochrome OLED Dark */
+      --bg-outer: #000000;
+      --body-top: #18181a;
+      --body-border: rgba(255, 255, 255, 0.13);
+      --accent: #ffffff;
+      --accent-soft: rgba(255, 255, 255, 0.14);
+      --accent-ink: #000000;
+      --text-main: #ffffff;
+      --text-muted: #98989d;
+      --lcd-bg: #232325;
+      --lcd-bg-night: #0c0c0d;
+      --lcd-ink: #ededeb;
+      --lcd-ink-night: #c8c8c6;
+      --item-bg: rgba(255, 255, 255, 0.12);
+      --card-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+      --sep: rgba(255, 255, 255, 0.12);
     }
 
     * {
@@ -77,7 +79,7 @@
     }
 
     body {
-      font-family: 'IBM Plex Sans Thai', 'Inter', system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'IBM Plex Sans Thai', 'Inter', system-ui, sans-serif;
       background: var(--bg-outer);
       color: var(--text-main);
       height: 100dvh;
@@ -85,39 +87,47 @@
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
+      letter-spacing: -0.01em;
       padding:
         max(12px, env(safe-area-inset-top))
         max(16px, env(safe-area-inset-right))
         max(14px, env(safe-area-inset-bottom))
         max(16px, env(safe-area-inset-left));
-      transition: background 0.25s ease, color 0.25s ease;
+      transition: background 0.28s ease, color 0.28s ease;
     }
 
     .pixel-font {
       font-family: 'Silkscreen', monospace;
     }
 
-    /* Flat borderless minimal layout */
+    /* Apple Grouped Card Surface */
     .console-chassis {
       background: transparent;
       border: none;
-      border-radius: 0;
-      box-shadow: none;
       padding: 0;
+      box-shadow: none;
+    }
+
+    .hig-card {
+      background: var(--body-top);
+      border: 0.5px solid var(--body-border);
+      border-radius: 22px;
+      box-shadow: var(--card-shadow);
     }
 
     .screen-bezel {
-      background: transparent;
-      border-radius: 18px;
-      padding: 0;
-      box-shadow: none;
+      background: var(--body-top);
+      border: 0.5px solid var(--body-border);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: var(--card-shadow);
     }
 
     .lcd-viewport {
       position: relative;
       background: var(--lcd-bg);
-      border: 1px solid var(--body-border);
-      border-radius: 18px;
+      border: 0.5px solid var(--sep);
+      border-radius: 14px;
       overflow: hidden;
       transition: background 0.25s ease;
     }
@@ -131,8 +141,8 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
       background-size: 8px 8px;
     }
 
@@ -143,51 +153,41 @@
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     }
 
-    .lcd-sheen {
-      display: none;
-    }
-
-    .speaker-grille {
-      display: none;
-    }
+    .lcd-sheen, .speaker-grille { display: none; }
 
     .led-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 999px;
-      background: #22c55e;
+      background: var(--accent);
       transition: background 0.25s;
     }
-    .led-dot.sleeping {
-      background: #f59e0b;
-    }
+    .led-dot.sleeping { background: var(--text-muted); }
     .led-dot.alert {
-      background: #ef4444;
-      animation: ledPulse 1.2s ease-in-out infinite;
+      background: var(--text-main);
+      animation: ledPulse 1.1s ease-in-out infinite;
     }
     @keyframes ledPulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.3; }
     }
 
-    /* Minimal hairline stat items (no heavy cards) */
+    /* Apple Health-style inline stat metrics */
     .stat-well {
       background: transparent;
       border: none;
-      border-radius: 0;
       padding: 2px 0;
-      box-shadow: none;
     }
 
     .stat-fill {
-      transition: width 0.3s ease, background-color 0.3s ease;
+      transition: width 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), background-color 0.25s ease;
     }
 
-    /* Flat minimal 3x2 buttons */
+    /* iOS Touch Grid Control Pad (>= 50px tap targets) */
     .pad-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 9px;
     }
 
     .pad-btn {
@@ -195,69 +195,72 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--item-bg);
-      border: 1px solid var(--body-border);
+      height: 50px;
+      border-radius: 15px;
+      background: var(--body-top);
+      border: 0.5px solid var(--body-border);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
       color: var(--text-main);
-      font-size: 12px;
-      font-weight: 500;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
       cursor: pointer;
       user-select: none;
-      transition: background 0.15s ease, transform 0.08s ease, border-color 0.15s ease;
+      transition: transform 0.1s ease, background 0.15s ease, opacity 0.15s ease;
     }
 
     .pad-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke-width: 1.9;
-      color: var(--text-main);
-      opacity: 0.82;
+      width: 16px;
+      height: 16px;
+      stroke-width: 2;
+      color: var(--accent);
     }
 
     .pad-btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: var(--bg-outer);
-      font-weight: 600;
+      color: var(--accent-ink);
+      box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.25);
     }
 
     .pad-btn-primary svg {
-      color: var(--bg-outer);
-      opacity: 1;
+      color: var(--accent-ink);
     }
 
     .pad-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
+      opacity: 0.85;
     }
 
     .pad-btn.is-night {
-      border-color: var(--accent);
       background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
+    /* iOS Translucent Pill Controls */
     .top-pill {
-      background: transparent;
-      border: 1px solid var(--body-border);
+      background: var(--body-top);
+      border: 0.5px solid var(--body-border);
       color: var(--text-main);
       border-radius: 999px;
-      transition: background 0.15s ease;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      transition: transform 0.1s ease, background 0.15s ease;
     }
-    .top-pill:hover {
-      background: var(--item-bg);
+    .top-pill:active {
+      transform: scale(0.95);
     }
 
     .hud-icon svg {
       width: 13px;
       height: 13px;
-      stroke-width: 1.9;
-      color: var(--text-muted);
+      stroke-width: 2.1;
     }
 
     .top-icon svg {
-      width: 14px;
-      height: 14px;
-      stroke-width: 1.9;
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
     }
 
     canvas#petCanvas {
@@ -299,9 +302,9 @@
     <div class="flex items-center gap-1.5 shrink-0">
       <!-- Theme dots -->
       <div class="top-pill px-1.5 py-1 flex items-center gap-1" role="group" aria-label="เลือกธีมเครื่อง">
-        <button id="themeAlabaster" type="button" data-theme-btn="alabaster" class="w-4 h-4 rounded-full bg-[#e6dfd4] ring-2 ring-[#1f1f1d] transition" aria-label="ธีมครีมอบอุ่น"></button>
-        <button id="themeSage" type="button" data-theme-btn="sage" class="w-4 h-4 rounded-full bg-[#b9d2b2] transition" aria-label="ธีมเขียวเสจ"></button>
-        <button id="themeGraphite" type="button" data-theme-btn="graphite" class="w-4 h-4 rounded-full bg-[#2b2e35] transition" aria-label="ธีมกราไฟต์มืด"></button>
+        <button id="themeAlabaster" type="button" data-theme-btn="alabaster" class="w-4 h-4 rounded-full bg-[#ffffff] border border-black/20 ring-2 ring-[#111111] transition" aria-label="ธีมครีมอบอุ่น"></button>
+        <button id="themeSage" type="button" data-theme-btn="sage" class="w-4 h-4 rounded-full bg-[#c9c8c4] transition" aria-label="ธีมเขียวเสจ"></button>
+        <button id="themeGraphite" type="button" data-theme-btn="graphite" class="w-4 h-4 rounded-full bg-[#111111] transition" aria-label="ธีมกราไฟต์มืด"></button>
       </div>
       <button id="shopBtn" type="button" class="top-pill top-icon px-2 h-7 flex items-center gap-1 text-[10px] font-bold" aria-label="เปิดร้านค้า"><i data-lucide="shopping-bag"></i><span id="coinTopText" class="tabular-nums">30</span></button>
       <button id="speedBtn" type="button" class="top-pill px-2 py-1 text-[10px] font-bold" aria-label="ปรับความเร็วเวลา">1x</button>
@@ -358,63 +361,67 @@
         </div>
       </div>
 
-      <!-- Compact 5-Stat HUD Strip -->
-      <div class="grid grid-cols-5 gap-1.5">
-        <div class="stat-well flex flex-col gap-1">
-          <div class="flex items-center justify-between text-[10px]">
-            <span class="hud-icon"><i data-lucide="utensils"></i></span>
-            <span id="valHunger" class="font-bold tabular-nums" style="color: var(--text-main);">80</span>
+      <!-- Apple HIG Grouped Status Card -->
+      <div class="hig-card px-3.5 py-3 flex flex-col gap-2.5">
+        <div class="grid grid-cols-5 gap-2">
+          <div class="stat-well flex flex-col gap-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="utensils"></i></span>
+              <span id="valHunger" class="font-semibold tabular-nums" style="color: var(--text-main);">80</span>
+            </div>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
+              <div id="barHunger" class="stat-fill h-full rounded-full" style="width: 80%; background: var(--text-muted);"></div>
+            </div>
           </div>
-          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
-            <div id="barHunger" class="stat-fill h-full rounded-full bg-emerald-500" style="width: 80%"></div>
+
+          <div class="stat-well flex flex-col gap-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="heart"></i></span>
+              <span id="valHappy" class="font-semibold tabular-nums" style="color: var(--text-main);">80</span>
+            </div>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
+              <div id="barHappy" class="stat-fill h-full rounded-full" style="width: 80%; background: var(--accent);"></div>
+            </div>
+          </div>
+
+          <div class="stat-well flex flex-col gap-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="zap"></i></span>
+              <span id="valEnergy" class="font-semibold tabular-nums" style="color: var(--text-main);">90</span>
+            </div>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
+              <div id="barEnergy" class="stat-fill h-full rounded-full" style="width: 90%; background: var(--accent);"></div>
+            </div>
+          </div>
+
+          <div class="stat-well flex flex-col gap-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="sparkles"></i></span>
+              <span id="valClean" class="font-semibold tabular-nums" style="color: var(--text-main);">100</span>
+            </div>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
+              <div id="barClean" class="stat-fill h-full rounded-full" style="width: 100%; background: var(--accent);"></div>
+            </div>
+          </div>
+
+          <div class="stat-well flex flex-col gap-1">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="heart-pulse"></i></span>
+              <span id="valHealth" class="font-semibold tabular-nums" style="color: var(--text-main);">100</span>
+            </div>
+            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
+              <div id="barHealth" class="stat-fill h-full rounded-full" style="width: 100%; background: var(--accent);"></div>
+            </div>
           </div>
         </div>
 
-        <div class="stat-well flex flex-col gap-1">
-          <div class="flex items-center justify-between text-[10px]">
-            <span class="hud-icon"><i data-lucide="heart"></i></span>
-            <span id="valHappy" class="font-bold tabular-nums" style="color: var(--text-main);">80</span>
-          </div>
-          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
-            <div id="barHappy" class="stat-fill h-full rounded-full bg-pink-500" style="width: 80%"></div>
-          </div>
+        <div class="pt-2 flex items-center justify-between gap-2 text-[11px]" style="border-top: 0.5px solid var(--sep); color: var(--text-muted);">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent);"></i>
+            <span id="toastMessage" class="truncate">แตะไข่บนหน้าจอเพื่อช่วยฟักตัว</span>
+          </span>
+          <span id="toastTime" class="text-[10px] shrink-0 tabular-nums opacity-80"></span>
         </div>
-
-        <div class="stat-well flex flex-col gap-1">
-          <div class="flex items-center justify-between text-[10px]">
-            <span class="hud-icon"><i data-lucide="zap"></i></span>
-            <span id="valEnergy" class="font-bold tabular-nums" style="color: var(--text-main);">90</span>
-          </div>
-          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
-            <div id="barEnergy" class="stat-fill h-full rounded-full bg-amber-500" style="width: 90%"></div>
-          </div>
-        </div>
-
-        <div class="stat-well flex flex-col gap-1">
-          <div class="flex items-center justify-between text-[10px]">
-            <span class="hud-icon"><i data-lucide="sparkles"></i></span>
-            <span id="valClean" class="font-bold tabular-nums" style="color: var(--text-main);">100</span>
-          </div>
-          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
-            <div id="barClean" class="stat-fill h-full rounded-full bg-sky-500" style="width: 100%"></div>
-          </div>
-        </div>
-
-        <div class="stat-well flex flex-col gap-1">
-          <div class="flex items-center justify-between text-[10px]">
-            <span class="hud-icon"><i data-lucide="heart-pulse"></i></span>
-            <span id="valHealth" class="font-bold tabular-nums" style="color: var(--text-main);">100</span>
-          </div>
-          <div class="w-full h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
-            <div id="barHealth" class="stat-fill h-full rounded-full bg-teal-500" style="width: 100%"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Inline Console Toast -->
-      <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-[11px]" style="background: transparent; color: var(--text-muted); border-top: 1px solid var(--body-border); border-radius: 0; padding: 8px 2px 2px;">
-        <span class="flex items-center gap-1.5 min-w-0"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0 opacity-70"></i><span id="toastMessage" class="truncate">แตะไข่บนหน้าจอเพื่อช่วยฟักตัว</span></span>
-        <span id="toastTime" class="text-[9px] shrink-0" style="color: var(--text-muted);"></span>
       </div>
 
       <!-- Single Unified Control Pad -->
@@ -449,7 +456,7 @@
 
   <!-- In-page Reset Confirmation Modal -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="rounded-2xl p-5 max-w-xs w-full shadow-2xl border" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+    <div class="rounded-[24px] p-5 max-w-xs w-full shadow-2xl border" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
       <h2 id="resetModalTitle" class="text-base font-bold mb-1.5">เริ่มเลี้ยงไข่ใบใหม่?</h2>
       <p class="text-xs mb-4" style="color: var(--text-muted);">ข้อมูลและอายุของสัตว์เลี้ยงตัวปัจจุบันจะถูกรีเซ็ตเป็นไข่ใบใหม่</p>
       <div class="flex justify-end gap-2">
@@ -462,7 +469,7 @@
 
   <!-- In-page Shop & Accessories Modal -->
   <div id="shopModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="shopModalTitle">
-    <div class="rounded-2xl p-4 max-w-sm w-full shadow-2xl border max-h-[82dvh] flex flex-col" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+    <div class="rounded-[24px] p-4 max-w-sm w-full shadow-2xl border max-h-[82dvh] flex flex-col" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
       <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b" style="border-color: var(--body-border);">
         <div class="flex items-center gap-2">
           <i data-lucide="shopping-bag" class="w-4 h-4" style="color: var(--accent);"></i>
@@ -882,9 +889,9 @@
         const startX = Math.round(cx - (cols * pixelSize) / 2);
         const startY = Math.round(cy - (rows * pixelSize) / 2);
         const isGraphite = document.body.dataset.theme === 'graphite';
-        const ink = night ? '#c2d9b8' : (isGraphite ? '#dce4d6' : '#222621');
-        const fill = night ? '#262f26' : (isGraphite ? '#2f3430' : '#f7f8f2');
-        const blush = night ? '#7c9c74' : (isGraphite ? '#8fa08c' : '#6f7d68');
+        const ink = night ? '#e2e2e0' : (isGraphite ? '#ededeb' : '#171717');
+        const fill = night ? '#252526' : (isGraphite ? '#2f2f32' : '#f8f8f6');
+        const blush = night ? '#8e8e93' : (isGraphite ? '#9a9a9e' : '#6e6e73');
 
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
@@ -1213,12 +1220,12 @@
 
         if (uiMode === 'feedMenu') {
           lcdOverlay.innerHTML = `
-            <div class="bg-[#c8d5b3]/95 border-2 border-[#1e2a19] rounded-xl px-4 py-2.5 text-[#1e2a19] pixel-font shadow-sm w-[78%]">
-              <div class="text-[11px] font-bold mb-1.5 border-b border-[#1e2a19]/30 pb-1">เลือกอาหาร</div>
-              <button type="button" id="ovMeal" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between ${feedCursor === 0 ? 'bg-[#1e2a19] text-[#c8d5b3]' : ''}">
+            <div class="bg-[#f2f2f0]/95 border-2 border-[#171717] rounded-xl px-4 py-2.5 text-[#171717] pixel-font shadow-sm w-[78%]">
+              <div class="text-[11px] font-bold mb-1.5 border-b border-[#171717]/30 pb-1">เลือกอาหาร</div>
+              <button type="button" id="ovMeal" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between ${feedCursor === 0 ? 'bg-[#171717] text-[#f2f2f0]' : ''}">
                 <span>${feedCursor === 0 ? '▸' : ' '} ข้าว</span><span>+30</span>
               </button>
-              <button type="button" id="ovSnack" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between mt-1 ${feedCursor === 1 ? 'bg-[#1e2a19] text-[#c8d5b3]' : ''}">
+              <button type="button" id="ovSnack" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between mt-1 ${feedCursor === 1 ? 'bg-[#171717] text-[#f2f2f0]' : ''}">
                 <span>${feedCursor === 1 ? '▸' : ' '} ขนม</span><span>+สุข</span>
               </button>
             </div>
@@ -1231,13 +1238,13 @@
         if (uiMode === 'game' && gameState) {
           const status = gameState.phase === 'pick' ? 'ทายทางกระโดด!' : gameState.lastWin ? 'ถูก!' : 'ผิดจ้า~';
           lcdOverlay.innerHTML = `
-            <div class="mt-auto w-full bg-[#1e2a19]/90 text-[#c8d5b3] rounded-lg px-2 py-1.5 pixel-font text-[10px] flex items-center justify-between gap-2">
-              <button type="button" id="ovLeft" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">← ซ้าย</button>
+            <div class="mt-auto w-full bg-[#171717]/90 text-[#f2f2f0] rounded-lg px-2 py-1.5 pixel-font text-[10px] flex items-center justify-between gap-2">
+              <button type="button" id="ovLeft" class="px-2 py-1 rounded bg-[#f2f2f0] text-[#171717] font-bold">← ซ้าย</button>
               <div class="leading-tight text-center">
                 <div>R${gameState.round}/${gameState.maxRounds} • ${gameState.score}pt</div>
                 <div class="text-[9px]">${status}</div>
               </div>
-              <button type="button" id="ovRight" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">ขวา →</button>
+              <button type="button" id="ovRight" class="px-2 py-1 rounded bg-[#f2f2f0] text-[#171717] font-bold">ขวา →</button>
             </div>
           `;
           document.getElementById('ovLeft')?.addEventListener('click', () => pickGameDirection('left'));
@@ -1248,8 +1255,8 @@
         if (uiMode === 'stats') {
           const ageMin = Math.floor(state.ageSec / 60);
           lcdOverlay.innerHTML = `
-            <div class="bg-[#c8d5b3]/95 border-2 border-[#1e2a19] rounded-xl px-4 py-2.5 text-[#1e2a19] pixel-font shadow-sm w-[82%] text-left text-[11px] space-y-1">
-              <div class="font-bold border-b border-[#1e2a19]/30 pb-1 flex justify-between">
+            <div class="bg-[#f2f2f0]/95 border-2 border-[#171717] rounded-xl px-4 py-2.5 text-[#171717] pixel-font shadow-sm w-[82%] text-left text-[11px] space-y-1">
+              <div class="font-bold border-b border-[#171717]/30 pb-1 flex justify-between">
                 <span>${escapeHtml(state.name)}</span><span>${ageMin}Y</span>
               </div>
               <div class="flex justify-between"><span>HUNGER</span><span>${Math.round(state.hunger)}%</span></div>
@@ -1268,9 +1275,9 @@
         document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
           const active = btn.dataset.themeBtn === state.theme;
           btn.classList.toggle('ring-2', active);
-          btn.classList.toggle('ring-[#1f1f1d]', active && state.theme === 'alabaster');
-          btn.classList.toggle('ring-[#2f5e3b]', active && state.theme === 'sage');
-          btn.classList.toggle('ring-[#f3f1ed]', active && state.theme === 'graphite');
+          btn.classList.toggle('ring-[#111111]', active && state.theme === 'alabaster');
+          btn.classList.toggle('ring-[#525252]', active && state.theme === 'sage');
+          btn.classList.toggle('ring-[#ffffff]', active && state.theme === 'graphite');
         });
 
         lcdWrap.classList.toggle('lights-off', !state.lightsOn);
@@ -1307,11 +1314,11 @@
         const coinShop = document.getElementById('shopCoinText');
         if (coinShop) coinShop.textContent = `${state.coins}`;
 
-        setBar('barHunger', 'valHunger', state.hunger, (v) => (v < 25 ? '#dc2626' : 'var(--accent)'));
-        setBar('barHappy', 'valHappy', state.happy, (v) => (v < 25 ? '#dc2626' : 'var(--accent)'));
-        setBar('barEnergy', 'valEnergy', state.energy, (v) => (v < 25 ? '#dc2626' : 'var(--accent)'));
-        setBar('barClean', 'valClean', state.clean, (v) => (v < 30 ? '#dc2626' : 'var(--accent)'));
-        setBar('barHealth', 'valHealth', state.health, (v) => (v < 35 ? '#dc2626' : 'var(--accent)'));
+        setBar('barHunger', 'valHunger', state.hunger, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
+        setBar('barHappy', 'valHappy', state.happy, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
+        setBar('barEnergy', 'valEnergy', state.energy, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
+        setBar('barClean', 'valClean', state.clean, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
+        setBar('barHealth', 'valHealth', state.health, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
 
         const stageMeta = STAGE_THRESHOLDS.find((s) => s.stage === state.stage);
         if (state.stage === 'ghost') {
@@ -1361,7 +1368,7 @@
 
         // Crisp minimal ground line
         
-        ctx.fillStyle = night ? 'rgba(169, 230, 141, 0.22)' : 'rgba(30, 42, 25, 0.22)';
+        ctx.fillStyle = (night || document.body.dataset.theme === 'graphite') ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.2)';
         ctx.fillRect(14, groundY, canvasW - 28, 3);
         
 
@@ -1409,7 +1416,7 @@
         }
 
         if (!state.lightsOn && state.stage !== 'ghost') {
-          ctx.fillStyle = '#a9e68d';
+          ctx.fillStyle = '#e2e2e0';
           ctx.font = `bold ${Math.max(12, pixelSize * 2)}px Silkscreen, monospace`;
           const zOff = (animTime * 18) % 24;
           ctx.globalAlpha = 1 - zOff / 24;
@@ -1460,11 +1467,11 @@
           const owned = isGear && Boolean(state.unlocked?.[item.id]);
           const equipped = isGear && Boolean(state.equipped?.[item.id]);
           let btnLabel = `${item.price} เหรียญ`;
-          let btnStyle = 'background: var(--accent); color: var(--bg-outer);';
+          let btnStyle = 'background: var(--accent); color: var(--accent-ink);';
           let disabled = false;
           if (owned) {
             btnLabel = equipped ? 'ถอดออก' : 'สวมใส่';
-            btnStyle = equipped ? 'background: rgba(0,0,0,0.12); color: var(--text-main);' : 'background: #10b981; color: #fff;';
+            btnStyle = equipped ? 'background: rgba(0,0,0,0.12); color: var(--text-main);' : 'background: var(--accent); color: var(--accent-ink);';
           } else if (state.coins < item.price) {
             disabled = true;
             btnStyle = 'background: rgba(0,0,0,0.08); color: var(--text-muted); opacity: 0.7;';
