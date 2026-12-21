@@ -875,40 +875,43 @@
           return;
         }
 
-        // Decay & Sleep logic
+        // Cozy, balanced decay & sleep logic (slow enough for casual mobile play)
         if (!state.lightsOn) {
-          state.energy = clamp(state.energy + 3.0 * dt);
-          state.hunger = clamp(state.hunger - 0.15 * dt);
-          state.clean = clamp(state.clean - 0.08 * dt);
+          state.energy = clamp(state.energy + 2.5 * dt);
+          state.hunger = clamp(state.hunger - 0.02 * dt);
+          state.clean = clamp(state.clean - 0.015 * dt);
         } else {
-          state.hunger = clamp(state.hunger - 0.45 * dt);
-          state.happy = clamp(state.happy - 0.35 * dt);
-          state.energy = clamp(state.energy - 0.25 * dt);
-          state.clean = clamp(state.clean - 0.22 * dt);
+          state.hunger = clamp(state.hunger - 0.08 * dt);
+          state.happy = clamp(state.happy - 0.06 * dt);
+          state.energy = clamp(state.energy - 0.04 * dt);
+          state.clean = clamp(state.clean - 0.04 * dt);
         }
 
-        // Random poop drop when cleanliness drops
-        if (state.lightsOn && state.poops < 3 && Math.random() < 0.014 * dt) {
+        // Occasional poop drop (about once every ~6-7 min at 1x)
+        if (state.lightsOn && state.poops < 3 && Math.random() < 0.0025 * dt) {
           state.poops += 1;
-          state.clean = clamp(state.clean - 18);
+          state.clean = clamp(state.clean - 12);
           sfxAlert();
           setToast(`💩 ${state.name} อึแล้ว! กดอาบน้ำทำความสะอาดด้วยนะ`);
         }
 
-        // Sickness chance
-        const poorCondition = state.clean < 35 || state.poops >= 2 || state.hunger < 20;
-        if (!state.sick && poorCondition && Math.random() < 0.03 * dt) {
+        // Sickness chance only after prolonged neglect
+        const poorCondition = state.clean < 15 || state.poops >= 3 || state.hunger < 10;
+        if (!state.sick && poorCondition && Math.random() < 0.005 * dt) {
           state.sick = true;
           sfxAlert();
           setToast(`🤒 ${state.name} ไม่สบาย! รีบให้ยาเลย`);
         }
 
-        // Health impact
-        if (state.sick || state.hunger === 0 || state.clean === 0) {
-          state.health = clamp(state.health - (state.sick ? 1.0 : 0.7) * dt);
-          if (Math.random() < 0.15 * dt) state.careMistakes += 1;
-        } else if (state.hunger > 50 && state.clean > 50 && state.energy > 30) {
-          state.health = clamp(state.health + 0.3 * dt);
+        // Gentle health impact + faster natural recovery
+        if (state.sick && state.hunger === 0) {
+          state.health = clamp(state.health - 0.18 * dt);
+          if (Math.random() < 0.04 * dt) state.careMistakes += 1;
+        } else if (state.sick || (state.hunger === 0 && state.clean === 0)) {
+          state.health = clamp(state.health - 0.08 * dt);
+          if (Math.random() < 0.03 * dt) state.careMistakes += 1;
+        } else if (state.hunger > 35 && state.clean > 35) {
+          state.health = clamp(state.health + 0.5 * dt);
         }
 
         // Low energy sleepy hint
@@ -1374,7 +1377,7 @@
           cx += wobble;
           bounce = Math.abs(Math.sin(animTime * 2.5)) * 2;
         } else if (state.stage === 'ghost') {
-          bounce = Math.sin(animTime * 2.2) * 8 + 10;
+          bounce = Math.sin(animTime * 2.2) * 6 + pixelSize * 3.5;
         } else if (!state.lightsOn) {
           bounce = Math.sin(animTime * 1.4) * 2;
         } else {
