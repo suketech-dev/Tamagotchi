@@ -637,7 +637,7 @@
     <div class="flex flex-col items-center gap-1 text-center">
       <div class="flex items-center gap-2">
         <span class="text-[20px] font-bold tracking-tight" style="color: var(--text-main);">Pocket Pet</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v6.0.0</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v6.1.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกเจ้าตัวน้อย</span>
@@ -696,7 +696,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v6.0.0</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v6.1.0</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -719,14 +719,15 @@
           </div>
         </div>
 
-        <!-- Subtle evolution bar inside bottom bezel -->
-        <div class="mt-2.5 px-2 pb-0.5 flex items-center gap-2.5">
+        <!-- Interactive evolution bar inside bottom bezel -->
+        <button id="evoRowBtn" type="button" class="w-full mt-2 px-2 py-1 rounded-xl flex items-center gap-2.5 text-left transition active:opacity-75" aria-label="ดูสายวิวัฒนาการและเงื่อนไข">
           <span id="evoLabel" class="text-[11px] whitespace-nowrap truncate" style="color: var(--text-muted);">ฟักตัว</span>
-          <div class="flex-1 h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
+          <div class="flex-1 h-[4px] rounded-full overflow-hidden" style="background: var(--body-border);">
             <div id="evoBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
           </div>
-          <span id="evoPct" class="text-[11px] font-medium tabular-nums" style="color: var(--text-muted);">0%</span>
-        </div>
+          <span id="evoBoostBadge" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0" style="background: rgba(52, 199, 89, 0.16); color: #248a3d;">+35%</span>
+          <span id="evoPct" class="text-[11px] font-medium tabular-nums shrink-0" style="color: var(--text-muted);">0%</span>
+        </button>
       </div>
 
       <!-- Apple HIG Grouped Status Card -->
@@ -856,6 +857,30 @@
     </div>
   </div>
 
+  <!-- In-page Evolution Line & Readiness Modal -->
+  <div id="evoModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="evoModalTitle">
+    <div class="glass-sheet p-4 max-w-xs w-full max-h-[82dvh] flex flex-col gap-3">
+      <div class="flex items-center justify-between pb-2 border-b" style="border-color: var(--sep);">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent);"></i>
+          <h2 id="evoModalTitle" class="text-sm font-bold">สายวิวัฒนาการ</h2>
+        </div>
+        <button id="closeEvoBtn" type="button" class="w-11 h-11 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดหน้าสายวิวัฒนาการ">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="evoChainView" class="rounded-2xl p-3 border" style="background: var(--item-bg); border-color: var(--body-border);"></div>
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-semibold" style="color: var(--text-muted);">เงื่อนไขวิวัฒนาการ</span>
+          <span id="evoSpeedHint" class="text-[10px] font-semibold" style="color: var(--accent);"></span>
+        </div>
+        <div id="evoChecklist" class="space-y-1.5"></div>
+      </div>
+      <div id="evoEeveeGuide" class="hidden rounded-2xl p-2.5 border text-[10px] leading-relaxed overflow-y-auto max-h-[140px]" style="background: var(--item-bg); border-color: var(--body-border); color: var(--text-muted);"></div>
+    </div>
+  </div>
+
   <!-- In-page Care & Notification Center Modal -->
   <div id="alertLogModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="alertLogTitle">
     <div class="glass-sheet p-4 max-w-xs w-full max-h-[80dvh] flex flex-col gap-2.5">
@@ -937,7 +962,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v6.0.0</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v6.1.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -955,7 +980,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v6.0.0</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v6.1.0</span>
       </div>
       <div class="rounded-2xl p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -972,7 +997,7 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '6.0.0';
+      const APP_VERSION = '6.1.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
         'รีดีไซน์ใหม่สไตล์ Cute & Minimal: โทนพาสเทลนมสด (Milky Cloud / Matcha Milk / Starry Night)',
@@ -1082,13 +1107,71 @@
         return !state.sick && state.health >= 50 && state.hunger >= 25 && state.happy >= 25 && state.poops < 3;
       }
 
+      const EVO_LINES = [
+        ['bulbasaur', 'ivysaur', 'venusaur'],
+        ['charmander', 'charmeleon', 'charizard'],
+        ['squirtle', 'wartortle', 'blastoise'],
+        ['pichu', 'pikachu', 'raichu'],
+        ['eevee'],
+        ['cleffa', 'clefairy', 'clefable'],
+        ['gastly', 'haunter', 'gengar'],
+        ['oddish', 'gloom', 'vileplume'],
+        ['dratini', 'dragonair', 'dragonite']
+      ];
+      const ALL_EEVEELUTIONS = ['sylveon', 'espeon', 'umbreon', 'vaporeon', 'glaceon', 'leafeon', 'jolteon', 'flareon'];
+
+      function getLineForStage(stage) {
+        if (stage === 'eevee' || ALL_EEVEELUTIONS.includes(stage)) return ['eevee', ...ALL_EEVEELUTIONS];
+        return EVO_LINES.find((line) => line.includes(stage)) || null;
+      }
+
+      function isTopCareCondition() {
+        return state.stage !== 'egg' && state.stage !== 'ghost' && !state.sick && state.hunger >= 75 && state.happy >= 75 && state.clean >= 75 && state.poops === 0;
+      }
+
       function pickRandomStarter() {
-        return STARTERS[Math.floor(Math.random() * STARTERS.length)];
+        const col = Array.isArray(state.collection) ? state.collection : [];
+        const weighted = [];
+        for (const s of STARTERS) {
+          const line = getLineForStage(s) || [s];
+          const incomplete = line.some((k) => !col.includes(k));
+          const w = incomplete ? 3 : 1;
+          for (let i = 0; i < w; i++) weighted.push(s);
+        }
+        return weighted[Math.floor(Math.random() * weighted.length)];
       }
 
       function pickEeveelution(score) {
-        const pool = score >= 85 ? EEVEE_POOLS.high : score >= 60 ? EEVEE_POOLS.mid : EEVEE_POOLS.low;
-        return pool[Math.floor(Math.random() * pool.length)];
+        const col = Array.isArray(state.collection) ? state.collection : [];
+        const hour = new Date().getHours();
+        const isNight = hour < 6 || hour >= 18;
+        const bondLv = getBondLevel();
+        let primary = 'leafeon';
+        let reason = 'สมดุลดี';
+
+        if (score >= 85) {
+          if (bondLv >= 3) { primary = 'sylveon'; reason = `ความผูกพัน Lv.${bondLv}`; }
+          else if (isNight) { primary = 'umbreon'; reason = 'วิวัฒนาการตอนกลางคืน'; }
+          else { primary = 'espeon'; reason = 'วิวัฒนาการตอนกลางวัน'; }
+        } else if (score >= 60) {
+          if (state.clean >= 80) { primary = 'vaporeon'; reason = 'ดูแลความสะอาดดีเยี่ยม'; }
+          else if (state.energy >= 75) { primary = 'glaceon'; reason = 'พักผ่อนเต็มอิ่ม'; }
+          else { primary = 'leafeon'; reason = 'เลี้ยงดูสมดุล'; }
+        } else {
+          if (state.weight < 35) { primary = 'jolteon'; reason = 'สายว่องไว'; }
+          else { primary = 'flareon'; reason = 'สายพลังงานสูง'; }
+        }
+
+        // Lightly favor uncollected Eeveelution within same Care Score tier if primary already owned
+        const tierPool = score >= 85 ? EEVEE_POOLS.high : score >= 60 ? EEVEE_POOLS.mid : EEVEE_POOLS.low;
+        if (col.includes(primary)) {
+          const unowned = tierPool.filter((k) => !col.includes(k));
+          if (unowned.length && Math.random() < 0.65) {
+            primary = unowned[Math.floor(Math.random() * unowned.length)];
+            reason = 'ปลดล็อกสายใหม่';
+          }
+        }
+        return { key: primary, reason };
       }
 
       function markCollected(key) {
@@ -1905,7 +1988,7 @@
         return night ? '#8e8e93' : (isDark ? '#9a9a9e' : '#6e6e73');
       }
 
-      function drawPixelGrid(targetCtx, obj, startX, startY, px, { flipX = false, night = false, isDark = false, locked = false } = {}) {
+      function drawPixelGrid(targetCtx, obj, startX, startY, px, { flipX = false, night = false, isDark = false, locked = false, silhouetteColor = null } = {}) {
         const grid = obj.g;
         const pal = obj.p;
         const rows = obj.h;
@@ -1919,7 +2002,9 @@
           for (let c = 0; c < cols; c++) {
             const ch = rowStr[flipX ? cols - 1 - c : c];
             if (ch === '.') continue;
-            if (locked) {
+            if (silhouetteColor) {
+              targetCtx.fillStyle = silhouetteColor;
+            } else if (locked) {
               targetCtx.fillStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.14)';
             } else if (pal) {
               const idx = HD_CHAR_INDEX[ch];
@@ -1932,7 +2017,7 @@
         }
       }
 
-      function drawSprite(gridOrObj, cx, cy, pixelSize, flipX = false, night = false) {
+      function drawSprite(gridOrObj, cx, cy, pixelSize, flipX = false, night = false, silhouetteColor = null) {
         const obj = (!Array.isArray(gridOrObj) && gridOrObj && gridOrObj.p)
           ? gridOrObj
           : { w: gridOrObj[0].length, h: gridOrObj.length, p: null, g: gridOrObj };
@@ -1941,25 +2026,41 @@
         drawPixelGrid(ctx, obj, startX, startY, pixelSize, {
           flipX,
           night,
-          isDark: document.body.dataset.theme === 'graphite'
+          isDark: document.body.dataset.theme === 'graphite',
+          silhouetteColor
         });
       }
 
       // -------------------- Simulation (Cozy Balanced) --------------------
+      let evoAnim = null;
+
+      function startEvoCutscene(fromKey, toKey) {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        evoAnim = {
+          fromKey,
+          toKey,
+          startedAt: performance.now(),
+          duration: reduced ? 650 : 2800,
+          reduced
+        };
+      }
+
       function evolveIfReady() {
         if (state.stage === 'ghost') return;
         const step = getEvoStep(state.stage);
         if (!step) return;
 
         if (state.stage === 'egg' && (state.ageSec >= step.nextAt || state.eggWarmth >= 100)) {
+          const prevStage = state.stage;
           const starter = pickRandomStarter();
           state.stage = starter;
           state.ageSec = Math.max(state.ageSec, step.nextAt);
           state.eggWarmth = 0;
           state.careGoodActions += 1;
           const isNew = markCollected(starter);
+          startEvoCutscene(prevStage, starter);
           sfxEvolve();
-          spawnParticle('sparkle', 6);
+          spawnParticle('sparkle', 8);
           const hMsg = `${state.name} ฟักเป็น ${STAGE_LABELS[starter]} แล้ว!${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
           setToast(hMsg, 'evolve');
           sendCareNotification('evolve', `${state.name} ฟักไข่แล้ว!`, hMsg, 'evolve');
@@ -1968,39 +2069,44 @@
 
         if (step.isEevee && state.ageSec >= step.nextAt) {
           if (!isReadyForEvolution()) return;
+          const prevStage = state.stage;
           const score = computeCareScore();
-          const chosen = pickEeveelution(score);
+          const { key: chosen, reason } = pickEeveelution(score);
           state.stage = chosen;
           state.weight = Math.max(state.weight, 24);
           const isNew = markCollected(chosen);
+          startEvoCutscene(prevStage, chosen);
           sfxEvolve();
-          spawnParticle('star', 7);
-          const tier = score >= 85 ? 'สายพิเศษ' : score >= 60 ? 'สายสมดุล' : 'สายคลาสสิก';
-          const eMsg = `${state.name} พัฒนาเป็น ${STAGE_LABELS[chosen]} (${tier})${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
+          spawnParticle('star', 10);
+          addBondXp(12);
+          const eMsg = `${state.name} วิวัฒนาการเป็น ${STAGE_LABELS[chosen]} (${reason})${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
           setToast(eMsg, 'evolve');
-          sendCareNotification('evolve', `${state.name} พัฒนาร่างแล้ว!`, eMsg, 'evolve');
+          sendCareNotification('evolve', `${state.name} วิวัฒนาการแล้ว!`, eMsg, 'evolve');
           return;
         }
 
         if (step.next && state.ageSec >= step.nextAt) {
           if (!isReadyForEvolution()) return;
+          const prevStage = state.stage;
           const nextStage = step.next;
           const isFinal = !getEvoStep(nextStage);
           state.stage = nextStage;
           state.weight = Math.max(state.weight, isFinal ? 26 : 16);
           const isNew = markCollected(nextStage);
+          startEvoCutscene(prevStage, nextStage);
           sfxEvolve();
-          spawnParticle(isFinal ? 'star' : 'sparkle', isFinal ? 7 : 6);
-          const nMsg = `${state.name} พัฒนาเป็น ${STAGE_LABELS[nextStage]} แล้ว!${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
+          spawnParticle(isFinal ? 'star' : 'sparkle', isFinal ? 10 : 8);
+          addBondXp(isFinal ? 12 : 6);
+          const nMsg = `${state.name} วิวัฒนาการเป็น ${STAGE_LABELS[nextStage]} แล้ว!${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
           setToast(nMsg, 'evolve');
-          sendCareNotification('evolve', `${state.name} พัฒนาร่างแล้ว!`, nMsg, 'evolve');
+          sendCareNotification('evolve', `${state.name} วิวัฒนาการแล้ว!`, nMsg, 'evolve');
         }
       }
 
       function tickSimulation() {
         if (state.stage === 'ghost') return;
         const dt = state.speed;
-        state.ageSec += dt;
+        state.ageSec += dt * (isTopCareCondition() ? 1.35 : 1.0);
 
         if (state.stage === 'egg') {
           evolveIfReady();
@@ -2576,9 +2682,18 @@
         }
 
         if (!skipOverlay) renderOverlay();
+        const boostBadge = document.getElementById('evoBoostBadge');
+        if (boostBadge) {
+          const showBoost = Boolean(getEvoStep(state.stage)) && isTopCareCondition();
+          boostBadge.classList.toggle('hidden', !showBoost);
+        }
         const alm = document.getElementById('alertLogModal');
         if (alm && !alm.classList.contains('hidden') && typeof renderAlertCenter === 'function') {
           renderAlertCenter();
+        }
+        const evm = document.getElementById('evoModal');
+        if (evm && !evm.classList.contains('hidden') && typeof renderEvoModal === 'function') {
+          renderEvoModal();
         }
       }
 
@@ -2703,10 +2818,48 @@
         }
 
         const flipSprite = petDir < 0 && state.stage !== 'egg' && state.stage !== 'egg_crack';
-        ctx.save();
-        if (night && state.stage !== 'ghost') ctx.globalAlpha = 0.85;
-        drawSprite(sprite, cx, cy, pixelSize, flipSprite, night);
-        ctx.restore();
+        if (evoAnim) {
+          const evoElapsed = now - evoAnim.startedAt;
+          if (evoElapsed >= evoAnim.duration) {
+            evoAnim = null;
+          } else {
+            const p = evoElapsed / evoAnim.duration;
+            const auraR = Math.max(38, sCols * pixelSize * (0.7 + p * 0.9));
+            const aura = ctx.createRadialGradient(cx, cy, 4, cx, cy, auraR);
+            aura.addColorStop(0, `rgba(255, 255, 255, ${(1 - Math.abs(p - 0.65)) * 0.85})`);
+            aura.addColorStop(0.55, `rgba(255, 165, 212, ${(1 - p) * 0.45})`);
+            aura.addColorStop(1, 'rgba(165, 190, 255, 0)');
+            ctx.fillStyle = aura;
+            ctx.beginPath();
+            ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (!evoAnim.reduced && p < 0.68) {
+              const freq = 6 + p * 28;
+              const showNew = Math.sin(evoElapsed * 0.001 * freq * Math.PI) > 0;
+              const swapKey = showNew ? evoAnim.toKey : evoAnim.fromKey;
+              const swapObj = getSpriteData(swapKey);
+              const swapSprite = swapObj.p ? swapObj : swapObj.g;
+              const flashWhite = p > 0.14;
+              drawSprite(swapSprite, cx, cy, pixelSize, false, night, flashWhite ? '#ffffff' : null);
+            } else {
+              const burstAlpha = Math.max(0, 1 - (p - 0.68) / 0.32);
+              drawSprite(sprite, cx, cy, pixelSize, flipSprite, night);
+              if (burstAlpha > 0.05) {
+                ctx.fillStyle = `rgba(255, 255, 255, ${burstAlpha * 0.48})`;
+                ctx.beginPath();
+                ctx.arc(cx, cy, auraR * 1.15, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+          }
+        }
+        if (!evoAnim) {
+          ctx.save();
+          if (night && state.stage !== 'ghost') ctx.globalAlpha = 0.85;
+          drawSprite(sprite, cx, cy, pixelSize, flipSprite, night);
+          ctx.restore();
+        }
 
         // Subtle pixel '!' alert when hungry or dirty
         if (state.stage !== 'egg' && state.stage !== 'ghost' && !state.sick && (state.hunger < 25 || state.poops >= 2)) {
@@ -3064,6 +3217,106 @@
         }
       });
 
+      const evoModal = document.getElementById('evoModal');
+      function renderEvoModal() {
+        const chainEl = document.getElementById('evoChainView');
+        const listEl = document.getElementById('evoChecklist');
+        const hintEl = document.getElementById('evoSpeedHint');
+        const eeveeEl = document.getElementById('evoEeveeGuide');
+        const col = Array.isArray(state.collection) ? state.collection : [];
+        const step = getEvoStep(state.stage);
+
+        if (hintEl) {
+          hintEl.textContent = !step ? 'ร่างเต็มวัยแล้ว' : isTopCareCondition() ? 'โตไวขึ้น +35%' : 'ความเร็วปกติ';
+        }
+
+        if (chainEl) {
+          if (state.stage === 'egg' || state.stage === 'ghost') {
+            chainEl.innerHTML = `<div class="text-center text-xs py-2" style="color: var(--text-muted);">${state.stage === 'egg' ? 'ไข่จะสุ่มฟักเป็น 1 ใน 9 โปเกมอนเริ่มต้นอัตโนมัติ (เน้นตัวที่ยังไม่มีในสมุดสะสม)' : 'แตะปุ่มเริ่มเลี้ยงไข่ใบใหม่เพื่อเริ่มต้นสายวิวัฒนาการใหม่'}</div>`;
+          } else if (state.stage === 'eevee' || ALL_EEVEELUTIONS.includes(state.stage)) {
+            const shown = state.stage === 'eevee' ? ['eevee'] : ['eevee', state.stage];
+            chainEl.innerHTML = `<div class="flex items-center justify-center gap-3">` + shown.map((k, idx) => {
+              const active = state.stage === k;
+              const arrow = idx > 0 ? `<span class="text-xs font-bold opacity-50">→</span>` : '';
+              return `${arrow}<div class="flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl border" style="background: ${active ? 'var(--accent-soft)' : 'transparent'}; border-color: ${active ? 'var(--accent)' : 'transparent'};">
+                <canvas data-evo-key="${k}" data-locked="0" style="image-rendering: pixelated; image-rendering: crisp-edges;"></canvas>
+                <span class="text-[10px] font-semibold">${escapeHtml(STAGE_LABELS[k])}</span>
+              </div>`;
+            }).join('') + (state.stage === 'eevee' ? `<span class="text-xs font-bold opacity-50">→</span><div class="px-2.5 py-2 rounded-xl text-[11px] font-semibold text-center" style="background: var(--accent-soft); color: var(--accent-pink);">8 ร่าง<br>Eevee</div>` : '') + `</div>`;
+          } else {
+            const line = getLineForStage(state.stage) || [state.stage];
+            chainEl.innerHTML = `<div class="flex items-center justify-center gap-1.5">` + line.map((k, idx) => {
+              const active = state.stage === k;
+              const owned = col.includes(k) || active;
+              const arrow = idx > 0 ? `<span class="text-xs font-bold opacity-45">→</span>` : '';
+              return `${arrow}<div class="flex flex-col items-center gap-1 px-1.5 py-1.5 rounded-xl border" style="background: ${active ? 'var(--accent-soft)' : 'transparent'}; border-color: ${active ? 'var(--accent)' : 'transparent'};">
+                <canvas data-evo-key="${k}" data-locked="${owned ? '0' : '1'}" style="image-rendering: pixelated; image-rendering: crisp-edges;"></canvas>
+                <span class="text-[10px] font-semibold">${escapeHtml(owned ? STAGE_LABELS[k] : '???')}</span>
+              </div>`;
+            }).join('') + `</div>`;
+          }
+          chainEl.querySelectorAll('canvas[data-evo-key]').forEach((cv) => {
+            drawMiniPreview(cv, cv.dataset.evoKey, cv.dataset.locked === '1');
+            cv.style.width = '42px';
+            cv.style.height = '42px';
+          });
+        }
+
+        if (listEl) {
+          if (!step || state.stage === 'ghost') {
+            listEl.innerHTML = `<div class="text-[11px] px-3 py-2 rounded-xl border" style="background: var(--item-bg); border-color: var(--body-border); color: var(--text-muted);">พัฒนาถึงขั้นสูงสุดแล้ว! สะสมความผูกพันต่อหรือเริ่มไข่ใบใหม่ในตั้งค่าเพื่อสะสมสายอื่น</div>`;
+          } else if (state.stage === 'egg') {
+            const rem = Math.max(0, Math.ceil(step.nextAt - state.ageSec));
+            listEl.innerHTML = `<div class="flex items-center justify-between px-3 py-2 rounded-xl border text-[11px]" style="background: var(--item-bg); border-color: var(--body-border);"><span>รอฟักไข่ หรือแตะไข่ให้ครบ 100%</span><span class="font-bold tabular-nums">${rem} วิ</span></div>`;
+          } else {
+            const rem = Math.max(0, Math.ceil(step.nextAt - state.ageSec));
+            const checks = [
+              { ok: rem === 0, label: rem === 0 ? 'ครบเวลาพัฒนาการแล้ว' : `รอเวลาเติบโตอีก ${rem} วิ` },
+              { ok: !state.sick && state.health >= 50, label: 'สุขภาพ >= 50% และไม่ป่วย' },
+              { ok: state.hunger >= 25 && state.happy >= 25, label: 'ความหิวและสุข >= 25%' },
+              { ok: state.poops < 3, label: 'อึสะสมน้อยกว่า 3 กอง' }
+            ];
+            listEl.innerHTML = checks.map((c) => `
+              <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-[11px]" style="background: var(--item-bg); border-color: var(--body-border);">
+                <span>${escapeHtml(c.label)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: ${c.ok ? 'rgba(52, 199, 89, 0.16)' : 'rgba(255, 93, 143, 0.14)'}; color: ${c.ok ? '#248a3d' : '#d9487b'};">${c.ok ? 'พร้อม' : 'รอ'}</span>
+              </div>
+            `).join('');
+          }
+        }
+
+        if (eeveeEl) {
+          const isEeveeLine = state.stage === 'eevee' || ALL_EEVEELUTIONS.includes(state.stage);
+          eeveeEl.classList.toggle('hidden', !isEeveeLine);
+          if (isEeveeLine) {
+            eeveeEl.innerHTML = `
+              <div class="font-semibold mb-1" style="color: var(--text-main);">เงื่อนไขสาย Eevee (8 ร่าง)</div>
+              <div>• <b>Sylveon</b>: คะแนน >= 85% + ผูกพัน Lv.3+</div>
+              <div>• <b>Espeon / Umbreon</b>: คะแนน >= 85% (กลางวัน / กลางคืน)</div>
+              <div>• <b>Vaporeon / Glaceon / Leafeon</b>: คะแนน 60–84% (สะอาด / พักผ่อน / สมดุล)</div>
+              <div>• <b>Jolteon / Flareon</b>: คะแนน < 60% (ตัวเบา / ตัวหนัก)</div>
+            `;
+          }
+        }
+      }
+
+      document.getElementById('evoRowBtn')?.addEventListener('click', () => {
+        sfxClick();
+        renderEvoModal();
+        evoModal?.classList.remove('hidden');
+        document.getElementById('closeEvoBtn')?.focus();
+      });
+      document.getElementById('closeEvoBtn')?.addEventListener('click', () => {
+        sfxBack();
+        evoModal?.classList.add('hidden');
+      });
+      evoModal?.addEventListener('click', (ev) => {
+        if (ev.target === evoModal) {
+          sfxBack();
+          evoModal.classList.add('hidden');
+        }
+      });
+
       petNameInput.addEventListener('input', () => {
         state.name = petNameInput.value.trim() || 'Mochi';
         saveState();
@@ -3124,6 +3377,10 @@
         if (!updateToast.classList.contains('hidden')) {
           if (pendingRemoteVersion) { e.preventDefault(); return; }
           if (e.key === 'Escape') dismissUpdateToast(true);
+          return;
+        }
+        if (evoModal && !evoModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') evoModal.classList.add('hidden');
           return;
         }
         if (alertLogModal && !alertLogModal.classList.contains('hidden')) {
