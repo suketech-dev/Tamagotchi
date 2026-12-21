@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4b6c2" />
   <link rel="manifest" href="./manifest.json" />
   <title>ทามาก็อตจิ • Retro Virtual Pet</title>
@@ -42,19 +42,30 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+
     body {
-      padding-top: max(12px, env(safe-area-inset-top));
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
-      padding-left: max(12px, env(safe-area-inset-left));
-      padding-right: max(12px, env(safe-area-inset-right));
       font-family: 'IBM Plex Sans Thai', 'Inter', system-ui, sans-serif;
       background:
         radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.85), transparent 45%),
         radial-gradient(circle at 80% 85%, rgba(235, 224, 210, 0.7), transparent 50%),
         linear-gradient(145deg, #f7f3ed 0%, #ebe5dc 100%);
       color: #2c2825;
-      min-height: 100vh;
+      min-height: 100dvh;
+      height: 100dvh;
       margin: 0;
+      padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+      overflow: hidden;
+    }
+
+    @media (max-height: 620px) {
+      body {
+        overflow-y: auto;
+        height: auto;
+      }
     }
 
     .pixel-font {
@@ -176,8 +187,8 @@
 
     /* Physical Shell Buttons */
     .shell-btn {
-      width: 52px;
-      height: 52px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       background: radial-gradient(circle at 35% 30%, #fffdf8, #e6dccb 70%, #cbbda7 100%);
       border: 2.5px solid var(--shell-deep);
@@ -210,6 +221,13 @@
         inset 0 2px 5px rgba(0, 0, 0, 0.12);
     }
 
+    @media (min-width: 1024px) {
+      .shell-btn {
+        width: 52px;
+        height: 52px;
+      }
+    }
+
     .shell-btn:focus-visible,
     .lcd-icon-btn:focus-visible {
       outline: 3px solid #1e293b;
@@ -228,62 +246,62 @@
     }
   </style>
 </head>
-<body data-theme="sakura" class="min-h-screen flex flex-col items-center justify-center p-3 sm:p-5">
+<body data-theme="sakura" class="flex flex-col items-center justify-between lg:justify-center">
   <!-- Top Compact Controls -->
-  <header class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-3 mb-5">
-    <div class="flex items-center gap-2.5">
-      <div class="w-9 h-9 rounded-xl bg-white/80 shadow-sm border border-stone-200 flex items-center justify-center text-lg">
+  <header class="w-full max-w-4xl flex items-center justify-between gap-2 shrink-0 mb-1.5 lg:mb-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-white/80 shadow-sm border border-stone-200 flex items-center justify-center text-sm sm:text-base shrink-0">
         🥚
       </div>
-      <div>
-        <h1 class="text-base sm:text-lg font-bold tracking-tight text-stone-800 leading-tight">
-          ทามาก็อตจิ • Pocket Pet
+      <div class="min-w-0">
+        <h1 class="text-sm sm:text-base font-bold tracking-tight text-stone-800 leading-tight truncate">
+          ทามาก็อตจิ
         </h1>
-        <p class="text-xs text-stone-500">ดูแลสัตว์เลี้ยงดิจิทัลสไตล์ย้อนยุค</p>
+        <p class="hidden sm:block text-[11px] text-stone-500 leading-tight">ดูแลสัตว์เลี้ยงดิจิทัลสไตล์ย้อนยุค</p>
       </div>
     </div>
 
-    <div class="flex items-center gap-2 flex-wrap">
+    <div class="flex items-center gap-1.5 shrink-0">
       <!-- Shell Theme Selector -->
-      <div class="flex items-center gap-1.5 bg-white/75 backdrop-blur px-2.5 py-1.5 rounded-full border border-stone-200 shadow-sm" role="group" aria-label="เลือกสีเครื่อง">
-        <button id="themeSakura" type="button" data-theme-btn="sakura" class="w-5 h-5 rounded-full border-2 border-white ring-2 ring-rose-400 bg-rose-300 transition" title="Sakura Pink" aria-label="สีชมพูซากุระ"></button>
-        <button id="themeMatcha" type="button" data-theme-btn="matcha" class="w-5 h-5 rounded-full border-2 border-white bg-emerald-300 transition" title="Matcha Mint" aria-label="สีเขียวมัทฉะ"></button>
-        <button id="themeSky" type="button" data-theme-btn="sky" class="w-5 h-5 rounded-full border-2 border-white bg-sky-300 transition" title="Sky Cream" aria-label="สีฟ้าครีม"></button>
+      <div class="flex items-center gap-1 bg-white/75 backdrop-blur px-1.5 py-1 rounded-full border border-stone-200 shadow-sm" role="group" aria-label="เลือกสีเครื่อง">
+        <button id="themeSakura" type="button" data-theme-btn="sakura" class="w-4 h-4 rounded-full border-2 border-white ring-2 ring-rose-400 bg-rose-300 transition" title="Sakura Pink" aria-label="สีชมพูซากุระ"></button>
+        <button id="themeMatcha" type="button" data-theme-btn="matcha" class="w-4 h-4 rounded-full border-2 border-white bg-emerald-300 transition" title="Matcha Mint" aria-label="สีเขียวมัทฉะ"></button>
+        <button id="themeSky" type="button" data-theme-btn="sky" class="w-4 h-4 rounded-full border-2 border-white bg-sky-300 transition" title="Sky Cream" aria-label="สีฟ้าครีม"></button>
       </div>
 
       <!-- Speed Toggle -->
-      <button id="speedBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-stone-200 shadow-sm text-xs font-semibold text-stone-700 transition" aria-label="ปรับความเร็วเวลา">
+      <button id="speedBtn" type="button" class="px-2 py-1 rounded-full bg-white/80 hover:bg-white border border-stone-200 shadow-sm text-[11px] font-semibold text-stone-700 transition" aria-label="ปรับความเร็วเวลา">
         ⏱ 1x
       </button>
 
       <!-- Sound Toggle -->
-      <button id="muteBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/80 hover:bg-white border border-stone-200 shadow-sm text-xs font-semibold text-stone-700 transition" aria-label="เปิดหรือปิดเสียง">
-        🔊 เสียง
+      <button id="muteBtn" type="button" class="px-2 py-1 rounded-full bg-white/80 hover:bg-white border border-stone-200 shadow-sm text-[11px] font-semibold text-stone-700 transition" aria-label="เปิดหรือปิดเสียง">
+        🔊
       </button>
 
       <!-- Reset Button -->
-      <button id="resetBtn" type="button" class="px-3 py-1.5 rounded-full bg-white/80 hover:bg-rose-50 border border-stone-200 hover:border-rose-200 shadow-sm text-xs font-semibold text-rose-600 transition" aria-label="เริ่มเลี้ยงไข่ใบใหม่">
-        ↻ ไข่ใหม่
+      <button id="resetBtn" type="button" class="px-2 py-1 rounded-full bg-white/80 hover:bg-rose-50 border border-stone-200 hover:border-rose-200 shadow-sm text-[11px] font-semibold text-rose-600 transition" aria-label="เริ่มเลี้ยงไข่ใบใหม่">
+        ↻
       </button>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+  <main class="w-full max-w-4xl flex-1 min-h-0 flex flex-col justify-between lg:grid lg:grid-cols-12 lg:gap-6 lg:items-center lg:flex-none">
     <!-- Left: Handheld Egg Device -->
-    <section class="lg:col-span-7 flex flex-col items-center justify-center py-4">
-      <div class="egg-shell w-full max-w-[360px] px-7 pt-9 pb-8">
-        <div class="egg-chain-ring" aria-hidden="true"></div>
+    <section class="lg:col-span-7 flex flex-col items-center justify-center flex-1 min-h-0 py-1 lg:py-2">
+      <div class="egg-shell w-full max-w-[295px] sm:max-w-[330px] lg:max-w-[355px] px-5 pt-5 pb-4 sm:px-6 sm:pt-7 sm:pb-6 lg:px-7 lg:pt-8 lg:pb-7">
+        <div class="egg-chain-ring hidden sm:block" aria-hidden="true"></div>
 
         <!-- Logo Print -->
-        <div class="text-center mb-3">
-          <span class="pixel-font text-[11px] tracking-[0.22em] font-bold uppercase" style="color: var(--shell-deep); opacity: 0.9;">
+        <div class="text-center mb-1.5 lg:mb-2.5">
+          <span class="pixel-font text-[10px] tracking-[0.2em] font-bold uppercase" style="color: var(--shell-deep); opacity: 0.9;">
             TAMAGOTCHI
           </span>
         </div>
 
         <!-- Screen Bezel -->
-        <div class="bezel p-2.5">
+        <div class="bezel p-1.5 sm:p-2">
           <div id="lcdWrap" class="lcd-screen-wrap w-full">
             <!-- Top LCD Icon Menu -->
             <div class="lcd-icon-row relative z-10" role="toolbar" aria-label="เมนูคำสั่งบนหน้าจอ">
@@ -301,11 +319,11 @@
               <div class="lcd-grid-overlay"></div>
 
               <!-- LCD Sub-Overlay (for Feed menu / Mini-game prompt / Status summary) -->
-              <div id="lcdOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-3 text-center"></div>
+              <div id="lcdOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-2 text-center"></div>
             </div>
 
             <!-- Bottom LCD Strip -->
-            <div class="relative z-10 flex items-center justify-between px-2.5 py-1 border-t border-[rgba(30,42,25,0.14)] text-[10px] pixel-font" id="lcdFooter">
+            <div class="relative z-10 flex items-center justify-between px-2 py-0.5 border-t border-[rgba(30,42,25,0.14)] text-[9px] sm:text-[10px] pixel-font" id="lcdFooter">
               <span id="lcdStageText">EGG</span>
               <span id="lcdAlertText"></span>
             </div>
@@ -313,29 +331,29 @@
         </div>
 
         <!-- Physical Buttons A / B / C -->
-        <div class="flex items-end justify-center gap-6 mt-6">
-          <div class="flex flex-col items-center gap-1.5">
+        <div class="flex items-end justify-center gap-5 mt-3 lg:mt-5">
+          <div class="flex flex-col items-center gap-0.5">
             <button id="btnA" type="button" class="shell-btn" aria-label="ปุ่ม A เลือกเมนู">
-              <span class="pixel-font text-sm leading-none">A</span>
+              <span class="pixel-font text-xs lg:text-sm leading-none">A</span>
             </button>
-            <span class="text-[10px] font-semibold text-white/95 drop-shadow-sm">เลือก</span>
+            <span class="text-[9px] font-semibold text-white/95 drop-shadow-sm">เลือก</span>
           </div>
-          <div class="flex flex-col items-center gap-1.5 translate-y-2.5">
+          <div class="flex flex-col items-center gap-0.5 translate-y-1.5 lg:translate-y-2">
             <button id="btnB" type="button" class="shell-btn" aria-label="ปุ่ม B ยืนยัน">
-              <span class="pixel-font text-sm leading-none">B</span>
+              <span class="pixel-font text-xs lg:text-sm leading-none">B</span>
             </button>
-            <span class="text-[10px] font-semibold text-white/95 drop-shadow-sm">ตกลง</span>
+            <span class="text-[9px] font-semibold text-white/95 drop-shadow-sm">ตกลง</span>
           </div>
-          <div class="flex flex-col items-center gap-1.5">
+          <div class="flex flex-col items-center gap-0.5">
             <button id="btnC" type="button" class="shell-btn" aria-label="ปุ่ม C ยกเลิก">
-              <span class="pixel-font text-sm leading-none">C</span>
+              <span class="pixel-font text-xs lg:text-sm leading-none">C</span>
             </button>
-            <span class="text-[10px] font-semibold text-white/95 drop-shadow-sm">กลับ</span>
+            <span class="text-[9px] font-semibold text-white/95 drop-shadow-sm">กลับ</span>
           </div>
         </div>
       </div>
 
-      <p class="mt-5 text-[11px] text-stone-500 text-center">
+      <p class="hidden lg:block mt-4 text-[11px] text-stone-500 text-center">
         ใช้ปุ่ม <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">A</kbd> / <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">←→</kbd> เลือก •
         <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">B</kbd> / <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">Enter</kbd> ตกลง •
         <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">C</kbd> / <kbd class="px-1.5 py-0.5 bg-white/80 rounded border border-stone-300 font-mono text-[10px]">Esc</kbd> กลับ
@@ -343,91 +361,79 @@
     </section>
 
     <!-- Right: Status Dashboard & Quick Actions -->
-    <aside class="lg:col-span-5 flex flex-col gap-3">
+    <aside class="lg:col-span-5 flex flex-col gap-2 lg:gap-3 shrink-0 w-full">
       <!-- Pet Card -->
-      <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-stone-200/80 shadow-sm">
-        <div class="flex items-start justify-between gap-3 mb-3">
-          <div class="min-w-0 flex-1">
-            <label for="petNameInput" class="block text-[11px] font-medium text-stone-500 mb-0.5">ชื่อสัตว์เลี้ยง</label>
-            <input id="petNameInput" type="text" maxlength="16" value="Mochi" class="w-full text-lg font-bold text-stone-800 bg-transparent border-b border-dashed border-stone-300 focus:border-stone-600 focus:outline-none py-0.5" />
+      <div class="bg-white/85 backdrop-blur rounded-2xl px-3.5 py-2.5 lg:p-4 border border-stone-200/80 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2 lg:mb-3">
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <input id="petNameInput" type="text" maxlength="16" value="Mochi" aria-label="ชื่อสัตว์เลี้ยง" class="w-28 sm:w-36 text-base lg:text-lg font-bold text-stone-800 bg-transparent border-b border-dashed border-stone-300 focus:border-stone-600 focus:outline-none py-0" />
+            <span class="text-[10px] text-stone-500 whitespace-nowrap">
+              <span id="ageValue" class="font-semibold text-stone-700">0 ปี</span> •
+              <span id="weightValue" class="font-semibold text-stone-700">5 g</span> •
+              <span id="careScoreValue" class="font-semibold text-stone-700">100%</span>
+            </span>
           </div>
-          <span id="stageBadge" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">
+          <span id="stageBadge" class="shrink-0 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] lg:text-xs font-semibold bg-amber-100 text-amber-800">
             ไข่
           </span>
         </div>
 
-        <!-- Meta Pills -->
-        <div class="grid grid-cols-3 gap-2 mb-3.5 text-center">
-          <div class="rounded-xl bg-stone-50 border border-stone-100 py-2 px-1">
-            <div class="text-[10px] text-stone-500">อายุ</div>
-            <div id="ageValue" class="text-sm font-bold text-stone-800">0 ปี</div>
-          </div>
-          <div class="rounded-xl bg-stone-50 border border-stone-100 py-2 px-1">
-            <div class="text-[10px] text-stone-500">น้ำหนัก</div>
-            <div id="weightValue" class="text-sm font-bold text-stone-800">5 g</div>
-          </div>
-          <div class="rounded-xl bg-stone-50 border border-stone-100 py-2 px-1">
-            <div class="text-[10px] text-stone-500">การดูแล</div>
-            <div id="careScoreValue" class="text-sm font-bold text-stone-800">100%</div>
-          </div>
-        </div>
-
-        <!-- Stat Bars -->
-        <div class="space-y-2.5" id="statsBars">
+        <!-- Stat Bars (Compact 2-col on mobile, 1-col on desktop) -->
+        <div class="grid grid-cols-2 lg:grid-cols-1 gap-x-3 gap-y-1.5 lg:gap-y-2.5" id="statsBars">
           <div>
-            <div class="flex justify-between text-xs font-medium mb-1">
-              <span class="text-stone-600">🍙 ความอิ่ม (Hunger)</span>
+            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
+              <span class="text-stone-600">🍙 อิ่ม</span>
               <span id="valHunger" class="font-bold text-stone-800">80%</span>
             </div>
-            <div class="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
               <div id="barHunger" class="stat-bar-fill h-full bg-emerald-500 rounded-full" style="width: 80%"></div>
             </div>
           </div>
 
           <div>
-            <div class="flex justify-between text-xs font-medium mb-1">
-              <span class="text-stone-600">💖 ความสุข (Happy)</span>
+            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
+              <span class="text-stone-600">💖 สุข</span>
               <span id="valHappy" class="font-bold text-stone-800">80%</span>
             </div>
-            <div class="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
               <div id="barHappy" class="stat-bar-fill h-full bg-pink-500 rounded-full" style="width: 80%"></div>
             </div>
           </div>
 
           <div>
-            <div class="flex justify-between text-xs font-medium mb-1">
-              <span class="text-stone-600">⚡ พลังงาน (Energy)</span>
+            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
+              <span class="text-stone-600">⚡ พลัง</span>
               <span id="valEnergy" class="font-bold text-stone-800">90%</span>
             </div>
-            <div class="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
               <div id="barEnergy" class="stat-bar-fill h-full bg-amber-500 rounded-full" style="width: 90%"></div>
             </div>
           </div>
 
           <div>
-            <div class="flex justify-between text-xs font-medium mb-1">
-              <span class="text-stone-600">🫧 ความสะอาด (Clean)</span>
+            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
+              <span class="text-stone-600">🫧 สะอาด</span>
               <span id="valClean" class="font-bold text-stone-800">100%</span>
             </div>
-            <div class="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
               <div id="barClean" class="stat-bar-fill h-full bg-sky-500 rounded-full" style="width: 100%"></div>
             </div>
           </div>
 
-          <div>
-            <div class="flex justify-between text-xs font-medium mb-1">
-              <span class="text-stone-600">🩺 สุขภาพ (Health)</span>
+          <div class="col-span-2 lg:col-span-1">
+            <div class="flex justify-between text-[10px] lg:text-xs font-medium mb-0.5">
+              <span class="text-stone-600">🩺 สุขภาพ</span>
               <span id="valHealth" class="font-bold text-stone-800">100%</span>
             </div>
-            <div class="w-full h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 lg:h-2.5 bg-stone-200/80 rounded-full overflow-hidden">
               <div id="barHealth" class="stat-bar-fill h-full bg-teal-500 rounded-full" style="width: 100%"></div>
             </div>
           </div>
         </div>
 
         <!-- Evolution Progress -->
-        <div class="mt-4 pt-3.5 border-t border-stone-100">
-          <div class="flex justify-between text-[11px] text-stone-500 mb-1">
+        <div class="mt-2 pt-2 lg:mt-3 lg:pt-3 border-t border-stone-100">
+          <div class="flex justify-between text-[10px] text-stone-500 mb-0.5">
             <span id="evoLabel">ความคืบหน้าการฟักตัว</span>
             <span id="evoPct" class="font-semibold text-stone-700">0%</span>
           </div>
@@ -437,39 +443,39 @@
         </div>
       </div>
 
-      <!-- Quick Action Pad -->
-      <div class="bg-white/85 backdrop-blur rounded-2xl p-4 border border-stone-200/80 shadow-sm">
-        <div class="grid grid-cols-3 gap-2">
-          <button id="qaMeal" type="button" class="flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-200/70 text-xs font-semibold text-stone-700 transition">
-            <span class="text-lg">🍙</span>
+      <!-- Quick Action Pad (1-row on mobile, 3x2 on desktop) -->
+      <div class="bg-white/85 backdrop-blur rounded-2xl p-2 lg:p-3.5 border border-stone-200/80 shadow-sm">
+        <div class="grid grid-cols-6 lg:grid-cols-3 gap-1.5 lg:gap-2">
+          <button id="qaMeal" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-amber-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
+            <span class="text-base lg:text-lg leading-none">🍙</span>
             <span>ข้าว</span>
           </button>
-          <button id="qaSnack" type="button" class="flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl bg-stone-50 hover:bg-pink-50 border border-stone-200/70 text-xs font-semibold text-stone-700 transition">
-            <span class="text-lg">🍰</span>
+          <button id="qaSnack" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-pink-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
+            <span class="text-base lg:text-lg leading-none">🍰</span>
             <span>ขนม</span>
           </button>
-          <button id="qaPlay" type="button" class="flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl bg-stone-50 hover:bg-indigo-50 border border-stone-200/70 text-xs font-semibold text-stone-700 transition">
-            <span class="text-lg">🎮</span>
-            <span>เล่นเกม</span>
+          <button id="qaPlay" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-indigo-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
+            <span class="text-base lg:text-lg leading-none">🎮</span>
+            <span>เกม</span>
           </button>
-          <button id="qaClean" type="button" class="flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl bg-stone-50 hover:bg-sky-50 border border-stone-200/70 text-xs font-semibold text-stone-700 transition">
-            <span class="text-lg">🛁</span>
-            <span>อาบน้ำ</span>
+          <button id="qaClean" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-sky-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
+            <span class="text-base lg:text-lg leading-none">🛁</span>
+            <span>อาบ</span>
           </button>
-          <button id="qaLights" type="button" class="flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl bg-stone-50 hover:bg-slate-100 border border-stone-200/70 text-xs font-semibold text-stone-700 transition">
-            <span class="text-lg">💡</span>
-            <span>ปิด/เปิดไฟ</span>
+          <button id="qaLights" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-slate-100 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
+            <span class="text-base lg:text-lg leading-none">💡</span>
+            <span>ไฟ</span>
           </button>
-          <button id="qaMed" type="button" class="flex flex-col items-center gap-1 py-2.5 px-2 rounded-xl bg-stone-50 hover:bg-emerald-50 border border-stone-200/70 text-xs font-semibold text-stone-700 transition">
-            <span class="text-lg">💊</span>
-            <span>ให้ยา</span>
+          <button id="qaMed" type="button" class="flex flex-col items-center gap-0.5 py-1.5 lg:py-2.5 px-1 rounded-xl bg-stone-50 hover:bg-emerald-50 border border-stone-200/70 text-[10px] lg:text-xs font-semibold text-stone-700 transition">
+            <span class="text-base lg:text-lg leading-none">💊</span>
+            <span>ยา</span>
           </button>
         </div>
       </div>
 
       <!-- Status Toast / Activity Log -->
-      <div id="statusToast" class="bg-stone-800 text-stone-100 text-xs px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-between gap-2">
-        <span id="toastMessage">🥚 แตะไข่หรือกดปุ่มเพื่อเร่งการฟักตัว!</span>
+      <div id="statusToast" class="bg-stone-800 text-stone-100 text-[11px] px-3 py-1.5 lg:px-4 lg:py-2.5 rounded-xl shadow-sm flex items-center justify-between gap-2">
+        <span id="toastMessage" class="truncate">🥚 แตะไข่หรือกดปุ่มเพื่อเร่งการฟักตัว!</span>
         <span id="toastTime" class="text-stone-400 shrink-0 text-[10px]"></span>
       </div>
     </aside>
@@ -1277,7 +1283,7 @@
 
         // Controls text
         speedBtn.textContent = `⏱ ${state.speed}x`;
-        muteBtn.textContent = state.muted ? '🔇 ปิดเสียง' : '🔊 เสียง';
+        muteBtn.textContent = state.muted ? '🔇' : '🔊';
 
         // Pet Info
         if (document.activeElement !== petNameInput) {
