@@ -609,7 +609,7 @@
     <div class="flex flex-col items-center gap-1 text-center">
       <div class="flex items-center gap-2">
         <span class="text-[20px] font-bold tracking-tight" style="color: var(--text-main);">Pocket Pet</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent);">v4.1.1</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent);">v4.1.2</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกเจ้าตัวน้อย</span>
@@ -635,7 +635,7 @@
         maxlength="14"
         value="Mochi"
         aria-label="ชื่อสัตว์เลี้ยง"
-        class="w-24 sm:w-28 min-w-[68px] text-[13px] font-semibold bg-transparent focus:outline-none truncate"
+        class="w-24 sm:w-28 min-w-[68px] text-[13px] font-semibold bg-transparent rounded-md px-1 truncate"
         style="color: var(--text-main);"
       />
       <button
@@ -666,7 +666,7 @@
           </span>
         </div>
         <div class="flex items-center gap-1.5 text-[10px] font-semibold" style="color: var(--text-muted);">
-          <button id="versionBadge" type="button" class="px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v4.1.1</button>
+          <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v4.1.2</button>
           <span id="careScoreValue">100%</span>
           <div class="speaker-grille" aria-hidden="true">
             <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -705,7 +705,7 @@
       <!-- Apple HIG Grouped Status Card -->
       <div class="hig-card px-3.5 py-3 flex flex-col gap-2.5">
         <div class="grid grid-cols-5 gap-2">
-          <div class="stat-well flex flex-col gap-1">
+          <div class="stat-well flex flex-col gap-1" title="ความหิว" aria-label="ความหิว">
             <div class="flex items-center justify-between text-[11px]">
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="utensils"></i></span>
               <span id="valHunger" class="font-semibold tabular-nums" style="color: var(--text-main);">80</span>
@@ -715,7 +715,7 @@
             </div>
           </div>
 
-          <div class="stat-well flex flex-col gap-1">
+          <div class="stat-well flex flex-col gap-1" title="ความสุข" aria-label="ความสุข">
             <div class="flex items-center justify-between text-[11px]">
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="heart"></i></span>
               <span id="valHappy" class="font-semibold tabular-nums" style="color: var(--text-main);">80</span>
@@ -725,7 +725,7 @@
             </div>
           </div>
 
-          <div class="stat-well flex flex-col gap-1">
+          <div class="stat-well flex flex-col gap-1" title="พลังงาน" aria-label="พลังงาน">
             <div class="flex items-center justify-between text-[11px]">
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="zap"></i></span>
               <span id="valEnergy" class="font-semibold tabular-nums" style="color: var(--text-main);">90</span>
@@ -735,7 +735,7 @@
             </div>
           </div>
 
-          <div class="stat-well flex flex-col gap-1">
+          <div class="stat-well flex flex-col gap-1" title="ความสะอาด" aria-label="ความสะอาด">
             <div class="flex items-center justify-between text-[11px]">
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="sparkles"></i></span>
               <span id="valClean" class="font-semibold tabular-nums" style="color: var(--text-main);">100</span>
@@ -745,7 +745,7 @@
             </div>
           </div>
 
-          <div class="stat-well flex flex-col gap-1">
+          <div class="stat-well flex flex-col gap-1" title="สุขภาพ" aria-label="สุขภาพ">
             <div class="flex items-center justify-between text-[11px]">
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="heart-pulse"></i></span>
               <span id="valHealth" class="font-semibold tabular-nums" style="color: var(--text-main);">100</span>
@@ -799,7 +799,7 @@
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
     <div class="glass-sheet p-5 max-w-xs w-full">
       <h2 id="resetModalTitle" class="text-base font-bold mb-1.5">เริ่มเลี้ยงไข่ใบใหม่?</h2>
-      <p class="text-xs mb-4" style="color: var(--text-muted);">ข้อมูลและอายุของสัตว์เลี้ยงตัวปัจจุบันจะถูกรีเซ็ตเป็นไข่ใบใหม่</p>
+      <p class="text-xs mb-4 leading-relaxed" style="color: var(--text-muted);">ข้อมูลและอายุของสัตว์เลี้ยงตัวปัจจุบันจะถูกรีเซ็ตเป็นไข่ใบใหม่ แต่สมุดสะสมและระดับความผูกพันจะยังถูกเก็บไว้</p>
       <div class="flex justify-end gap-2">
         <button id="cancelResetBtn" type="button" class="px-4 min-h-[44px] rounded-full text-xs font-semibold transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);">ยกเลิก</button>
         <button id="confirmResetBtn" type="button" class="px-4 min-h-[44px] rounded-full text-xs font-semibold transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">ยืนยันเริ่มใหม่</button>
@@ -864,7 +864,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v4.1.1</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v4.1.2</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -882,7 +882,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v4.1.1</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v4.1.2</span>
       </div>
       <div class="rounded-2xl p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -899,12 +899,12 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '4.1.1';
+      const APP_VERSION = '4.1.2';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'แก้บั๊กไม่ให้หน้าจอมินิเกม "รับดาวตก" กระพริบรีเฟรชทุก 1 วินาทีระหว่างเล่น',
-        'ซิงก์สี theme-color และพื้นหลังไอคอน Android (#e9ebf0) ให้ตรงกับธีม Optical Liquid Glass',
-        'เพิ่มรองรับปุ่มลูกศรซ้าย-ขวาในมินิเกม, aria-label บนจอ LCD และ Auto-Focus เมื่อเปิดโมดอล'
+        'ปรับปรุง UX/UI: เพิ่มปุ่มลัดเริ่มไข่ใบใหม่เมื่อเป็น Ghost และแสดงชื่อตัวละครจริงใต้จอ LCD',
+        'เพิ่มสีเตือนสถานะ Apple HIG (แดงเมื่อต่ำกว่า 25% / ส้มเมื่อต่ำกว่า 50%) และสัญลักษณ์ › บนป้ายสมุดสะสม',
+        'จัดแถบข้อมูลบนจอแคบให้โปร่งขึ้น และเก็บระดับความผูกพันไว้เมื่อเริ่มเลี้ยงไข่ใบใหม่'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
@@ -1734,7 +1734,7 @@
           state.stage = 'ghost';
           uiMode = 'home';
           sfxSad();
-          setToast(`${state.name} กลับดาวแล้ว กดปุ่มเริ่มใหม่ด้านบน`);
+          setToast(`${state.name} กลับดาวแล้ว แตะปุ่มเริ่มไข่ใบใหม่ได้เลย`);
         } else {
           evolveIfReady();
         }
@@ -1750,7 +1750,7 @@
 
       // -------------------- Actions --------------------
       function doFeed(kind) {
-        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
+        if (state.stage === 'ghost') { setToast('แตะปุ่มเริ่มไข่ใบใหม่บนจอ หรือไปที่ ตั้งค่า > เริ่มเลี้ยงไข่ใบใหม่'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
         if (!state.lightsOn) { setToast('เปิดไฟก่อนให้อาหารนะ'); sfxAlert(); return; }
 
@@ -1790,7 +1790,7 @@
       }
 
       function doClean() {
-        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
+        if (state.stage === 'ghost') { setToast('แตะปุ่มเริ่มไข่ใบใหม่บนจอ หรือไปที่ ตั้งค่า > เริ่มเลี้ยงไข่ใบใหม่'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
         state.poops = 0;
         state.clean = 100;
@@ -1806,7 +1806,7 @@
       }
 
       function doMedicine() {
-        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
+        if (state.stage === 'ghost') { setToast('แตะปุ่มเริ่มไข่ใบใหม่บนจอ หรือไปที่ ตั้งค่า > เริ่มเลี้ยงไข่ใบใหม่'); return; }
         if (!state.sick && state.health >= 95) {
           setToast(`${state.name} แข็งแรงดี ยังไม่ต้องกินยานะ`);
           sfxBack();
@@ -1840,7 +1840,7 @@
       let catchGame = null;
 
       function startMiniGame() {
-        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
+        if (state.stage === 'ghost') { setToast('แตะปุ่มเริ่มไข่ใบใหม่บนจอ หรือไปที่ ตั้งค่า > เริ่มเลี้ยงไข่ใบใหม่'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
         if (!state.lightsOn) { setToast('เปิดไฟก่อนเล่นเกมนะ'); sfxAlert(); return; }
         if (state.energy < 10) { setToast(`${state.name} ง่วงเกินไป ปิดไฟนอนก่อนนะ`); sfxAlert(); return; }
@@ -1964,7 +1964,7 @@
 
         const action = MENU_NAMES[selectedMenu];
         if (action === 'feed') {
-          if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
+          if (state.stage === 'ghost') { setToast('แตะปุ่มเริ่มไข่ใบใหม่บนจอ หรือไปที่ ตั้งค่า > เริ่มเลี้ยงไข่ใบใหม่'); return; }
           uiMode = 'feedMenu'; feedCursor = 0; sfxConfirm(); renderUI();
         } else if (action === 'lights') doToggleLights();
         else if (action === 'play') startMiniGame();
@@ -2001,6 +2001,20 @@
 
       function renderOverlay() {
         if (uiMode === 'home') {
+          if (state.stage === 'ghost') {
+            lcdOverlay.classList.remove('hidden');
+            lcdOverlay.innerHTML = `
+              <div class="mt-auto w-full flex justify-center pb-1">
+                <button type="button" id="ovGhostReset" class="px-4 min-h-[40px] rounded-full text-xs font-semibold shadow-md transition active:scale-95" style="background: var(--accent-glass); color: var(--accent-ink);">เริ่มเลี้ยงไข่ใบใหม่</button>
+              </div>
+            `;
+            document.getElementById('ovGhostReset')?.addEventListener('click', () => {
+              sfxClick();
+              resetModal.classList.remove('hidden');
+              resetModal.querySelector('button:not(.hidden)')?.focus();
+            });
+            return;
+          }
           lcdOverlay.classList.add('hidden');
           lcdOverlay.innerHTML = '';
           return;
@@ -2125,7 +2139,7 @@
 
         const lcdFooter = document.getElementById('lcdFooter');
         if (lcdFooter) lcdFooter.style.color = state.lightsOn ? 'var(--lcd-ink)' : 'var(--lcd-ink-night)';
-        lcdStageText.textContent = state.stage.replace('_', ' ').toUpperCase();
+        lcdStageText.textContent = (STAGE_LABELS[state.stage] || state.stage).toUpperCase();
         canvas.setAttribute('aria-label', `${state.name} (${STAGE_LABELS[state.stage] || state.stage}) ความสุข ${Math.round(state.happy)}%`);
         const alerts = [];
         if (state.sick) alerts.push('SICK!');
@@ -2137,16 +2151,22 @@
         const wantedIcon = state.muted ? 'volume-x' : 'volume-2'; if (muteBtn.dataset.icon !== wantedIcon) { muteBtn.dataset.icon = wantedIcon; muteBtn.innerHTML = `<i data-lucide="${wantedIcon}" class="w-3.5 h-3.5"></i><span>${state.muted ? 'ปิดเสียง' : 'เปิดเสียง'}</span>`; if (window.lucide) lucide.createIcons({ nodes: [muteBtn] }); }
 
         if (document.activeElement !== petNameInput) petNameInput.value = state.name;
-        stageBadge.textContent = STAGE_LABELS[state.stage] || state.stage;
+        stageBadge.textContent = `${STAGE_LABELS[state.stage] || state.stage} ›`;
         ageValue.textContent = `${Math.floor(state.ageSec / 60)} ปี`;
         weightValue.textContent = `${state.weight}g`;
         careScoreValue.textContent = `Lv.${getBondLevel()} • ${computeCareScore()}%`;
 
-        setBar('barHunger', 'valHunger', state.hunger, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
-        setBar('barHappy', 'valHappy', state.happy, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
-        setBar('barEnergy', 'valEnergy', state.energy, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
-        setBar('barClean', 'valClean', state.clean, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
-        setBar('barHealth', 'valHealth', state.health, (v) => (v < 25 ? 'var(--text-muted)' : 'var(--accent)'));
+        const statColor = (v) => {
+          const dark = state.theme === 'graphite';
+          if (v < 25) return dark ? '#ff453a' : '#ff3b30';
+          if (v < 50) return dark ? '#ff9f0a' : '#ff9500';
+          return 'var(--accent)';
+        };
+        setBar('barHunger', 'valHunger', state.hunger, statColor);
+        setBar('barHappy', 'valHappy', state.happy, statColor);
+        setBar('barEnergy', 'valEnergy', state.energy, statColor);
+        setBar('barClean', 'valClean', state.clean, statColor);
+        setBar('barHealth', 'valHealth', state.health, statColor);
 
         const stageMeta = STAGE_THRESHOLDS.find((s) => s.stage === state.stage);
         if (state.stage === 'ghost') {
@@ -2472,7 +2492,7 @@
           return;
         }
         if (state.stage === 'egg') { warmEgg(); return; }
-        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนเพื่อฟักไข่ใบใหม่'); return; }
+        if (state.stage === 'ghost') { setToast('แตะปุ่มเริ่มไข่ใบใหม่บนจอ หรือไปที่ ตั้งค่า > เริ่มเลี้ยงไข่ใบใหม่'); return; }
         const now = performance.now();
         if (now - lastPetAt < 1800) return;
         lastPetAt = now;
@@ -2547,13 +2567,16 @@
         const keptTheme = state.theme;
         const keptMuted = state.muted;
         const keptCollection = Array.isArray(state.collection) ? state.collection : [];
+        const keptBondXp = Number(state.bondXp) || 0;
         state = defaultState();
         state.theme = keptTheme;
         state.muted = keptMuted;
         state.collection = keptCollection;
+        state.bondXp = keptBondXp;
         clearGameTimer();
         uiMode = 'home';
         gameState = null;
+        catchGame = null;
         particles = [];
         petX = 0;
         resetModal.classList.add('hidden');
