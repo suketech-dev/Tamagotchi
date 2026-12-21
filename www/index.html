@@ -298,8 +298,8 @@
       <button
         id="stageBadge"
         type="button"
-        title="เปลี่ยนตัวละคร"
-        aria-label="เลือกตัวละคร"
+        title="ดูสมุดสะสม"
+        aria-label="ดูสมุดสะสมตัวละคร"
         class="text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap cursor-pointer transition active:scale-95"
         style="background: var(--accent-soft); color: var(--accent);"
       >ไข่</button>
@@ -323,7 +323,7 @@
           </span>
         </div>
         <div class="flex items-center gap-1.5 text-[10px] font-semibold" style="color: var(--text-muted);">
-          <button id="versionBadge" type="button" class="px-1.5 py-0.5 rounded-full tabular-nums text-[9px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v2.6.0</button>
+          <button id="versionBadge" type="button" class="px-1.5 py-0.5 rounded-full tabular-nums text-[9px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v2.7.2</button>
           <span id="careScoreValue">100%</span>
           <div class="speaker-grille" aria-hidden="true">
             <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -469,15 +469,17 @@
   <div id="charModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="charModalTitle">
     <div class="rounded-[24px] p-4 max-w-sm w-full shadow-2xl border max-h-[82dvh] flex flex-col" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
       <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b" style="border-color: var(--body-border);">
-        <div class="flex items-center gap-2">
-          <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent);"></i>
-          <h2 id="charModalTitle" class="text-sm font-bold">เลือกตัวละครคลาสสิก</h2>
+        <div class="flex items-center gap-2 min-w-0">
+          <i data-lucide="sparkles" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+          <h2 id="charModalTitle" class="text-sm font-bold truncate">สมุดสะสม</h2>
+          <span id="collectionCount" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold tabular-nums shrink-0" style="background: var(--accent-soft); color: var(--accent);">0/16</span>
         </div>
         <button id="closeCharBtn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดหน้าเลือกตัวละคร">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <div id="charGrid" class="grid grid-cols-3 gap-2 overflow-y-auto pr-0.5"></div>
+      <p class="mb-2.5 text-[11px] leading-snug" style="color: var(--text-muted);">ระบบจะสุ่มพัฒนาการร่างเต็มวัยให้อัตโนมัติตามคะแนนการดูแลเมื่อครบเวลา</p>
+      <div id="charGrid" class="grid grid-cols-4 gap-1.5 overflow-y-auto pr-0.5"></div>
     </div>
   </div>
 
@@ -519,12 +521,13 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[10px] font-medium tabular-nums transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v2.6.0</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[10px] font-medium tabular-nums transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v2.7.2</button>
         <button id="checkUpdateBtn" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
         </button>
       </div>
+      <p id="updateCheckStatus" class="hidden text-[10px] text-right tabular-nums -mt-1.5" style="color: var(--text-muted);"></p>
     </div>
   </div>
 
@@ -539,7 +542,7 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span id="updateToastTitle" class="text-xs font-bold">อัปเดตใหม่</span>
-              <span id="updateToastVer" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v2.6.0</span>
+              <span id="updateToastVer" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v2.7.2</span>
             </div>
           </div>
         </div>
@@ -557,13 +560,12 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '2.6.0';
+      const APP_VERSION = '2.7.2';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'เพิ่มตัวละครพิเศษ 4 ตัวใหม่: Tinky, Dipsy, Laa-Laa และ Po',
-        'วาดพิกเซลอาร์ตแบบ Native 17×20 คมกริบ ไร้ขอบเบลอทุกธีม',
-        'ปรับสเกลอัตโนมัติให้ตัวละครใหม่ขนาดสมดุลเท่าตัวคลาสสิก',
-        'เพิ่มระบบเช็กและกดอัปเดตเวอร์ชันใหม่ได้ในแอปทันที'
+        'บันทึกตัวปัจจุบันเข้าสมุดสะสมอัตโนมัติสำหรับผู้เล่นที่อัปเกรดมาจากรุ่นก่อน',
+        'แสดงสถานะผลการเช็กอัปเดตทันทีภายในหน้าต่างตั้งค่า',
+        'จัดสมุดสะสม 16 ร่างเต็มวัยเป็นตาราง 4×4 สมดุลพร้อมป้าย เต็มวัย X/16'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
@@ -590,11 +592,35 @@
         ghost: 'กลับดาว'
       };
       const STAGE_THRESHOLDS = [
-        { stage: 'egg', nextAt: 15, label: 'ฟักตัว' },
-        { stage: 'baby', nextAt: 75, label: 'วัยเด็ก' },
-        { stage: 'child', nextAt: 180, label: 'วัยรุ่น' },
-        { stage: 'teen', nextAt: 330, label: 'เต็มวัย' }
+        { stage: 'egg', nextAt: 15, label: 'ฟักเป็น Babytchi' },
+        { stage: 'baby', nextAt: 75, label: 'โตเป็น Marutchi' },
+        { stage: 'child', nextAt: 180, label: 'โตเป็น Tamatchi' },
+        { stage: 'teen', nextAt: 330, label: 'สุ่มร่างเต็มวัย' }
       ];
+      const ADULT_POOLS = {
+        high: ['tinky', 'dipsy', 'laalaa', 'po', 'adult_star', 'adult_neko', 'pochitchi'],
+        mid: ['ginjirotchi', 'adult_dino', 'maskutchi', 'adult_neko', 'pochitchi'],
+        low: ['tarakotchi', 'nyorotchi', 'zuccitchi', 'hashizoutchi', 'kusatchi', 'kabutotchi']
+      };
+      const ALL_ADULTS = Array.from(new Set([...ADULT_POOLS.high, ...ADULT_POOLS.mid, ...ADULT_POOLS.low]));
+
+      function pickRandomAdult(score, excludeKey = null) {
+        let pool = score >= 85 ? ADULT_POOLS.high : score >= 60 ? ADULT_POOLS.mid : ADULT_POOLS.low;
+        if (excludeKey && pool.length > 1) {
+          pool = pool.filter((k) => k !== excludeKey);
+        }
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function markCollected(key) {
+        if (!Array.isArray(state.collection)) state.collection = [];
+        if (key === 'egg' || key === 'ghost') return false;
+        if (!state.collection.includes(key)) {
+          state.collection.push(key);
+          return true;
+        }
+        return false;
+      }
 
       function defaultState() {
         return {
@@ -616,6 +642,7 @@
           theme: 'alabaster',
           muted: false,
           speed: 1,
+          collection: [],
           lastSavedAt: Date.now()
         };
       }
@@ -627,6 +654,10 @@
 
       let state = loadState();
       state.theme = normalizeTheme(state.theme);
+      if (state.stage !== 'egg' && state.stage !== 'ghost') {
+        if (!Array.isArray(state.collection)) state.collection = [];
+        if (!state.collection.includes(state.stage)) state.collection.push(state.stage);
+      }
 
       // Ephemeral UI & animation state
       let selectedMenu = 0;
@@ -655,6 +686,7 @@
           return {
             ...def,
             ...parsed,
+            collection: Array.isArray(parsed.collection) ? parsed.collection : [],
             lastSavedAt: Date.now()
           };
         } catch {
@@ -1234,36 +1266,40 @@
           state.stage = 'baby';
           state.eggWarmth = 0;
           state.careGoodActions += 1;
+          markCollected('baby');
           sfxEvolve();
           spawnParticle('sparkle', 6);
-          setToast(`${state.name} ฟักออกจากไข่แล้ว!`);
+          setToast(`${state.name} ฟักเป็น Babytchi แล้ว!`);
           return;
         }
         if (state.stage === 'baby' && state.ageSec >= 75) {
           state.stage = 'child';
           state.weight = Math.max(state.weight, 10);
+          markCollected('child');
           sfxEvolve();
           spawnParticle('sparkle', 6);
-          setToast(`${state.name} โตเป็นวัยเด็กแล้ว!`);
+          setToast(`${state.name} พัฒนาเป็น Marutchi แล้ว!`);
           return;
         }
         if (state.stage === 'child' && state.ageSec >= 180) {
           state.stage = 'teen';
           state.weight = Math.max(state.weight, 18);
+          markCollected('teen');
           sfxEvolve();
           spawnParticle('sparkle', 6);
-          setToast(`${state.name} เข้าสู่วัยรุ่นแล้ว!`);
+          setToast(`${state.name} พัฒนาเป็น Tamatchi แล้ว!`);
           return;
         }
         if (state.stage === 'teen' && state.ageSec >= 330) {
           const score = computeCareScore();
-          if (score >= 85) state.stage = 'adult_star';
-          else if (score >= 60) state.stage = 'adult_neko';
-          else state.stage = 'adult_dino';
+          const chosen = pickRandomAdult(score);
+          state.stage = chosen;
           state.weight = Math.max(state.weight, 26);
+          const isNew = markCollected(chosen);
           sfxEvolve();
-          spawnParticle('star', 5);
-          setToast(`${state.name} โตเต็มวัยเป็นร่าง${STAGE_LABELS[state.stage]}!`);
+          spawnParticle('star', 7);
+          const tier = score >= 85 ? 'สายพิเศษ' : score >= 60 ? 'สายสมดุล' : 'สายคลาสสิก';
+          setToast(`${state.name} โตเต็มวัยเป็น ${STAGE_LABELS[chosen]} (${tier})${isNew ? ' • ปลดล็อกใหม่!' : ''}`);
         }
       }
 
@@ -1816,7 +1852,7 @@
         { key: 'baby', name: 'Babytchi', tag: 'Baby' }
       ];
 
-      function drawMiniPreview(cv, spriteKey) {
+      function drawMiniPreview(cv, spriteKey, locked = false) {
         const obj = getSpriteData(spriteKey);
         const g = obj.g;
         const pal = obj.p;
@@ -1837,7 +1873,9 @@
           for (let c = 0; c < cols; c++) {
             const ch = rowStr[c];
             if (ch === '.') continue;
-            if (pal) {
+            if (locked) {
+              pctx.fillStyle = isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.14)';
+            } else if (pal) {
               const idx = HD_KEY_MAP.indexOf(ch);
               pctx.fillStyle = idx >= 0 ? pal[idx] : '#133866';
             } else {
@@ -1849,41 +1887,39 @@
       }
 
       function renderCharRoster() {
+        const colEl = document.getElementById('collectionCount');
+        const colList = Array.isArray(state.collection) ? state.collection : [];
+        const collectedAdults = ALL_ADULTS.filter((k) => colList.includes(k)).length;
+        if (colEl) colEl.textContent = `เต็มวัย ${collectedAdults}/${ALL_ADULTS.length}`;
         charGrid.innerHTML = ROSTER.map((ch) => {
           const active = state.stage === ch.key;
+          const owned = colList.includes(ch.key) || active;
+          const displayName = owned ? ch.name : '???';
+          const statusLabel = active ? 'ปัจจุบัน' : owned ? 'ปลดล็อก' : ch.tag;
+          if (ch.key === 'baby') {
+            return `
+              <div class="col-span-4 flex items-center justify-between gap-2 px-3 py-2 rounded-2xl border select-none mt-0.5" style="background: ${active ? 'var(--accent-soft)' : 'var(--item-bg)'}; border-color: ${active ? 'var(--accent)' : 'var(--body-border)'}; opacity: ${owned ? '1' : '0.78'};">
+                <div class="flex items-center gap-2 min-w-0">
+                  <canvas data-preview-key="${ch.key}" data-locked="${owned ? '0' : '1'}" style="image-rendering: pixelated; image-rendering: crisp-edges; height: 30px; width: auto;"></canvas>
+                  <span class="text-[11px] font-semibold truncate">${escapeHtml(displayName)}</span>
+                </div>
+                <span class="text-[9px] font-medium shrink-0" style="color: var(--text-muted);">${statusLabel}</span>
+              </div>
+            `;
+          }
           return `
-            <button type="button" data-char-key="${ch.key}" class="flex flex-col items-center justify-center gap-1.5 py-3 px-1.5 rounded-2xl border transition active:scale-95" style="background: ${active ? 'var(--accent-soft)' : 'var(--item-bg)'}; border-color: ${active ? 'var(--accent)' : 'var(--body-border)'};">
-              <canvas data-preview-key="${ch.key}" style="image-rendering: pixelated; image-rendering: crisp-edges; height: 48px; width: auto;"></canvas>
-              <span class="text-[10px] font-semibold truncate max-w-full leading-tight">${ch.name}</span>
-              <span class="text-[9px] leading-none" style="color: var(--text-muted);">${ch.tag}</span>
-            </button>
+            <div class="flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-2xl border select-none" style="background: ${active ? 'var(--accent-soft)' : 'var(--item-bg)'}; border-color: ${active ? 'var(--accent)' : 'var(--body-border)'}; opacity: ${owned ? '1' : '0.78'};">
+              <canvas data-preview-key="${ch.key}" data-locked="${owned ? '0' : '1'}" style="image-rendering: pixelated; image-rendering: crisp-edges; height: 40px; width: auto;"></canvas>
+              <span class="text-[9px] font-semibold truncate max-w-full leading-tight">${escapeHtml(displayName)}</span>
+              <span class="text-[8px] leading-none" style="color: var(--text-muted);">${statusLabel}</span>
+            </div>
           `;
         }).join('');
         charGrid.querySelectorAll('canvas[data-preview-key]').forEach((cv) => {
-          drawMiniPreview(cv, cv.dataset.previewKey);
-        });
-        charGrid.querySelectorAll('[data-char-key]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const key = btn.dataset.charKey;
-            state.stage = key;
-            if (key === 'baby') state.ageSec = 15;
-            else if (state.ageSec < 330) state.ageSec = 330;
-            state.eggWarmth = 0;
-            state.lightsOn = true;
-            state.health = Math.max(state.health, 80);
-            state.sick = false;
-            clearGameTimer();
-            uiMode = 'home';
-            gameState = null;
-            sfxEvolve();
-            spawnParticle('sparkle', 5);
-            setToast(`เปลี่ยนตัวละครเป็น ${STAGE_LABELS[key] || key} แล้ว`);
-            charModal.classList.add('hidden');
-            saveState();
-            renderUI();
-          });
+          drawMiniPreview(cv, cv.dataset.previewKey, cv.dataset.locked === '1');
         });
       }
+
 
       stageBadge.addEventListener('click', () => {
         sfxClick();
@@ -1959,6 +1995,7 @@
       const settingsModal = document.getElementById('settingsModal');
       document.getElementById('settingsBtn').addEventListener('click', () => {
         sfxClick();
+        if (updateCheckStatus) updateCheckStatus.classList.add('hidden');
         settingsModal.classList.remove('hidden');
       });
       document.getElementById('closeSettingsBtn').addEventListener('click', () => {
@@ -1976,9 +2013,11 @@
       document.getElementById('confirmResetBtn').addEventListener('click', () => {
         const keptTheme = state.theme;
         const keptMuted = state.muted;
+        const keptCollection = Array.isArray(state.collection) ? state.collection : [];
         state = defaultState();
         state.theme = keptTheme;
         state.muted = keptMuted;
+        state.collection = keptCollection;
         clearGameTimer();
         uiMode = 'home';
         gameState = null;
@@ -2026,6 +2065,7 @@
       const versionBadge = document.getElementById('versionBadge');
       const settingsVersionBtn = document.getElementById('settingsVersionBtn');
       const checkUpdateBtn = document.getElementById('checkUpdateBtn');
+      const updateCheckStatus = document.getElementById('updateCheckStatus');
       let pendingRemoteVersion = null;
       let lastUpdateCheckAt = 0;
 
@@ -2096,7 +2136,13 @@
 
       async function checkForRemoteUpdate(manual = false) {
         if (!/^https?:$/i.test(window.location.protocol)) {
-          if (manual) setToast(`เวอร์ชันล่าสุดแล้ว (v${APP_VERSION})`);
+          if (manual) {
+            if (updateCheckStatus) {
+              updateCheckStatus.textContent = `เป็นเวอร์ชันล่าสุดแล้ว (v${APP_VERSION})`;
+              updateCheckStatus.classList.remove('hidden');
+            }
+            setToast(`เป็นเวอร์ชันล่าสุดแล้ว (v${APP_VERSION})`);
+          }
           return;
         }
         lastUpdateCheckAt = Date.now();
@@ -2119,11 +2165,19 @@
             showUpdateToast({ remoteVersion: data.version, notes: data.notes });
           } else if (manual) {
             sfxConfirm();
+            if (updateCheckStatus) {
+              updateCheckStatus.textContent = `เป็นเวอร์ชันล่าสุดแล้ว (v${APP_VERSION})`;
+              updateCheckStatus.classList.remove('hidden');
+            }
             setToast(`เป็นเวอร์ชันล่าสุดแล้ว (v${APP_VERSION})`);
           }
         } catch {
           if (manual) {
             sfxBack();
+            if (updateCheckStatus) {
+              updateCheckStatus.textContent = 'เชื่อมต่อเช็กอัปเดตไม่ได้ชั่วคราว';
+              updateCheckStatus.classList.remove('hidden');
+            }
             setToast('เชื่อมต่อเช็กอัปเดตไม่ได้ชั่วคราว');
           }
         } finally {
