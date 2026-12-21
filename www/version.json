@@ -1,8 +1,8 @@
 {
-  "version": "2.9.0",
+  "version": "3.0.0",
   "notes": [
-    "อัปเกรด UI เป็น Apple HIG + Liquid Glass (iOS 26/27 & macOS Tahoe)",
-    "ใช้ชุดสี Starter Tokens: #f5f5f7 / #0071e3 (สว่าง) และ #000000 / #2997ff (มืด)",
-    "มุมโค้งซ้อนชั้นแบบ Concentric (26px → 16px) ปุ่มแตะขนาด 44pt+ และแอนิเมชันสปริง"
+    "พื้นหลัง Aurora Wallpaper ไล่เฉดสี เพื่อให้ Liquid Glass หักเหแสงและทะลุโปร่งใสได้จริง",
+    "ขอบแก้ว 2 ชั้น (Specular Rim + Inner Highlight) และเงาแบบ Control Center (iOS 26/27)",
+    "จัดสัดส่วนหน้าจอใหม่ ไม่มีช่องว่างโล่งด้านบน ปุ่มแก้วใส + ปุ่มหลักเกมสีน้ำเงินเรืองแสง"
   ]
 }

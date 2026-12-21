@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#f5f5f7" />
+  <meta name="theme-color" content="#e9eef8" />
   <link rel="icon" type="image/png" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -15,72 +15,107 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Apple HIG + Liquid Glass (Light) */
-      --bg-outer: #f5f5f7;
-      --bg-mesh-a: rgba(0, 113, 227, 0.08);
-      --bg-mesh-b: rgba(120, 175, 255, 0.10);
-      --body-top: rgba(255, 255, 255, 0.72);
+      /* Apple iOS 26/27 Liquid Glass (Luminous Light Wallpaper + True Translucent Glass) */
+      --bg-outer: #e9eef8;
+      --wallpaper:
+        radial-gradient(ellipse 90% 55% at 12% 8%, rgba(74, 158, 255, 0.42), transparent 62%),
+        radial-gradient(ellipse 75% 55% at 92% 16%, rgba(164, 130, 255, 0.34), transparent 60%),
+        radial-gradient(ellipse 80% 55% at 84% 90%, rgba(56, 200, 224, 0.32), transparent 60%),
+        radial-gradient(ellipse 70% 50% at 14% 88%, rgba(255, 198, 178, 0.30), transparent 62%),
+        linear-gradient(160deg, #f4f7fd 0%, #e4ecfa 52%, #eef2fb 100%);
+      --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.28) 100%);
+      --glass-fill-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.44) 100%);
       --body-solid: #ffffff;
-      --body-border: rgba(29, 29, 31, 0.09);
-      --glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.9);
+      --body-border: rgba(255, 255, 255, 0.78);
+      --border-outer: rgba(29, 29, 31, 0.08);
+      --glass-highlight:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 1px 0 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+      --glass-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.05) 36%, transparent 60%);
       --accent: #0071e3;
+      --accent-glass: linear-gradient(145deg, rgba(40, 148, 255, 0.92) 0%, rgba(0, 102, 224, 0.88) 100%);
       --accent-hover: #0066cc;
-      --accent-soft: rgba(0, 113, 227, 0.11);
+      --accent-soft: rgba(0, 113, 227, 0.14);
       --accent-ink: #ffffff;
       --text-main: #1d1d1f;
-      --text-muted: #6e6e73;
-      --lcd-bg: rgba(245, 245, 247, 0.92);
-      --lcd-bg-night: #141416;
+      --text-muted: #56565c;
+      --lcd-bg: rgba(255, 255, 255, 0.54);
+      --lcd-bg-night: rgba(16, 18, 28, 0.90);
       --lcd-ink: #1d1d1f;
       --lcd-ink-night: #f5f5f7;
-      --item-bg: rgba(29, 29, 31, 0.055);
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px -12px rgba(0, 0, 0, 0.09);
-      --sep: rgba(29, 29, 31, 0.09);
+      --item-bg: rgba(29, 29, 31, 0.075);
+      --card-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.06),
+        0 14px 36px -14px rgba(24, 48, 96, 0.20),
+        0 0 0 0.5px var(--border-outer);
+      --pill-shadow:
+        0 6px 18px -6px rgba(24, 48, 96, 0.18),
+        0 0 0 0.5px var(--border-outer);
+      --sep: rgba(29, 29, 31, 0.10);
       --spring: cubic-bezier(0.32, 0.72, 0, 1);
     }
 
     body[data-theme="sage"] {
-      /* Apple Liquid Glass (Warm Stone) */
-      --bg-outer: #ecebe8;
-      --bg-mesh-a: rgba(0, 102, 204, 0.06);
-      --bg-mesh-b: rgba(180, 176, 166, 0.14);
-      --body-top: rgba(250, 250, 248, 0.76);
+      /* Apple Liquid Glass (Warm Stone Aurora) */
+      --bg-outer: #e6e4de;
+      --wallpaper:
+        radial-gradient(ellipse 85% 52% at 15% 10%, rgba(168, 198, 184, 0.48), transparent 62%),
+        radial-gradient(ellipse 75% 55% at 88% 18%, rgba(226, 206, 174, 0.46), transparent 60%),
+        radial-gradient(ellipse 75% 50% at 80% 90%, rgba(148, 186, 212, 0.36), transparent 62%),
+        linear-gradient(160deg, #f2f0ea 0%, #e4e1d8 55%, #eceae3 100%);
+      --glass-fill: linear-gradient(145deg, rgba(255, 255, 252, 0.62) 0%, rgba(250, 248, 242, 0.28) 100%);
+      --glass-fill-strong: linear-gradient(145deg, rgba(255, 255, 252, 0.80) 0%, rgba(250, 248, 242, 0.44) 100%);
       --body-solid: #fafaf8;
-      --body-border: rgba(29, 29, 31, 0.10);
       --accent: #0066cc;
-      --accent-soft: rgba(0, 102, 204, 0.10);
-      --accent-ink: #ffffff;
-      --text-main: #1d1d1f;
-      --text-muted: #636366;
-      --lcd-bg: rgba(235, 234, 230, 0.92);
-      --lcd-bg-night: #181816;
-      --lcd-ink: #1d1d1f;
-      --lcd-ink-night: #e5e5e0;
-      --item-bg: rgba(29, 29, 31, 0.06);
+      --accent-glass: linear-gradient(145deg, rgba(30, 134, 242, 0.92) 0%, rgba(0, 96, 206, 0.88) 100%);
+      --accent-soft: rgba(0, 102, 204, 0.13);
+      --lcd-bg: rgba(252, 251, 247, 0.56);
+      --lcd-bg-night: rgba(20, 20, 18, 0.92);
+      --card-shadow:
+        0 1px 2px rgba(30, 28, 24, 0.06),
+        0 14px 36px -14px rgba(56, 50, 38, 0.20),
+        0 0 0 0.5px var(--border-outer);
     }
 
     body[data-theme="graphite"] {
-      /* Apple Liquid Glass (OLED Dark) */
+      /* Apple Liquid Glass (OLED Dark Sapphire Aurora) */
       --bg-outer: #000000;
-      --bg-mesh-a: rgba(41, 151, 255, 0.14);
-      --bg-mesh-b: rgba(90, 120, 200, 0.09);
-      --body-top: rgba(37, 37, 39, 0.74);
-      --body-solid: #252527;
-      --body-border: rgba(255, 255, 255, 0.13);
-      --glass-highlight: inset 0 0.5px 0 rgba(255, 255, 255, 0.18);
+      --wallpaper:
+        radial-gradient(ellipse 90% 55% at 15% 10%, rgba(41, 151, 255, 0.36), transparent 60%),
+        radial-gradient(ellipse 75% 55% at 90% 20%, rgba(124, 92, 255, 0.28), transparent 58%),
+        radial-gradient(ellipse 80% 55% at 82% 88%, rgba(28, 196, 224, 0.24), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 12% 86%, rgba(30, 90, 220, 0.24), transparent 62%),
+        linear-gradient(165deg, #060912 0%, #000000 55%, #070b14 100%);
+      --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+      --glass-fill-strong: linear-gradient(145deg, rgba(46, 48, 56, 0.80) 0%, rgba(24, 24, 28, 0.68) 100%);
+      --body-solid: #1c1c1e;
+      --body-border: rgba(255, 255, 255, 0.22);
+      --border-outer: rgba(0, 0, 0, 0.65);
+      --glass-highlight:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 1px 0 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+      --glass-sheen: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 38%, transparent 62%);
       --accent: #2997ff;
+      --accent-glass: linear-gradient(145deg, rgba(64, 168, 255, 0.92) 0%, rgba(10, 118, 240, 0.88) 100%);
       --accent-hover: #47a6ff;
-      --accent-soft: rgba(41, 151, 255, 0.18);
-      --accent-ink: #000000;
+      --accent-soft: rgba(41, 151, 255, 0.22);
+      --accent-ink: #ffffff;
       --text-main: #f5f5f7;
-      --text-muted: #98989d;
-      --lcd-bg: rgba(42, 42, 44, 0.92);
-      --lcd-bg-night: #0c0c0d;
+      --text-muted: #b0b3be;
+      --lcd-bg: rgba(22, 26, 38, 0.56);
+      --lcd-bg-night: rgba(8, 10, 16, 0.92);
       --lcd-ink: #f5f5f7;
       --lcd-ink-night: #d2d2d7;
-      --item-bg: rgba(255, 255, 255, 0.10);
-      --card-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-      --sep: rgba(255, 255, 255, 0.12);
+      --item-bg: rgba(255, 255, 255, 0.11);
+      --card-shadow:
+        0 18px 44px -16px rgba(0, 0, 0, 0.78),
+        0 0 0 0.5px var(--border-outer);
+      --pill-shadow:
+        0 10px 26px -10px rgba(0, 0, 0, 0.65),
+        0 0 0 0.5px var(--border-outer);
+      --sep: rgba(255, 255, 255, 0.14);
     }
 
     * {
@@ -97,22 +132,21 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'IBM Plex Sans Thai', 'Inter', system-ui, sans-serif;
       background-color: var(--bg-outer);
-      background-image:
-        radial-gradient(ellipse 80% 45% at 15% 8%, var(--bg-mesh-a), transparent 70%),
-        radial-gradient(ellipse 70% 50% at 88% 92%, var(--bg-mesh-b), transparent 70%);
+      background-image: var(--wallpaper);
+      background-attachment: fixed;
       color: var(--text-main);
       height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       letter-spacing: -0.012em;
       padding:
-        max(12px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-top))
         max(16px, env(safe-area-inset-right))
         max(16px, env(safe-area-inset-bottom))
         max(16px, env(safe-area-inset-left));
-      transition: background-color 0.32s var(--spring), color 0.25s ease;
+      transition: background-color 0.35s var(--spring), color 0.25s ease;
     }
 
     .pixel-font {
@@ -131,33 +165,52 @@
       box-shadow: none;
     }
 
-    /* Liquid Glass Floating Surfaces (Concentric radii: outer 26px / pad 10px -> inner 16px) */
-    .hig-card {
-      background: var(--body-top);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 0.5px solid var(--body-border);
-      border-radius: 18px;
+    /* Multi-Layer Liquid Glass Surfaces */
+    .hig-card,
+    .screen-bezel {
+      position: relative;
+      overflow: hidden;
+      background: var(--glass-fill);
+      backdrop-filter: blur(28px) saturate(210%) brightness(1.04);
+      -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.04);
+      border: 1px solid var(--body-border);
       box-shadow: var(--glass-highlight), var(--card-shadow);
     }
 
+    .hig-card::before,
+    .screen-bezel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--glass-sheen);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hig-card > *,
+    .screen-bezel > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hig-card {
+      border-radius: 22px;
+    }
+
+    /* Concentric Corners: outer 30px / pad 10px -> inner 20px */
     .screen-bezel {
-      background: var(--body-top);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 0.5px solid var(--body-border);
-      border-radius: 26px;
+      border-radius: 30px;
       padding: 10px;
-      box-shadow: var(--glass-highlight), var(--card-shadow);
     }
 
     .lcd-viewport {
       position: relative;
       background: var(--lcd-bg);
       border: 0.5px solid var(--sep);
-      border-radius: 16px;
+      border-radius: 20px;
       overflow: hidden;
-      transition: background 0.3s var(--spring);
+      box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.05);
+      transition: background 0.32s var(--spring);
     }
 
     .lcd-viewport.lights-off {
@@ -169,16 +222,16 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(0, 0, 0, 0.022) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.022) 1px, transparent 1px);
+        linear-gradient(to right, rgba(0, 0, 0, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.018) 1px, transparent 1px);
       background-size: 4px 4px;
     }
 
     .lights-off .lcd-grid,
     body[data-theme="graphite"] .lcd-grid {
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
       background-size: 4px 4px;
     }
 
@@ -215,55 +268,63 @@
       transition: width 0.4s var(--spring), background-color 0.25s ease;
     }
 
-    /* 8pt Grid Touch Pad (>= 52px tall, spring press feedback) */
+    /* iOS Control Center Liquid Glass Dock (3x2, >=56px tall, concentric 22px) */
     .pad-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
 
     .pad-btn {
+      position: relative;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      height: 52px;
-      border-radius: 16px;
-      background: var(--body-top);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 0.5px solid var(--body-border);
-      box-shadow: var(--glass-highlight), 0 2px 8px -2px rgba(0, 0, 0, 0.06);
+      height: 56px;
+      border-radius: 22px;
+      background: var(--glass-fill);
+      backdrop-filter: blur(26px) saturate(210%) brightness(1.04);
+      -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.04);
+      border: 1px solid var(--body-border);
+      box-shadow: var(--glass-highlight), var(--pill-shadow);
       color: var(--text-main);
       font-size: 13px;
       font-weight: 600;
       letter-spacing: -0.012em;
       cursor: pointer;
       user-select: none;
-      transition: transform 0.22s var(--spring), background 0.2s ease, opacity 0.18s ease;
+      transition: transform 0.24s var(--spring), background 0.2s ease, opacity 0.18s ease;
     }
 
     .pad-btn svg {
       width: 17px;
       height: 17px;
       stroke-width: 2;
-      color: var(--accent);
+      color: var(--text-main);
+      opacity: 0.88;
     }
 
+    /* Single luminous Blue Liquid Glass hero action */
     .pad-btn-primary {
-      background: var(--accent);
-      border-color: transparent;
+      background: var(--accent-glass);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       color: var(--accent-ink);
-      box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.35), 0 6px 18px -6px var(--accent);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+        0 10px 26px -8px rgba(0, 113, 227, 0.55);
     }
 
     .pad-btn-primary svg {
       color: var(--accent-ink);
+      opacity: 1;
     }
 
     .pad-btn:active {
-      transform: scale(0.94);
-      opacity: 0.88;
+      transform: scale(0.93);
+      opacity: 0.9;
     }
 
     .pad-btn.is-night {
@@ -271,16 +332,20 @@
       border-color: var(--accent);
       color: var(--accent);
     }
+    .pad-btn.is-night svg {
+      color: var(--accent);
+      opacity: 1;
+    }
 
-    /* Liquid Glass Capsule Controls (40-44pt ergonomic hit area) */
+    /* Floating Liquid Glass Capsule Pills (44pt ergonomic hit area) */
     .top-pill {
-      background: var(--body-top);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 0.5px solid var(--body-border);
+      background: var(--glass-fill);
+      backdrop-filter: blur(26px) saturate(210%) brightness(1.04);
+      -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.04);
+      border: 1px solid var(--body-border);
       color: var(--text-main);
       border-radius: 9999px;
-      box-shadow: var(--glass-highlight), 0 2px 8px -2px rgba(0, 0, 0, 0.06);
+      box-shadow: var(--glass-highlight), var(--pill-shadow);
       transition: transform 0.22s var(--spring), background 0.18s ease;
     }
     .top-pill:active {
@@ -288,28 +353,30 @@
     }
 
     .hud-icon svg {
-      width: 13px;
-      height: 13px;
-      stroke-width: 2.1;
+      width: 14px;
+      height: 14px;
+      stroke-width: 2;
     }
 
     .top-icon svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       stroke-width: 1.9;
     }
 
-    /* Glass Modal Sheets */
+    /* Liquid Glass Modal Sheets */
     .glass-sheet {
-      background: var(--body-top) !important;
-      backdrop-filter: blur(28px) saturate(190%);
-      -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border-color: var(--body-border) !important;
-      box-shadow: var(--glass-highlight), 0 20px 50px -16px rgba(0, 0, 0, 0.28);
+      background: var(--glass-fill-strong) !important;
+      backdrop-filter: blur(36px) saturate(220%) brightness(1.04);
+      -webkit-backdrop-filter: blur(36px) saturate(220%) brightness(1.04);
+      border: 1px solid var(--body-border);
+      border-radius: 28px;
+      color: var(--text-main);
+      box-shadow: var(--glass-highlight), 0 24px 60px -18px rgba(10, 20, 48, 0.35), 0 0 0 0.5px var(--border-outer);
       animation: sheetPop 0.28s var(--spring);
     }
     @keyframes sheetPop {
-      from { opacity: 0; transform: scale(0.95) translateY(6px); }
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
       to { opacity: 1; transform: scale(1) translateY(0); }
     }
 
@@ -320,6 +387,38 @@
       image-rendering: -moz-crisp-edges;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
+    }
+
+    /* Keyboard & Switch Control Focus Ring (Apple HIG Accessibility) */
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Reduced Transparency Fallback (Liquid Glass Accessibility) */
+    @media (prefers-reduced-transparency: reduce) {
+      .hig-card,
+      .screen-bezel,
+      .pad-btn,
+      .top-pill,
+      .glass-sheet {
+        background: var(--body-solid) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      .pad-btn-primary {
+        background: var(--accent) !important;
+      }
+    }
+
+    /* Reduced Motion Support (Apple Inclusivity) */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     @media (max-height: 600px) {
@@ -349,7 +448,7 @@
         type="button"
         title="ดูสมุดสะสม"
         aria-label="ดูสมุดสะสมตัวละคร"
-        class="text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap cursor-pointer transition active:scale-95"
+        class="text-[11px] font-semibold px-2.5 min-h-[28px] rounded-full whitespace-nowrap cursor-pointer transition active:scale-95"
         style="background: var(--accent-soft); color: var(--accent);"
       >ไข่</button>
     </div>
@@ -360,7 +459,7 @@
   </header>
 
   <!-- Main Handheld Console -->
-  <main class="w-full max-w-[400px] flex-1 min-h-0 flex flex-col justify-center py-2">
+  <main class="w-full max-w-[400px] flex-1 min-h-0 flex flex-col justify-evenly py-2">
     <div class="console-chassis w-full flex flex-col gap-4">
       <!-- Console Brand Strip -->
       <div class="flex items-center justify-between px-1">
@@ -372,7 +471,7 @@
           </span>
         </div>
         <div class="flex items-center gap-1.5 text-[10px] font-semibold" style="color: var(--text-muted);">
-          <button id="versionBadge" type="button" class="px-1.5 py-0.5 rounded-full tabular-nums text-[9px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v2.9.0</button>
+          <button id="versionBadge" type="button" class="px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v3.0.0</button>
           <span id="careScoreValue">100%</span>
           <div class="speaker-grille" aria-hidden="true">
             <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -384,7 +483,7 @@
       <div class="screen-bezel flex flex-col">
         <div id="lcdWrap" class="lcd-viewport w-full flex flex-col">
           <!-- LCD Canvas Viewport -->
-          <div class="relative w-full aspect-[4/3] max-h-[34dvh]">
+          <div class="relative w-full aspect-[4/3] max-h-[38dvh]">
             <canvas id="petCanvas"></canvas>
             <div class="lcd-grid"></div>
             <div class="lcd-sheen"></div>
@@ -400,11 +499,11 @@
 
         <!-- Subtle evolution bar inside bottom bezel -->
         <div class="mt-2 px-1 flex items-center gap-2">
-          <span id="evoLabel" class="text-[10px] whitespace-nowrap truncate" style="color: var(--text-muted);">ฟักตัว</span>
+          <span id="evoLabel" class="text-[11px] whitespace-nowrap truncate" style="color: var(--text-muted);">ฟักตัว</span>
           <div class="flex-1 h-[3px] rounded-full overflow-hidden" style="background: var(--body-border);">
             <div id="evoBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
           </div>
-          <span id="evoPct" class="text-[10px] font-medium tabular-nums" style="color: var(--text-muted);">0%</span>
+          <span id="evoPct" class="text-[11px] font-medium tabular-nums" style="color: var(--text-muted);">0%</span>
         </div>
       </div>
 
@@ -416,8 +515,8 @@
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="utensils"></i></span>
               <span id="valHunger" class="font-semibold tabular-nums" style="color: var(--text-main);">80</span>
             </div>
-            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
-              <div id="barHunger" class="stat-fill h-full rounded-full" style="width: 80%; background: var(--text-muted);"></div>
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--item-bg);">
+              <div id="barHunger" class="stat-fill h-full rounded-full" style="width: 80%; background: var(--accent);"></div>
             </div>
           </div>
 
@@ -426,7 +525,7 @@
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="heart"></i></span>
               <span id="valHappy" class="font-semibold tabular-nums" style="color: var(--text-main);">80</span>
             </div>
-            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--item-bg);">
               <div id="barHappy" class="stat-fill h-full rounded-full" style="width: 80%; background: var(--accent);"></div>
             </div>
           </div>
@@ -436,7 +535,7 @@
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="zap"></i></span>
               <span id="valEnergy" class="font-semibold tabular-nums" style="color: var(--text-main);">90</span>
             </div>
-            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--item-bg);">
               <div id="barEnergy" class="stat-fill h-full rounded-full" style="width: 90%; background: var(--accent);"></div>
             </div>
           </div>
@@ -446,7 +545,7 @@
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="sparkles"></i></span>
               <span id="valClean" class="font-semibold tabular-nums" style="color: var(--text-main);">100</span>
             </div>
-            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--item-bg);">
               <div id="barClean" class="stat-fill h-full rounded-full" style="width: 100%; background: var(--accent);"></div>
             </div>
           </div>
@@ -456,7 +555,7 @@
               <span class="hud-icon" style="color: var(--text-main);"><i data-lucide="heart-pulse"></i></span>
               <span id="valHealth" class="font-semibold tabular-nums" style="color: var(--text-main);">100</span>
             </div>
-            <div class="w-full h-1 rounded-full overflow-hidden" style="background: var(--item-bg);">
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--item-bg);">
               <div id="barHealth" class="stat-fill h-full rounded-full" style="width: 100%; background: var(--accent);"></div>
             </div>
           </div>
@@ -467,7 +566,7 @@
             <i data-lucide="info" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent);"></i>
             <span id="toastMessage" class="truncate">แตะไข่บนหน้าจอเพื่อช่วยฟักตัว</span>
           </span>
-          <span id="toastTime" class="text-[10px] shrink-0 tabular-nums opacity-80"></span>
+          <span id="toastTime" class="text-[11px] shrink-0 tabular-nums opacity-80"></span>
         </div>
       </div>
 
@@ -503,12 +602,12 @@
 
   <!-- In-page Reset Confirmation Modal -->
   <div id="resetModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="glass-sheet rounded-[24px] p-5 max-w-xs w-full border" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+    <div class="glass-sheet p-5 max-w-xs w-full">
       <h2 id="resetModalTitle" class="text-base font-bold mb-1.5">เริ่มเลี้ยงไข่ใบใหม่?</h2>
       <p class="text-xs mb-4" style="color: var(--text-muted);">ข้อมูลและอายุของสัตว์เลี้ยงตัวปัจจุบันจะถูกรีเซ็ตเป็นไข่ใบใหม่</p>
       <div class="flex justify-end gap-2">
-        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);">ยกเลิก</button>
-        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">ยืนยันเริ่มใหม่</button>
+        <button id="cancelResetBtn" type="button" class="px-4 min-h-[44px] rounded-full text-xs font-semibold transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);">ยกเลิก</button>
+        <button id="confirmResetBtn" type="button" class="px-4 min-h-[44px] rounded-full text-xs font-semibold transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">ยืนยันเริ่มใหม่</button>
       </div>
     </div>
   </div>
@@ -516,14 +615,14 @@
 
   <!-- In-page Character Roster Modal -->
   <div id="charModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="charModalTitle">
-    <div class="glass-sheet rounded-[24px] p-4 max-w-sm w-full border max-h-[82dvh] flex flex-col" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+    <div class="glass-sheet p-4 max-w-sm w-full max-h-[82dvh] flex flex-col">
       <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b" style="border-color: var(--body-border);">
         <div class="flex items-center gap-2 min-w-0">
           <i data-lucide="sparkles" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
           <h2 id="charModalTitle" class="text-sm font-bold truncate">สมุดสะสม</h2>
-          <span id="collectionCount" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold tabular-nums shrink-0" style="background: var(--accent-soft); color: var(--accent);">0/16</span>
+          <span id="collectionCount" class="px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums shrink-0" style="background: var(--accent-soft); color: var(--accent);">0/16</span>
         </div>
-        <button id="closeCharBtn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดหน้าเลือกตัวละคร">
+        <button id="closeCharBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดหน้าเลือกตัวละคร">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -534,13 +633,13 @@
 
   <!-- In-page Settings Modal (Apple HIG Grouped Sheet) -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
-    <div class="glass-sheet rounded-[24px] p-4 max-w-xs w-full border flex flex-col gap-3" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+    <div class="glass-sheet p-4 max-w-xs w-full flex flex-col gap-3">
       <div class="flex items-center justify-between pb-2 border-b" style="border-color: var(--sep);">
         <div class="flex items-center gap-2">
           <i data-lucide="sliders-horizontal" class="w-4 h-4" style="color: var(--accent);"></i>
           <h2 id="settingsModalTitle" class="text-sm font-bold">ตั้งค่า</h2>
         </div>
-        <button id="closeSettingsBtn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดการตั้งค่า">
+        <button id="closeSettingsBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดการตั้งค่า">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -564,39 +663,39 @@
         <button id="muteBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="เปิดหรือปิดเสียง"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
       </div>
 
-      <button id="resetBtn" type="button" class="mt-1 w-full py-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition active:opacity-80" style="background: var(--accent-soft); color: var(--text-main);" aria-label="เริ่มเลี้ยงไข่ใบใหม่">
+      <button id="resetBtn" type="button" class="mt-1 w-full min-h-[44px] rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition active:opacity-80" style="background: var(--accent-soft); color: var(--text-main);" aria-label="เริ่มเลี้ยงไข่ใบใหม่">
         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
         <span>เริ่มเลี้ยงไข่ใบใหม่</span>
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[10px] font-medium tabular-nums transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v2.9.0</button>
-        <button id="checkUpdateBtn" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v3.0.0</button>
+        <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
         </button>
       </div>
-      <p id="updateCheckStatus" class="hidden text-[10px] text-right tabular-nums -mt-1.5" style="color: var(--text-muted);"></p>
+      <p id="updateCheckStatus" class="hidden text-[11px] text-right tabular-nums -mt-1.5" style="color: var(--text-muted);"></p>
     </div>
   </div>
 
   <!-- In-page Centered Patch Update Modal -->
   <div id="updateToast" class="hidden fixed inset-0 z-[60] bg-black/70 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="updateToastTitle">
-    <div class="glass-sheet max-w-xs w-full rounded-[24px] p-5 border" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+    <div class="glass-sheet max-w-xs w-full p-5">
       <div class="flex flex-col items-center text-center mb-3">
         <span id="updateToastIcon" class="w-11 h-11 rounded-2xl flex items-center justify-center mb-2.5" style="background: var(--accent-soft); color: var(--accent);">
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v2.9.0</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v3.0.0</span>
       </div>
       <div class="rounded-2xl p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
-        <div class="text-[10px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
+        <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
         <ul id="updateToastList" class="text-[11px] leading-relaxed space-y-1 pl-4 list-disc text-left" style="color: var(--text-main);"></ul>
       </div>
       <div class="flex items-center gap-2">
-        <button id="closeUpdateToastBtn" type="button" class="flex-1 py-2.5 rounded-xl text-xs font-semibold transition active:scale-[0.98]" style="background: var(--item-bg); color: var(--text-main);">ไว้ทีหลัง</button>
-        <button id="ackUpdateBtn" type="button" class="flex-1 py-2.5 rounded-xl text-xs font-semibold transition active:scale-[0.98]" style="background: var(--accent); color: var(--accent-ink);">อัปเดตแพตช์</button>
+        <button id="closeUpdateToastBtn" type="button" class="flex-1 min-h-[44px] rounded-full text-xs font-semibold transition active:scale-[0.98]" style="background: var(--item-bg); color: var(--text-main);">ไว้ทีหลัง</button>
+        <button id="ackUpdateBtn" type="button" class="flex-1 min-h-[44px] rounded-full text-xs font-semibold transition active:scale-[0.98]" style="background: var(--accent); color: var(--accent-ink);">อัปเดตแพตช์</button>
       </div>
     </div>
   </div>
@@ -605,12 +704,12 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '2.9.0';
+      const APP_VERSION = '3.0.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'อัปเกรด UI เป็น Apple HIG + Liquid Glass (iOS 26/27 & macOS Tahoe)',
-        'ใช้ชุดสี Starter Tokens: #f5f5f7 / #0071e3 (สว่าง) และ #000000 / #2997ff (มืด)',
-        'มุมโค้งซ้อนชั้นแบบ Concentric (26px → 16px) ปุ่มแตะขนาด 44pt+ และแอนิเมชันสปริง'
+        'พื้นหลัง Aurora Wallpaper ไล่เฉดสี เพื่อให้ Liquid Glass หักเหแสงและทะลุโปร่งใสได้จริง',
+        'ขอบแก้ว 2 ชั้น (Specular Rim + Inner Highlight) และเงาแบบ Control Center (iOS 26/27)',
+        'จัดสัดส่วนหน้าจอใหม่ ไม่มีช่องว่างโล่งด้านบน ปุ่มแก้วใส + ปุ่มหลักเกมสีน้ำเงินเรืองแสง'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
@@ -1783,9 +1882,14 @@
 
         const groundY = Math.round(canvasH * 0.82);
 
-        // Crisp minimal ground line
-        ctx.fillStyle = (night || document.body.dataset.theme === 'graphite') ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.2)';
-        ctx.fillRect(14, groundY, canvasW - 28, 2);
+        // Soft Apple-style ambient stage baseline (subtle hairline fade)
+        const baseGrad = ctx.createLinearGradient(24, 0, canvasW - 24, 0);
+        const baseRGB = (night || document.body.dataset.theme === 'graphite') ? '255,255,255' : '29,29,31';
+        baseGrad.addColorStop(0, `rgba(${baseRGB}, 0)`);
+        baseGrad.addColorStop(0.5, `rgba(${baseRGB}, 0.12)`);
+        baseGrad.addColorStop(1, `rgba(${baseRGB}, 0)`);
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(24, groundY, canvasW - 48, 1);
         
 
         if (uiMode === 'home' && state.lightsOn && state.stage !== 'egg' && state.stage !== 'ghost') {
@@ -1839,7 +1943,9 @@
           ctx.fillStyle = (night || document.body.dataset.theme === 'graphite')
             ? 'rgba(255, 255, 255, 0.14)'
             : 'rgba(0, 0, 0, 0.12)';
-          ctx.fillRect(Math.round(cx - sw / 2), Math.round(groundY + 2), sw, sh);
+          ctx.beginPath();
+          ctx.ellipse(cx, groundY + 1, sw / 2, Math.max(3, sh * 0.9), 0, 0, Math.PI * 2);
+          ctx.fill();
         }
 
         const flipSprite = petDir < 0 && state.stage !== 'egg' && state.stage !== 'egg_crack';
