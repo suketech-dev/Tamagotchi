@@ -556,6 +556,7 @@
       let particles = [];
       let gameState = null;
       let gameTimerId = null;
+      let lastPetAt = 0;
       let petX = 0;
       let petDir = 1;
       let animTime = 0;
@@ -722,99 +723,128 @@
       // -------------------- Sprites --------------------
       const SPRITES = {
         egg: [
-          '....####....',
-          '..##wwww##..',
-          '.#wwwwwwww#.',
-          '.#ww##wwww#.',
-          '#www##ww#ww#',
-          '#wwwwww##ww#',
-          '#w#wwwwwwww#',
-          '#w##wwww#ww#',
-          '.#wwwwww##..',
-          '.##wwwwww#..',
-          '...######...'
+          '.....####.....',
+          '...##wwww##...',
+          '..#wwwwwwww#..',
+          '.#www##wwwww#.',
+          '.#www##wwww##.',
+          '#wwwwwwwwww##.',
+          '#w##wwwwwwwww#',
+          '#w##www#wwwww#',
+          '.#wwww##wwww#.',
+          '.#wwwwwwwwww#.',
+          '..##wwwwww##..',
+          '....######....'
+        ],
+        egg_crack: [
+          '.....####.....',
+          '...##wwww##...',
+          '..#wwwwwwww#..',
+          '.#wwww#w#www#.',
+          '.#www#w#w#ww#.',
+          '#ww#w#www#www#',
+          '#w#w####w#w#w#',
+          '#wwwwwwwwwwww#',
+          '.#wwwwwwwwww#.',
+          '.#wwwwwwwwww#.',
+          '..##wwwwww##..',
+          '....######....'
         ],
         baby: [
-          '....####....',
-          '..##wwww##..',
-          '.#wwwwwwww#.',
-          '#w#wwwwww#w#',
-          '#w#w####w#w#',
-          '#wrwwwwwwrw#',
-          '.#wwwwwwww#.',
-          '..#ww##ww#..',
-          '...######...'
+          '......##......',
+          '.....#ww#.....',
+          '...########...',
+          '..#wwwwwwww#..',
+          '.#wwwwwwwwww#.',
+          '.#ww#wwww#ww#.',
+          '.#ww#wwww#ww#.',
+          '#wwrww##wwrww#',
+          '#wwwwwwwwwwww#',
+          '.#wwwwwwwwww#.',
+          '..#www##www#..',
+          '...########...'
         ],
         child: [
-          '..##....##..',
-          '.#ww#..#ww#.',
-          '.#www##www#.',
-          '#wwwwwwwwww#',
-          '#w#wwwwww#w#',
-          '#wrww##wwrw#',
-          '#wwwwwwwwww#',
-          '.#wwwwwwww#.',
-          '..##w##w##..',
-          '..#ww..ww#..'
+          '..###....###..',
+          '.#www#..#www#.',
+          '.#www####www#.',
+          '#wwwwwwwwwwww#',
+          '#wwwwwwwwwwww#',
+          '#ww#wwwwww#ww#',
+          '#ww#wwwwww#ww#',
+          '#wrwww##wwwrw#',
+          '.#wwwwwwwwww#.',
+          '..#w######w#..',
+          '..#ww#..#ww#..',
+          '..###....###..'
         ],
         teen: [
-          '.###....###.',
-          '#www####www#',
-          '#wwwwwwwwww#',
-          '#w##wwww##w#',
-          '#w##wwww##w#',
-          '#wrww##wwrw#',
-          '#wwwwwwwwww#',
-          '.#ww####ww#.',
-          '.#ww#..#ww#.',
-          '..##....##..'
+          '..####..####..',
+          '.#wwww##wwww#.',
+          '.#wwwwwwwwww#.',
+          '#www######www#',
+          '#ww#wwwwww#ww#',
+          '#ww#wwwwww#ww#',
+          '#wrwww##wwwrw#',
+          '.#wwwwwwwwww#.',
+          '.#ww#wwww#ww#.',
+          '..#w#wwww#w#..',
+          '..#ww####ww#..',
+          '...###..###...'
         ],
         adult_star: [
-          '.....##.....',
-          '....#ww#....',
-          '.####ww####.',
-          '#wwwwwwwwww#',
-          '.#w#wwww#w#.',
-          '.#wrw##wrw#.',
-          '..#wwwwww#..',
-          '.#w##ww##w#.',
-          '#ww..##..ww#',
-          '.#........#.'
+          '....######....',
+          '...#..ww..#...',
+          '.##.######.##.',
+          '#ww#wwwwww#ww#',
+          '#ww#w#ww#w#ww#',
+          '.###w#ww#w###.',
+          '.#wrww##wwrw#.',
+          '..#wwwwwwww#..',
+          '..#w#wwww#w#..',
+          '.#ww#wwww#ww#.',
+          '..##.####.##..',
+          '..............'
         ],
         adult_neko: [
-          '.#.#....#.#.',
-          '#ww######ww#',
-          '#wwwwwwwwww#',
-          '#w#wwwwww#w#',
-          '#wrw####wrw#',
-          '#wwwwwwwwww#',
-          '#w##wwww##w#',
-          '.#wwwwwwww#.',
-          '..#ww##ww#..',
-          '..##.##.##..'
+          '.##........##.',
+          '#ww#..##..#ww#',
+          '#www######www#',
+          '#wwwwwwwwwwww#',
+          '#ww#wwwwww#ww#',
+          '#wrwww##wwwrw#',
+          '#wwwwwwwwwwww#',
+          '.#wwwwwwwwww##',
+          '..#w#wwww#w#w#',
+          '..#w#wwww#w##.',
+          '..##.####.##..',
+          '..............'
         ],
         adult_dino: [
-          '....#####...',
-          '..##wwwww#..',
-          '.#ww#wwww#..',
-          '.#wwwwwww#..',
-          '.#www####...',
-          '#wwwwww##...',
-          '#w#####ww#..',
-          '#wwwwwwww#..',
-          '.##w#..#w#..',
-          '.###...###..'
+          '.....######...',
+          '...##wwwwww#..',
+          '..#www#wwww#..',
+          '..#wwwwwwww#..',
+          '..#www#####...',
+          '.##wwwwwwww#..',
+          '#w#wwwwww#w#..',
+          '#w#wwwwwwww#..',
+          '.##wwwwwwww#..',
+          '..#ww#..#ww#..',
+          '..###....###..',
+          '..............'
         ],
         ghost: [
-          '...######...',
-          '.##wwwwww##.',
-          '#wwwwwwwwww#',
-          '#w#wwwwww#w#',
-          '#w#w####w#w#',
-          '#wwwwwwwwww#',
-          '#wwwwwwwwww#',
-          '#w##w##w##w#',
-          '.#..#..#..#.'
+          '....######....',
+          '..##wwwwww##..',
+          '.#wwwwwwwwww#.',
+          '#www#wwww#www#',
+          '#www#wwww#www#',
+          '#wwww####wwww#',
+          '#wwwwwwwwwwww#',
+          '#wwwwwwwwwwww#',
+          '#ww#ww##ww#ww#',
+          '.##..#..#..##.'
         ],
         poop: [
           '...##...',
@@ -1397,14 +1427,55 @@
 
         if (actionAnim && now > actionAnim.until) actionAnim = null;
 
-        const cy = groundY - pixelSize * 5 - bounce;
+        const cy = groundY - pixelSize * 6 - bounce;
 
         for (let i = 0; i < state.poops; i++) {
           drawSprite(SPRITES.poop, canvasW - 32 - i * 30, groundY - pixelSize * 3, Math.max(4, pixelSize - 2), false, night);
         }
 
-        const sprite = SPRITES[state.stage] || SPRITES.baby;
-        drawSprite(sprite, cx, cy, pixelSize, petDir < 0 && state.stage !== 'egg', night);
+        // Subtle pixel ground shadow directly beneath the pet
+        if (state.stage !== 'ghost') {
+          const shadowScale = Math.max(0.55, 1 - bounce / 28);
+          const sw = Math.round(pixelSize * 9 * shadowScale);
+          const sh = Math.max(2, Math.round(pixelSize * 0.6));
+          ctx.fillStyle = (night || document.body.dataset.theme === 'graphite')
+            ? 'rgba(255, 255, 255, 0.14)'
+            : 'rgba(0, 0, 0, 0.12)';
+          ctx.fillRect(Math.round(cx - sw / 2), Math.round(groundY + 2), sw, sh);
+        }
+
+        // Choose sprite (egg crack when warmth >= 50 or near hatch)
+        let activeKey = state.stage;
+        if (state.stage === 'egg' && (state.eggWarmth >= 50 || state.ageSec >= 10)) {
+          activeKey = 'egg_crack';
+        }
+        const sprite = SPRITES[activeKey] || SPRITES.baby;
+        const flipSprite = petDir < 0 && state.stage !== 'egg' && state.stage !== 'egg_crack';
+        drawSprite(sprite, cx, cy, pixelSize, flipSprite, night);
+
+        // Natural eye blink / sleeping closed-eyes overlay
+        const isBlink = state.stage !== 'egg' && state.stage !== 'ghost' && (night || (animTime % 4.6 > 4.42));
+        if (isBlink) {
+          const isGraphite = document.body.dataset.theme === 'graphite';
+          ctx.fillStyle = night ? '#252526' : (isGraphite ? '#2f2f32' : '#f8f8f6');
+          ctx.fillRect(Math.round(cx - pixelSize * 3.5), Math.round(cy - pixelSize * 1.4), pixelSize * 7, pixelSize * 2);
+          ctx.fillStyle = night ? '#e2e2e0' : (isGraphite ? '#ededeb' : '#171717');
+          ctx.fillRect(Math.round(cx - pixelSize * 3.2), Math.round(cy - pixelSize * 0.4), pixelSize * 2, Math.max(2, Math.floor(pixelSize * 0.45)));
+          ctx.fillRect(Math.round(cx + pixelSize * 1.2), Math.round(cy - pixelSize * 0.4), pixelSize * 2, Math.max(2, Math.floor(pixelSize * 0.45)));
+        }
+
+        // Subtle pixel '!' alert when hungry or dirty
+        if (state.stage !== 'egg' && state.stage !== 'ghost' && !state.sick && (state.hunger < 25 || state.poops >= 2)) {
+          if (Math.floor(animTime * 2) % 2 === 0) {
+            drawSprite([
+              '.#.',
+              '.#.',
+              '.#.',
+              '...',
+              '.#.'
+            ], cx + pixelSize * 8, cy - pixelSize * 4.5, Math.max(3, Math.floor(pixelSize * 0.7)), false, night);
+          }
+        }
 
         if (state.stage !== 'egg' && state.stage !== 'ghost') {
           if (state.equipped?.crown) {
@@ -1575,7 +1646,26 @@
 
       // -------------------- Bindings --------------------
 
-      canvas.addEventListener('click', () => { if (state.stage === 'egg') warmEgg(); });
+      canvas.addEventListener('click', () => {
+        if (state.stage === 'egg') { warmEgg(); return; }
+        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนเพื่อฟักไข่ใบใหม่'); return; }
+        const now = performance.now();
+        if (now - lastPetAt < 1800) return;
+        lastPetAt = now;
+        if (!state.lightsOn) {
+          setToast(`${state.name} กำลังหลับสบาย`);
+          haptic(6);
+          return;
+        }
+        state.happy = clamp(state.happy + 2);
+        state.careGoodActions += 0.25;
+        triggerActionAnim('hop', 900);
+        spawnParticle('heart', 2);
+        sfxHappy();
+        setToast(`ลูบหัว ${state.name} แล้ว (+2 ความสุข)`);
+        saveState();
+        renderUI(uiMode === 'feedMenu' || uiMode === 'game');
+      });
 
       document.querySelectorAll('.lcd-icon-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
