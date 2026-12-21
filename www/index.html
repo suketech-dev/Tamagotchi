@@ -292,11 +292,14 @@
         class="w-20 sm:w-24 text-xs font-bold bg-transparent focus:outline-none truncate"
         style="color: var(--text-main);"
       />
-      <span
+      <button
         id="stageBadge"
-        class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full whitespace-nowrap"
+        type="button"
+        title="เปลี่ยนตัวละคร"
+        aria-label="เลือกตัวละคร"
+        class="text-[10px] font-semibold px-2 py-0.5 rounded-full whitespace-nowrap cursor-pointer transition active:scale-95"
         style="background: var(--accent-soft); color: var(--accent);"
-      >ไข่</span>
+      >ไข่</button>
     </div>
 
     <div class="flex items-center gap-1.5 shrink-0">
@@ -490,6 +493,23 @@
     </div>
   </div>
 
+
+  <!-- In-page Character Roster Modal -->
+  <div id="charModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="charModalTitle">
+    <div class="rounded-[24px] p-4 max-w-sm w-full shadow-2xl border max-h-[82dvh] flex flex-col" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+      <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b" style="border-color: var(--body-border);">
+        <div class="flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent);"></i>
+          <h2 id="charModalTitle" class="text-sm font-bold">เลือกตัวละครคลาสสิก</h2>
+        </div>
+        <button id="closeCharBtn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center bg-black/10 hover:bg-black/15 transition" aria-label="ปิดหน้าเลือกตัวละคร">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="charGrid" class="grid grid-cols-3 gap-2 overflow-y-auto pr-0.5"></div>
+    </div>
+  </div>
+
   <script>
     (() => {
       'use strict';
@@ -498,12 +518,17 @@
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
         egg: 'ไข่',
-        baby: 'ทารก',
-        child: 'เด็ก',
-        teen: 'วัยรุ่น',
-        adult_star: 'ดาว',
-        adult_neko: 'แมว',
-        adult_dino: 'ไดโน',
+        baby: 'Babytchi',
+        child: 'Marutchi',
+        teen: 'Tamatchi',
+        adult_star: 'Mametchi',
+        adult_neko: 'Mimitchi',
+        adult_dino: 'Kuchipatchi',
+        pochitchi: 'Pochitchi',
+        maskutchi: 'Maskutchi',
+        tarakotchi: 'Tarakotchi',
+        nyorotchi: 'Nyorotchi',
+        kusatchi: 'Kusatchi',
         ghost: 'กลับดาว'
       };
       const STAGE_THRESHOLDS = [
@@ -751,88 +776,157 @@
           '....######....'
         ],
         baby: [
-          '......##......',
-          '.....#ww#.....',
-          '...########...',
-          '..#wwwwwwww#..',
+          '....######....',
+          '..##wwwwww##..',
           '.#wwwwwwwwww#.',
-          '.#ww#wwww#ww#.',
-          '.#ww#wwww#ww#.',
-          '#wwrww##wwrww#',
+          '#www#wwww#www#',
+          '#www#wwww#www#',
+          '#wwww####wwww#',
           '#wwwwwwwwwwww#',
           '.#wwwwwwwwww#.',
-          '..#www##www#..',
-          '...########...'
+          '..##wwwwww##..',
+          '....######....'
         ],
         child: [
-          '..###....###..',
-          '.#www#..#www#.',
-          '.#www####www#.',
-          '#wwwwwwwwwwww#',
+          '..##......##..',
+          '.####....####.',
+          '.####.##.####.',
           '#wwwwwwwwwwww#',
           '#ww#wwwwww#ww#',
-          '#ww#wwwwww#ww#',
-          '#wrwww##wwwrw#',
+          '#wwww####wwww#',
           '.#wwwwwwwwww#.',
-          '..#w######w#..',
+          '..##w####w##..',
           '..#ww#..#ww#..',
           '..###....###..'
         ],
         teen: [
-          '..####..####..',
-          '.#wwww##wwww#.',
-          '.#wwwwwwwwww#.',
-          '#www######www#',
+          '...########...',
+          '..#wwwwwwww#..',
+          '.#w#wwwwww#w#.',
           '#ww#wwwwww#ww#',
+          '#wwww####wwww#',
           '#ww#wwwwww#ww#',
-          '#wrwww##wwwrw#',
-          '.#wwwwwwwwww#.',
-          '.#ww#wwww#ww#.',
-          '..#w#wwww#w#..',
+          '.#w#wwwwww#w#.',
           '..#ww####ww#..',
-          '...###..###...'
-        ],
-        adult_star: [
-          '....######....',
-          '...#..ww..#...',
-          '.##.######.##.',
-          '#ww#wwwwww#ww#',
-          '#ww#w#ww#w#ww#',
-          '.###w#ww#w###.',
-          '.#wrww##wwrw#.',
-          '..#wwwwwwww#..',
-          '..#w#wwww#w#..',
-          '.#ww#wwww#ww#.',
-          '..##.####.##..',
-          '..............'
-        ],
-        adult_neko: [
-          '.##........##.',
-          '#ww#..##..#ww#',
-          '#www######www#',
-          '#wwwwwwwwwwww#',
-          '#ww#wwwwww#ww#',
-          '#wrwww##wwwrw#',
-          '#wwwwwwwwwwww#',
-          '.#wwwwwwwwww##',
-          '..#w#wwww#w#w#',
-          '..#w#wwww#w##.',
-          '..##.####.##..',
-          '..............'
-        ],
-        adult_dino: [
-          '.....######...',
-          '...##wwwwww#..',
-          '..#www#wwww#..',
-          '..#wwwwwwww#..',
-          '..#www#####...',
-          '.##wwwwwwww#..',
-          '#w#wwwwww#w#..',
-          '#w#wwwwwwww#..',
-          '.##wwwwwwww#..',
           '..#ww#..#ww#..',
+          '..###....###..'
+        ],
+        // Mametchi-inspired: iconic tall dark ears + smiling round face
+        adult_star: [
+          '.####....####.',
+          '######..######',
+          '######..######',
+          '######..######',
+          '.#wwwwwwwwww#.',
+          '#ww#wwwwww#ww#',
+          '#wwww#ww#wwww#',
+          '#wwwww##wwwww#',
+          '.#wwwwwwwwww#.',
+          '..###wwww###..',
+          '...#wwwwww#...',
+          '...#ww##ww#...',
+          '...##....##...'
+        ],
+        // Mimitchi-inspired: tall rounded dark bunny cap + cute :3 mouth
+        adult_neko: [
           '..###....###..',
-          '..............'
+          '.#####..#####.',
+          '.#####..#####.',
+          '.######.#####.',
+          '#wwwwwwwwwwww#',
+          '#w#wwwwwwww#w#',
+          '#wwww#w#w#www#',
+          '#wwwwww#wwwww#',
+          '#w#wwwwwwww#w#',
+          '.#wwwwwwwwww#.',
+          '..##w####w##..',
+          '...##....##...'
+        ],
+        // Kuchipatchi-inspired: chubby standing critter with duck bill
+        adult_dino: [
+          '...#######....',
+          '..#wwwwwww#...',
+          '.#wwww#wwww#..',
+          '.#wwwwwwwww###',
+          '.#wwwwwwwwww#.',
+          '.#wwwwwwwww###',
+          '.#w#wwwwwww#..',
+          '.#w#wwwwwww#..',
+          '.#wwwwwwwww#..',
+          '..#wwwwwww#...',
+          '..##w###w##...',
+          '..##.....##...'
+        ],
+        // Pochitchi-inspired: happy floppy-ear puppy
+        pochitchi: [
+          '...######.....',
+          '..#wwwwww#....',
+          '.#w#www#ww####',
+          '#ww#wwwwwwwww#',
+          '#wwwwwwww###w#',
+          '#wwwwwww#www#.',
+          '.##wwww####...',
+          '..#w#www#.....',
+          '.#wwwwwww#....',
+          '..#ww#.#ww#...',
+          '..###...###...'
+        ],
+        // Maskutchi-inspired: dark eye mask + little stubby legs
+        maskutchi: [
+          '.####....####.',
+          '#w##w####w##w#',
+          '.#wwwwwwwwww#.',
+          '#w##########w#',
+          '#w##w#ww#w##w#',
+          '#w##########w#',
+          '#wwwwwwwwwwww#',
+          '.#wwwwwwwwww#.',
+          '..##wwwwww##..',
+          '..#........#..',
+          '.###......###.'
+        ],
+        // Tarakotchi-inspired: iconic big plump lips + hair tuft
+        tarakotchi: [
+          '.....#.##.....',
+          '...########...',
+          '..#wwwwwwww#..',
+          '.#ww#wwww#ww#.',
+          '.#www####www#.',
+          '.#ww#wwww#ww#.',
+          '.#www####www#.',
+          '#wwwwwwwwwwww#',
+          '.#wwwwwwwwww#.',
+          '..##w####w##..',
+          '..#........#..',
+          '.##........##.'
+        ],
+        // Nyorotchi-inspired: floating round head with curvy tail
+        nyorotchi: [
+          '..######......',
+          '.#wwwwww###...',
+          '#ww#wwwwwww#..',
+          '#wwwwwww####..',
+          '#wwwwwwwwww#..',
+          '.#wwwwww####..',
+          '..##wwww##....',
+          '....#.........',
+          '.....#........',
+          '....#.........',
+          '.....###......'
+        ],
+        // Kusatchi-inspired: potted flower bird
+        kusatchi: [
+          '....######....',
+          '...#wwwwww###.',
+          '...#w#wwwwww#.',
+          '...#wwwwww###.',
+          '....##ww##....',
+          '......##......',
+          '..##..##..##..',
+          '...########...',
+          '....#wwww#....',
+          '....#wwww#....',
+          '....######....'
         ],
         ghost: [
           '....######....',
@@ -1644,6 +1738,87 @@
         if (e.target === shopModal) shopModal.classList.add('hidden');
       });
 
+
+      // -------------------- Character Roster Picker --------------------
+      const charModal = document.getElementById('charModal');
+      const charGrid = document.getElementById('charGrid');
+      const ROSTER = [
+        { key: 'adult_star', name: 'Mametchi' },
+        { key: 'adult_neko', name: 'Mimitchi' },
+        { key: 'adult_dino', name: 'Kuchipatchi' },
+        { key: 'pochitchi', name: 'Pochitchi' },
+        { key: 'maskutchi', name: 'Maskutchi' },
+        { key: 'tarakotchi', name: 'Tarakotchi' },
+        { key: 'nyorotchi', name: 'Nyorotchi' },
+        { key: 'kusatchi', name: 'Kusatchi' },
+        { key: 'baby', name: 'Babytchi' }
+      ];
+
+      function drawMiniPreview(cv, spriteKey) {
+        const g = SPRITES[spriteKey];
+        if (!g) return;
+        const pctx = cv.getContext('2d');
+        const rows = g.length, cols = g[0].length;
+        const px = 3;
+        cv.width = cols * px + 4;
+        cv.height = rows * px + 4;
+        const isDark = document.body.dataset.theme === 'graphite';
+        const ink = isDark ? '#ededeb' : '#171717';
+        const fill = isDark ? '#2f2f32' : '#f8f8f6';
+        pctx.clearRect(0, 0, cv.width, cv.height);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const ch = g[r][c];
+            if (ch === '.') continue;
+            pctx.fillStyle = ch === '#' ? ink : fill;
+            pctx.fillRect(2 + c * px, 2 + r * px, px, px);
+          }
+        }
+      }
+
+      function renderCharRoster() {
+        charGrid.innerHTML = ROSTER.map((ch) => {
+          const active = state.stage === ch.key;
+          return `
+            <button type="button" data-char-key="${ch.key}" class="flex flex-col items-center justify-center gap-1.5 py-3 px-1.5 rounded-2xl border transition active:scale-95" style="background: ${active ? 'var(--accent-soft)' : 'var(--item-bg)'}; border-color: ${active ? 'var(--accent)' : 'var(--body-border)'};">
+              <canvas data-preview-key="${ch.key}" style="image-rendering: pixelated; height: 42px; width: auto;"></canvas>
+              <span class="text-[10px] font-semibold truncate max-w-full">${ch.name}</span>
+            </button>
+          `;
+        }).join('');
+        charGrid.querySelectorAll('canvas[data-preview-key]').forEach((cv) => {
+          drawMiniPreview(cv, cv.dataset.previewKey);
+        });
+        charGrid.querySelectorAll('[data-char-key]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.charKey;
+            state.stage = key;
+            if (state.ageSec < 330 && key !== 'baby') state.ageSec = 330;
+            state.eggWarmth = 0;
+            state.health = Math.max(state.health, 80);
+            state.sick = false;
+            sfxEvolve();
+            spawnParticle('sparkle', 5);
+            setToast(`เปลี่ยนตัวละครเป็น ${STAGE_LABELS[key] || key} แล้ว`);
+            charModal.classList.add('hidden');
+            saveState();
+            renderUI();
+          });
+        });
+      }
+
+      stageBadge.addEventListener('click', () => {
+        sfxClick();
+        renderCharRoster();
+        charModal.classList.remove('hidden');
+      });
+      document.getElementById('closeCharBtn').addEventListener('click', () => {
+        charModal.classList.add('hidden');
+      });
+      charModal.addEventListener('click', (e) => {
+        if (e.target === charModal) charModal.classList.add('hidden');
+      });
+
       // -------------------- Bindings --------------------
 
       canvas.addEventListener('click', () => {
@@ -1738,6 +1913,10 @@
         }
         if (!shopModal.classList.contains('hidden')) {
           if (e.key === 'Escape') shopModal.classList.add('hidden');
+          return;
+        }
+        if (!charModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') charModal.classList.add('hidden');
           return;
         }
         if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { e.preventDefault(); handleBtnA(); }
