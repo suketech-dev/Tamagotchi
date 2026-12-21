@@ -7,6 +7,7 @@
   <link rel="manifest" href="./manifest.json" />
   <title>ทามาก็อตจิ • Pocket Console</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
@@ -304,6 +305,36 @@
       image-rendering: pixelated;
     }
 
+
+    .lcd-icon-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.2;
+      color: var(--lcd-ink);
+    }
+    .lights-off .lcd-icon-btn svg {
+      color: var(--lcd-ink-night);
+    }
+    .lcd-icon-btn {
+      filter: none;
+    }
+    .dock-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+    }
+    .hud-icon svg {
+      width: 13px;
+      height: 13px;
+      stroke-width: 2.2;
+      color: var(--text-muted);
+    }
+    .top-icon svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 2.2;
+    }
+
     .stat-fill {
       transition: width 0.35s ease, background-color 0.35s ease;
     }
@@ -345,8 +376,8 @@
         <button id="themeGraphite" type="button" data-theme-btn="graphite" class="w-3.5 h-3.5 rounded-full bg-[#2b2e35] transition" aria-label="ธีมกราไฟต์มืด"></button>
       </div>
       <button id="speedBtn" type="button" class="top-pill px-2 py-1 text-[10px] font-bold" aria-label="ปรับความเร็วเวลา">1x</button>
-      <button id="muteBtn" type="button" class="top-pill w-7 h-7 flex items-center justify-center text-xs" aria-label="เปิดหรือปิดเสียง">🔊</button>
-      <button id="resetBtn" type="button" class="top-pill w-7 h-7 flex items-center justify-center text-xs font-bold" style="color: var(--accent);" aria-label="เริ่มเลี้ยงไข่ใบใหม่">↻</button>
+      <button id="muteBtn" type="button" class="top-pill top-icon w-7 h-7 flex items-center justify-center" aria-label="เปิดหรือปิดเสียง"><i data-lucide="volume-2"></i></button>
+      <button id="resetBtn" type="button" class="top-pill top-icon w-7 h-7 flex items-center justify-center" style="color: var(--accent);" aria-label="เริ่มเลี้ยงไข่ใบใหม่"><i data-lucide="rotate-ccw"></i></button>
     </div>
   </header>
 
@@ -374,12 +405,12 @@
         <div id="lcdWrap" class="lcd-viewport w-full">
           <!-- Top LCD Menu Icons -->
           <div class="lcd-icon-row relative z-10" role="toolbar" aria-label="เมนูคำสั่งบนหน้าจอ">
-            <button type="button" class="lcd-icon-btn active" data-menu="0" aria-label="ให้อาหาร">🍙</button>
-            <button type="button" class="lcd-icon-btn" data-menu="1" aria-label="เปิดหรือปิดไฟ">💡</button>
-            <button type="button" class="lcd-icon-btn" data-menu="2" aria-label="เล่นมินิเกม">🎮</button>
-            <button type="button" class="lcd-icon-btn" data-menu="3" aria-label="ให้ยา">💊</button>
-            <button type="button" class="lcd-icon-btn" data-menu="4" aria-label="ทำความสะอาด">🛁</button>
-            <button type="button" class="lcd-icon-btn" data-menu="5" aria-label="ดูสถานะ">📊</button>
+            <button type="button" class="lcd-icon-btn active" data-menu="0" aria-label="ให้อาหาร"><i data-lucide="utensils"></i></button>
+            <button type="button" class="lcd-icon-btn" data-menu="1" aria-label="เปิดหรือปิดไฟ"><i data-lucide="lightbulb"></i></button>
+            <button type="button" class="lcd-icon-btn" data-menu="2" aria-label="เล่นมินิเกม"><i data-lucide="gamepad-2"></i></button>
+            <button type="button" class="lcd-icon-btn" data-menu="3" aria-label="ให้ยา"><i data-lucide="pill"></i></button>
+            <button type="button" class="lcd-icon-btn" data-menu="4" aria-label="ทำความสะอาด"><i data-lucide="bath"></i></button>
+            <button type="button" class="lcd-icon-btn" data-menu="5" aria-label="ดูสถานะ"><i data-lucide="bar-chart-3"></i></button>
           </div>
 
           <!-- LCD Canvas Viewport -->
@@ -410,7 +441,7 @@
       <div class="grid grid-cols-5 gap-1.5 px-0.5">
         <div class="flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
-            <span>🍙</span>
+            <span class="hud-icon"><i data-lucide="utensils"></i></span>
             <span id="valHunger" class="font-bold tabular-nums" style="color: var(--text-main);">80</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
@@ -420,7 +451,7 @@
 
         <div class="flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
-            <span>💖</span>
+            <span class="hud-icon"><i data-lucide="heart"></i></span>
             <span id="valHappy" class="font-bold tabular-nums" style="color: var(--text-main);">80</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
@@ -430,7 +461,7 @@
 
         <div class="flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
-            <span>⚡</span>
+            <span class="hud-icon"><i data-lucide="zap"></i></span>
             <span id="valEnergy" class="font-bold tabular-nums" style="color: var(--text-main);">90</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
@@ -440,7 +471,7 @@
 
         <div class="flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
-            <span>🫧</span>
+            <span class="hud-icon"><i data-lucide="sparkles"></i></span>
             <span id="valClean" class="font-bold tabular-nums" style="color: var(--text-main);">100</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
@@ -450,7 +481,7 @@
 
         <div class="flex flex-col gap-1">
           <div class="flex items-center justify-between text-[10px]">
-            <span>🩺</span>
+            <span class="hud-icon"><i data-lucide="heart-pulse"></i></span>
             <span id="valHealth" class="font-bold tabular-nums" style="color: var(--text-main);">100</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-black/10 overflow-hidden">
@@ -461,7 +492,7 @@
 
       <!-- Inline Console Toast -->
       <div class="px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-[11px]" style="background: rgba(0, 0, 0, 0.055); color: var(--text-main);">
-        <span id="toastMessage" class="truncate">🥚 แตะไข่หรือกด B เพื่อช่วยฟักตัว!</span>
+        <span class="flex items-center gap-1.5 min-w-0"><i data-lucide="info" class="w-3.5 h-3.5 shrink-0 opacity-70"></i><span id="toastMessage" class="truncate">แตะไข่หรือกด B เพื่อช่วยฟักตัว</span></span>
         <span id="toastTime" class="text-[9px] shrink-0" style="color: var(--text-muted);"></span>
       </div>
 
@@ -494,27 +525,27 @@
   <!-- Bottom Floating Action Dock -->
   <nav class="action-dock w-full max-w-[400px] grid grid-cols-6 gap-1 p-1.5 shrink-0" aria-label="ปุ่มดูแลด่วน">
     <button id="qaMeal" type="button" class="dock-btn">
-      <span class="text-lg leading-none">🍙</span>
+      <i data-lucide="utensils"></i>
       <span>ข้าว</span>
     </button>
     <button id="qaSnack" type="button" class="dock-btn">
-      <span class="text-lg leading-none">🍰</span>
+      <i data-lucide="cake-slice"></i>
       <span>ขนม</span>
     </button>
     <button id="qaPlay" type="button" class="dock-btn">
-      <span class="text-lg leading-none">🎮</span>
+      <i data-lucide="gamepad-2"></i>
       <span>เกม</span>
     </button>
     <button id="qaClean" type="button" class="dock-btn">
-      <span class="text-lg leading-none">🛁</span>
+      <i data-lucide="bath"></i>
       <span>อาบ</span>
     </button>
     <button id="qaLights" type="button" class="dock-btn">
-      <span class="text-lg leading-none">💡</span>
+      <i data-lucide="lightbulb"></i>
       <span>ไฟ</span>
     </button>
     <button id="qaMed" type="button" class="dock-btn">
-      <span class="text-lg leading-none">💊</span>
+      <i data-lucide="pill"></i>
       <span>ยา</span>
     </button>
   </nav>
@@ -542,7 +573,7 @@
         baby: 'ทารก',
         child: 'เด็ก',
         teen: 'วัยรุ่น',
-        adult_star: 'ดาว ★',
+        adult_star: 'ดาว',
         adult_neko: 'แมว',
         adult_dino: 'ไดโน',
         ghost: 'กลับดาว'
@@ -838,6 +869,52 @@
         ]
       };
 
+
+      const MINI_ICONS = {
+        sparkle: [
+          '..#..',
+          '..#..',
+          '#####',
+          '..#..',
+          '..#..'
+        ],
+        heart: [
+          '.#.#.',
+          '#####',
+          '#####',
+          '.###.',
+          '..#..'
+        ],
+        star: [
+          '..#..',
+          '.###.',
+          '#####',
+          '.###.',
+          '#...#'
+        ],
+        drop: [
+          '..#..',
+          '.###.',
+          '#####',
+          '#####',
+          '.###.'
+        ],
+        meal: [
+          '.###.',
+          '#####',
+          '##w##',
+          '#####',
+          '.###.'
+        ],
+        skull: [
+          '.###.',
+          '#w#w#',
+          '#####',
+          '.###.',
+          '.#.#.'
+        ]
+      };
+
       function drawSprite(grid, cx, cy, pixelSize, flipX = false, night = false) {
         const rows = grid.length;
         const cols = grid[0].length;
@@ -865,24 +942,24 @@
           state.eggWarmth = 0;
           state.careGoodActions += 1;
           sfxEvolve();
-          spawnParticle('✨', 6);
-          setToast(`🎉 ${state.name} ฟักออกจากไข่แล้ว!`);
+          spawnParticle('sparkle', 6);
+          setToast(`${state.name} ฟักออกจากไข่แล้ว!`);
           return;
         }
         if (state.stage === 'baby' && state.ageSec >= 75) {
           state.stage = 'child';
           state.weight = Math.max(state.weight, 10);
           sfxEvolve();
-          spawnParticle('✨', 6);
-          setToast(`🌟 ${state.name} โตเป็นวัยเด็กแล้ว!`);
+          spawnParticle('sparkle', 6);
+          setToast(`${state.name} โตเป็นวัยเด็กแล้ว!`);
           return;
         }
         if (state.stage === 'child' && state.ageSec >= 180) {
           state.stage = 'teen';
           state.weight = Math.max(state.weight, 18);
           sfxEvolve();
-          spawnParticle('✨', 6);
-          setToast(`🎊 ${state.name} เข้าสู่วัยรุ่นแล้ว!`);
+          spawnParticle('sparkle', 6);
+          setToast(`${state.name} เข้าสู่วัยรุ่นแล้ว!`);
           return;
         }
         if (state.stage === 'teen' && state.ageSec >= 330) {
@@ -892,8 +969,8 @@
           else state.stage = 'adult_dino';
           state.weight = Math.max(state.weight, 26);
           sfxEvolve();
-          spawnParticle('👑', 5);
-          setToast(`👑 ${state.name} โตเต็มวัยเป็นร่าง${STAGE_LABELS[state.stage]}!`);
+          spawnParticle('star', 5);
+          setToast(`${state.name} โตเต็มวัยเป็นร่าง${STAGE_LABELS[state.stage]}!`);
         }
       }
 
@@ -924,14 +1001,14 @@
           state.poops += 1;
           state.clean = clamp(state.clean - 12);
           sfxAlert();
-          setToast(`💩 ${state.name} อึแล้ว! กดปุ่มอาบน้ำนะ`);
+          setToast(`${state.name} อึแล้ว! กดปุ่มอาบน้ำนะ`);
         }
 
         const poorCondition = state.clean < 15 || state.poops >= 3 || state.hunger < 10;
         if (!state.sick && poorCondition && Math.random() < 0.005 * dt) {
           state.sick = true;
           sfxAlert();
-          setToast(`🤒 ${state.name} ไม่สบาย! รีบกดให้ยาเลย`);
+          setToast(`${state.name} ไม่สบาย! รีบกดให้ยาเลย`);
         }
 
         if (state.sick && state.hunger === 0) {
@@ -945,14 +1022,14 @@
         }
 
         if (state.energy < 15 && state.lightsOn && Math.random() < 0.06) {
-          setToast(`😴 ${state.name} ง่วงแล้ว ปิดไฟให้นอนพักได้นะ`);
+          setToast(`${state.name} ง่วงแล้ว ปิดไฟให้นอนพักได้นะ`);
         }
 
         if (state.health <= 0) {
           state.stage = 'ghost';
           uiMode = 'home';
           sfxSad();
-          setToast(`👻 ${state.name} กลับดาวแล้ว กด ↻ เพื่อเริ่มไข่ใหม่`);
+          setToast(`${state.name} กลับดาวแล้ว กดปุ่มเริ่มใหม่ด้านบน`);
         } else {
           evolveIfReady();
         }
@@ -968,9 +1045,9 @@
 
       // -------------------- Actions --------------------
       function doFeed(kind) {
-        if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
+        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
-        if (!state.lightsOn) { setToast('💡 เปิดไฟก่อนให้อาหารนะ'); sfxAlert(); return; }
+        if (!state.lightsOn) { setToast('เปิดไฟก่อนให้อาหารนะ'); sfxAlert(); return; }
 
         if (kind === 'meal') {
           if (state.hunger >= 98) { setToast(`${state.name} อิ่มมากแล้ว!`); sfxBack(); return; }
@@ -978,19 +1055,19 @@
           state.energy = clamp(state.energy + 6);
           state.weight = Math.min(99, state.weight + 2);
           state.careGoodActions += 1;
-          spawnParticle('🍙', 3);
+          spawnParticle('meal', 3);
           triggerActionAnim('eat', 1200);
           sfxHappy();
-          setToast(`🍙 ป้อนข้าว ${state.name} แล้ว (+30% อิ่ม)`);
+          setToast(`ป้อนข้าว ${state.name} แล้ว (+30% อิ่ม)`);
         } else {
           state.hunger = clamp(state.hunger + 12);
           state.happy = clamp(state.happy + 22);
           state.weight = Math.min(99, state.weight + 3);
           state.careGoodActions += 1;
-          spawnParticle('💖', 4);
+          spawnParticle('heart', 4);
           triggerActionAnim('eat', 1200);
           sfxHappy();
-          setToast(`🍰 ให้ขนม ${state.name} แล้ว (+22% สุข)`);
+          setToast(`ให้ขนม ${state.name} แล้ว (+22% สุข)`);
         }
         uiMode = 'home';
         saveState();
@@ -1002,29 +1079,29 @@
         state.lightsOn = !state.lightsOn;
         uiMode = 'home';
         sfxClick();
-        setToast(state.lightsOn ? `☀️ อรุณสวัสดิ์ ${state.name}!` : `🌙 ราตรีสวัสดิ์ ${state.name} (กำลังชาร์จพลัง)`);
+        setToast(state.lightsOn ? `อรุณสวัสดิ์ ${state.name}!` : `ราตรีสวัสดิ์ ${state.name} (กำลังชาร์จพลัง)`);
         saveState();
         renderUI();
       }
 
       function doClean() {
-        if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
+        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
         state.poops = 0;
         state.clean = 100;
         state.happy = clamp(state.happy + 10);
         state.careGoodActions += 1;
-        spawnParticle('🫧', 5);
+        spawnParticle('drop', 5);
         triggerActionAnim('clean', 1200);
         sfxHappy();
         uiMode = 'home';
-        setToast(`🛁 อาบน้ำให้ ${state.name} สะอาดวิบวับ!`);
+        setToast(`อาบน้ำให้ ${state.name} สะอาดวิบวับ!`);
         saveState();
         renderUI();
       }
 
       function doMedicine() {
-        if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
+        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
         if (!state.sick && state.health >= 95) {
           setToast(`${state.name} แข็งแรงดี ยังไม่ต้องกินยานะ`);
           sfxBack();
@@ -1034,32 +1111,32 @@
         state.health = clamp(state.health + 45);
         state.happy = clamp(state.happy + 5);
         state.careGoodActions += 2;
-        spawnParticle('✨', 4);
+        spawnParticle('sparkle', 4);
         triggerActionAnim('heal', 1200);
         sfxHappy();
         uiMode = 'home';
-        setToast(`💊 ให้ยา ${state.name} แล้ว อาการดีขึ้นมาก!`);
+        setToast(`ให้ยา ${state.name} แล้ว อาการดีขึ้นมาก!`);
         saveState();
         renderUI();
       }
 
       function warmEgg() {
         state.eggWarmth = clamp(state.eggWarmth + 25);
-        spawnParticle('💖', 2);
+        spawnParticle('heart', 2);
         triggerActionAnim('shake', 600);
         sfxConfirm();
         if (state.eggWarmth >= 100) evolveIfReady();
-        else setToast(`🥚 ไข่เริ่มขยับแล้ว! (${state.eggWarmth}%)`);
+        else setToast(`ไข่เริ่มขยับแล้ว! (${state.eggWarmth}%)`);
         saveState();
         renderUI();
       }
 
       // -------------------- Mini-Game --------------------
       function startMiniGame() {
-        if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
+        if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
-        if (!state.lightsOn) { setToast('💡 เปิดไฟก่อนเล่นเกมนะ'); sfxAlert(); return; }
-        if (state.energy < 10) { setToast(`😴 ${state.name} ง่วงเกินไป ปิดไฟนอนก่อนนะ`); sfxAlert(); return; }
+        if (!state.lightsOn) { setToast('เปิดไฟก่อนเล่นเกมนะ'); sfxAlert(); return; }
+        if (state.energy < 10) { setToast(`${state.name} ง่วงเกินไป ปิดไฟนอนก่อนนะ`); sfxAlert(); return; }
         uiMode = 'game';
         gameState = { round: 1, maxRounds: 5, score: 0, phase: 'pick', petDir: null, lastWin: null };
         sfxConfirm();
@@ -1076,7 +1153,7 @@
         petX = petPick === 'left' ? -0.55 : 0.55;
         petDir = petPick === 'left' ? -1 : 1;
 
-        if (win) { gameState.score += 1; sfxHappy(); spawnParticle('⭐', 3); }
+        if (win) { gameState.score += 1; sfxHappy(); spawnParticle('star', 3); }
         else { sfxBack(); }
         renderUI();
 
@@ -1089,7 +1166,7 @@
             state.hunger = clamp(state.hunger - 4);
             state.weight = Math.max(5, state.weight - 1);
             state.careGoodActions += 1;
-            setToast(`🎮 ทายถูก ${gameState.score}/${gameState.maxRounds} (+${rewardHappy}% ความสุข)`);
+            setToast(`ทายถูก ${gameState.score}/${gameState.maxRounds} (+${rewardHappy}% ความสุข)`);
             uiMode = 'home';
             gameState = null;
             petX = 0;
@@ -1122,7 +1199,7 @@
 
         const action = MENU_NAMES[selectedMenu];
         if (action === 'feed') {
-          if (state.stage === 'ghost') { setToast('กดปุ่ม ↻ เพื่อฟักไข่ใบใหม่ก่อนนะ'); return; }
+          if (state.stage === 'ghost') { setToast('กดปุ่มเริ่มใหม่ด้านบนก่อนนะ'); return; }
           uiMode = 'feedMenu'; feedCursor = 0; sfxConfirm(); renderUI();
         } else if (action === 'lights') doToggleLights();
         else if (action === 'play') startMiniGame();
@@ -1181,12 +1258,12 @@
         }
 
         if (uiMode === 'game' && gameState) {
-          const status = gameState.phase === 'pick' ? 'ทายทางกระโดด!' : gameState.lastWin ? 'ถูก! ⭐' : 'ผิดจ้า~';
+          const status = gameState.phase === 'pick' ? 'ทายทางกระโดด!' : gameState.lastWin ? 'ถูก!' : 'ผิดจ้า~';
           lcdOverlay.innerHTML = `
             <div class="mt-auto w-full bg-[#1e2a19]/90 text-[#c8d5b3] rounded-lg px-2 py-1.5 pixel-font text-[10px] flex items-center justify-between gap-2">
               <button type="button" id="ovLeft" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">← A</button>
               <div class="leading-tight text-center">
-                <div>R${gameState.round}/${gameState.maxRounds} • ${gameState.score}★</div>
+                <div>R${gameState.round}/${gameState.maxRounds} • ${gameState.score}pt</div>
                 <div class="text-[9px]">${status}</div>
               </div>
               <button type="button" id="ovRight" class="px-2 py-1 rounded bg-[#c8d5b3] text-[#1e2a19] font-bold">B →</button>
@@ -1240,7 +1317,7 @@
         lcdAlertText.textContent = alerts.join(' ');
 
         speedBtn.textContent = `${state.speed}x`;
-        muteBtn.textContent = state.muted ? '🔇' : '🔊';
+        const wantedIcon = state.muted ? 'volume-x' : 'volume-2'; if (muteBtn.dataset.icon !== wantedIcon) { muteBtn.dataset.icon = wantedIcon; muteBtn.innerHTML = `<i data-lucide="${wantedIcon}"></i>`; if (window.lucide) lucide.createIcons({ nodes: [muteBtn] }); }
 
         if (document.activeElement !== petNameInput) petNameInput.value = state.name;
         stageBadge.textContent = STAGE_LABELS[state.stage] || state.stage;
@@ -1347,8 +1424,7 @@
         }
 
         if (state.sick && state.stage !== 'ghost' && Math.floor(animTime * 2) % 2 === 0) {
-          ctx.font = `bold ${Math.max(14, pixelSize * 2.2)}px sans-serif`;
-          ctx.fillText('💀', cx - pixelSize * 8, cy - pixelSize * 4);
+          drawSprite(MINI_ICONS.skull, cx - pixelSize * 8, cy - pixelSize * 4, Math.max(3, Math.floor(pixelSize * 0.7)), false, night);
         }
 
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -1359,9 +1435,8 @@
           p.y += p.vy * dt;
           ctx.save();
           ctx.globalAlpha = 1 - p.life / p.maxLife;
-          ctx.font = `${Math.max(14, pixelSize * 2.4)}px sans-serif`;
-          ctx.textAlign = 'center';
-          ctx.fillText(p.symbol, p.x * canvasW, p.y * canvasH);
+          const iconGrid = MINI_ICONS[p.symbol] || MINI_ICONS.sparkle;
+          drawSprite(iconGrid, p.x * canvasW, p.y * canvasH, Math.max(3, Math.floor(pixelSize * 0.65)), false, night);
           ctx.restore();
         }
 
@@ -1401,7 +1476,7 @@
       speedBtn.addEventListener('click', () => {
         state.speed = state.speed === 1 ? 5 : state.speed === 5 ? 10 : 1;
         sfxClick();
-        setToast(`⏱ ความเร็วเวลา ${state.speed}x`);
+        setToast(`ความเร็วเวลา ${state.speed}x`);
         saveState();
         renderUI();
       });
@@ -1434,7 +1509,7 @@
         sfxEvolve();
         saveState();
         renderUI();
-        setToast('🥚 ได้รับไข่ใบใหม่แล้ว! แตะไข่เพื่อช่วยฟักตัว');
+        setToast('ได้รับไข่ใบใหม่แล้ว! แตะไข่เพื่อช่วยฟักตัว');
       });
 
       window.addEventListener('keydown', (e) => {
@@ -1452,6 +1527,7 @@
       window.addEventListener('resize', resizeCanvas);
 
       window.addEventListener('load', () => {
+        if (window.lucide) lucide.createIcons();
         resizeCanvas();
         renderUI();
         startSimLoop();
