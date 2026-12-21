@@ -1,6 +1,6 @@
 {
   "name": "tamagotchi-pocket-pet",
-  "version": "7.0.2",
+  "version": "7.1.0",
   "private": true,
   "description": "Apple HIG Optical Liquid Glass Tamagotchi virtual pet app for Android (Capacitor 8 + Vercel OTA)",
   "engines": {

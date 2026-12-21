@@ -800,7 +800,7 @@
     <div class="relative z-10 flex flex-col items-center gap-1.5 text-center">
       <div class="flex items-center gap-2">
         <span class="pixel-font text-[19px] font-bold tracking-wide" style="color: var(--text-main);">POCKET PET</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v7.0.2</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v7.1.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกโปเกมอน</span>
@@ -862,7 +862,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v7.0.2</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v7.1.0</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -891,7 +891,7 @@
           <div class="flex-1 h-[4px] rounded-full overflow-hidden" style="background: var(--body-border);">
             <div id="evoBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: var(--accent);"></div>
           </div>
-          <span id="evoBoostBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold shrink-0" style="background: rgba(110, 240, 124, 0.16); color: #6ef07c;">+35%</span>
+          <span id="evoBoostBadge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold shrink-0" style="background: rgba(110, 240, 124, 0.16); color: #6ef07c;">+25%</span>
           <span id="evoPct" class="text-[11px] font-medium tabular-nums shrink-0" style="color: var(--text-muted);">0%</span>
         </button>
       </div>
@@ -1128,7 +1128,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v7.0.2</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v7.1.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -1146,7 +1146,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v7.0.2</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v7.1.0</span>
       </div>
       <div class="rounded-lg p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -1163,11 +1163,12 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '7.0.2';
+      const APP_VERSION = '7.1.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'ล็อกสัดส่วนตัวเครื่องและจอ Game Boy แบบ 10:9 กึ่งกลางหน้าจอ (max-width 396px) ไม่ยืดสูงเกินบนจอมือถือทรงยาว',
-        'ปรับช่องไฟหลอดพลังทั้ง 5 ค่าให้แยกชัดเจนขึ้นและรองรับจอมือถือความสูงน้อยอัตโนมัติ'
+        'ขยายเวลาวิวัฒนาการให้เล่นได้ยาวนานขึ้น: ไข่ 3 นาที → ร่างสอง +1 ชม. → ร่างสมบูรณ์ +3 ชม. (รวม ~4 ชม.) และ Eevee +3 ชม.',
+        'เพิ่มระบบหยุดโตชั่วคราวเมื่อป่วยหรือหิว/สุขต่ำกว่า 25% และเพิ่มเงื่อนไขความผูกพัน Lv.2+ สำหรับร่างสมบูรณ์',
+        'ปรับโบนัสเติบโตเมื่อดูแลดีเป็น +25% และเก็บเวลาเติบโตออฟไลน์ 40% (สูงสุด 30 นาทีต่อรอบ)'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
@@ -1264,23 +1265,29 @@
       }
 
       function getEvoStep(stage) {
-        if (stage === 'egg') return { prevAt: 0, nextAt: 60, label: 'กำลังฟักไข่...' };
+        if (stage === 'egg') return { prevAt: 0, nextAt: 180, label: 'กำลังฟักไข่...' };
         if (EVO_STAGE1_TO_2[stage]) {
           const next = EVO_STAGE1_TO_2[stage];
-          return { prevAt: 60, nextAt: 960, next, label: `พัฒนาเป็น ${STAGE_LABELS[next]}` };
+          return { prevAt: 180, nextAt: 3780, next, reqBond: 1, label: `พัฒนาเป็น ${STAGE_LABELS[next]}` };
         }
         if (EVO_STAGE2_TO_3[stage]) {
           const next = EVO_STAGE2_TO_3[stage];
-          return { prevAt: 960, nextAt: 2760, next, label: `พัฒนาเป็น ${STAGE_LABELS[next]}` };
+          return { prevAt: 3780, nextAt: 14580, next, reqBond: 2, label: `พัฒนาเป็น ${STAGE_LABELS[next]}` };
         }
         if (stage === 'eevee') {
-          return { prevAt: 60, nextAt: 2460, next: null, isEevee: true, label: 'สุ่มร่างพัฒนาการ Eevee' };
+          return { prevAt: 180, nextAt: 10980, next: null, isEevee: true, reqBond: 2, label: 'สุ่มร่างพัฒนาการ Eevee' };
         }
         return null;
       }
 
+      function isGrowthPaused() {
+        return state.stage !== 'egg' && state.stage !== 'ghost' && (state.sick || state.hunger < 25 || state.happy < 25);
+      }
+
       function isReadyForEvolution() {
-        return !state.sick && state.health >= 50 && state.hunger >= 25 && state.happy >= 25 && state.poops < 3;
+        const step = getEvoStep(state.stage);
+        const reqBond = (step && step.reqBond) || 1;
+        return !state.sick && state.health >= 60 && state.hunger >= 35 && state.happy >= 35 && state.poops < 3 && (state.bondLv || 1) >= reqBond;
       }
 
       const EVO_LINES = [
@@ -1463,7 +1470,7 @@
                 }
               }
               if (!merged.sick && merged.hunger >= 25 && merged.clean >= 25) {
-                merged.ageSec += Math.min(900, Math.floor(elapsedSec * 0.5));
+                merged.ageSec += Math.min(1800, Math.floor(elapsedSec * 0.4));
               }
               if (merged.hunger < 15 || merged.clean < 20 || merged.poops >= 3) {
                 merged.sick = true;
@@ -2285,7 +2292,8 @@
       function tickSimulation() {
         if (state.stage === 'ghost') return;
         const dt = state.speed;
-        state.ageSec += dt * (isTopCareCondition() ? 1.35 : 1.0);
+        const evoMult = isGrowthPaused() ? 0 : (isTopCareCondition() ? 1.25 : 1.0);
+        state.ageSec += dt * evoMult;
 
         if (state.stage === 'egg') {
           evolveIfReady();
@@ -2863,8 +2871,20 @@
         if (!skipOverlay) renderOverlay();
         const boostBadge = document.getElementById('evoBoostBadge');
         if (boostBadge) {
-          const showBoost = Boolean(getEvoStep(state.stage)) && isTopCareCondition();
-          boostBadge.classList.toggle('hidden', !showBoost);
+          const hasEvo = Boolean(getEvoStep(state.stage));
+          if (hasEvo && isGrowthPaused()) {
+            boostBadge.classList.remove('hidden');
+            boostBadge.textContent = 'หยุดโต';
+            boostBadge.style.background = 'rgba(255, 93, 143, 0.20)';
+            boostBadge.style.color = '#ff80a6';
+          } else if (hasEvo && isTopCareCondition()) {
+            boostBadge.classList.remove('hidden');
+            boostBadge.textContent = '+25%';
+            boostBadge.style.background = 'rgba(110, 240, 124, 0.16)';
+            boostBadge.style.color = '#6ef07c';
+          } else {
+            boostBadge.classList.add('hidden');
+          }
         }
         const alm = document.getElementById('alertLogModal');
         if (alm && !alm.classList.contains('hidden') && typeof renderAlertCenter === 'function') {
@@ -3449,12 +3469,17 @@
             listEl.innerHTML = `<div class="flex items-center justify-between px-3 py-2 rounded-xl border text-[11px]" style="background: var(--item-bg); border-color: var(--body-border);"><span>รอฟักไข่ หรือแตะไข่ให้ครบ 100%</span><span class="font-bold tabular-nums">${formatDurationThai(rem)}</span></div>`;
           } else {
             const rem = Math.max(0, Math.ceil(step.nextAt - state.ageSec));
+            const reqBond = step.reqBond || 1;
+            const paused = isGrowthPaused();
             const checks = [
-              { ok: rem === 0, label: rem === 0 ? 'ครบเวลาพัฒนาการแล้ว' : `รอเวลาเติบโตอีก ${formatDurationThai(rem)}` },
-              { ok: !state.sick && state.health >= 50, label: 'สุขภาพ >= 50% และไม่ป่วย' },
-              { ok: state.hunger >= 25 && state.happy >= 25, label: 'ความหิวและสุข >= 25%' },
+              { ok: rem === 0, label: rem === 0 ? 'ครบเวลาพัฒนาการแล้ว' : (paused ? `เวลาหยุดเดิน! รออีก ${formatDurationThai(rem)}` : `รอเวลาเติบโตอีก ${formatDurationThai(rem)}`) },
+              { ok: !state.sick && state.health >= 60, label: 'สุขภาพ >= 60% และไม่ป่วย' },
+              { ok: state.hunger >= 35 && state.happy >= 35, label: 'ความหิวและสุข >= 35%' },
               { ok: state.poops < 3, label: 'อึสะสมน้อยกว่า 3 กอง' }
             ];
+            if (reqBond > 1) {
+              checks.push({ ok: (state.bondLv || 1) >= reqBond, label: `ระดับความผูกพัน Lv.${reqBond}+ (ปัจจุบัน Lv.${state.bondLv || 1})` });
+            }
             listEl.innerHTML = checks.map((c) => `
               <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-[11px]" style="background: var(--item-bg); border-color: var(--body-border);">
                 <span>${escapeHtml(c.label)}</span>
