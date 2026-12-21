@@ -3,7 +3,7 @@
   "short_name": "Tamagotchi",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7f3ed",
-  "theme_color": "#f4b6c2",
+  "background_color": "#f2f2f4",
+  "theme_color": "#f2f2f4",
   "orientation": "portrait"
 }
