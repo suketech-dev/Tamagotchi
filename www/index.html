@@ -141,16 +141,17 @@
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(0, 0, 0, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.025) 1px, transparent 1px);
-      background-size: 8px 8px;
+        linear-gradient(to right, rgba(0, 0, 0, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.022) 1px, transparent 1px);
+      background-size: 4px 4px;
     }
 
     .lights-off .lcd-grid,
     body[data-theme="graphite"] .lcd-grid {
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 4px 4px;
     }
 
     .lcd-sheen, .speaker-grille { display: none; }
@@ -267,7 +268,9 @@
       display: block;
       width: 100%;
       height: 100%;
+      image-rendering: -moz-crisp-edges;
       image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
 
     @media (max-height: 600px) {
@@ -289,7 +292,7 @@
         maxlength="14"
         value="Mochi"
         aria-label="ชื่อสัตว์เลี้ยง"
-        class="w-20 sm:w-24 text-xs font-bold bg-transparent focus:outline-none truncate"
+        class="w-16 sm:w-24 min-w-[52px] text-xs font-bold bg-transparent focus:outline-none truncate"
         style="color: var(--text-main);"
       />
       <button
@@ -348,7 +351,7 @@
           </div>
 
           <!-- LCD Bottom Footer -->
-          <div id="lcdFooter" class="relative z-10 flex items-center justify-between px-2.5 py-1 border-t border-[rgba(30,42,25,0.14)] text-[9px] pixel-font">
+          <div id="lcdFooter" class="relative z-10 flex items-center justify-between px-2.5 py-1 text-[9px] pixel-font" style="border-top: 0.5px solid var(--sep);">
             <span id="lcdStageText">EGG</span>
             <span id="lcdAlertText"></span>
           </div>
@@ -463,8 +466,8 @@
       <h2 id="resetModalTitle" class="text-base font-bold mb-1.5">เริ่มเลี้ยงไข่ใบใหม่?</h2>
       <p class="text-xs mb-4" style="color: var(--text-muted);">ข้อมูลและอายุของสัตว์เลี้ยงตัวปัจจุบันจะถูกรีเซ็ตเป็นไข่ใบใหม่</p>
       <div class="flex justify-end gap-2">
-        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-black/10 hover:bg-black/15 transition">ยกเลิก</button>
-        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white transition" style="background: var(--accent);">ยืนยันเริ่มใหม่</button>
+        <button id="cancelResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);">ยกเลิก</button>
+        <button id="confirmResetBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">ยืนยันเริ่มใหม่</button>
       </div>
     </div>
   </div>
@@ -483,7 +486,7 @@
             <i data-lucide="coins" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
             <span id="shopCoinText" class="tabular-nums">30</span>
           </span>
-          <button id="closeShopBtn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center bg-black/10 hover:bg-black/15 transition" aria-label="ปิดร้านค้า">
+          <button id="closeShopBtn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดร้านค้า">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -502,7 +505,7 @@
           <i data-lucide="sparkles" class="w-4 h-4" style="color: var(--accent);"></i>
           <h2 id="charModalTitle" class="text-sm font-bold">เลือกตัวละครคลาสสิก</h2>
         </div>
-        <button id="closeCharBtn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center bg-black/10 hover:bg-black/15 transition" aria-label="ปิดหน้าเลือกตัวละคร">
+        <button id="closeCharBtn" type="button" class="w-7 h-7 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดหน้าเลือกตัวละคร">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -522,13 +525,17 @@
         child: 'Marutchi',
         teen: 'Tamatchi',
         adult_star: 'Mametchi',
-        adult_neko: 'Mimitchi',
         adult_dino: 'Kuchipatchi',
-        pochitchi: 'Pochitchi',
+        ginjirotchi: 'Ginjirotchi',
         maskutchi: 'Maskutchi',
         tarakotchi: 'Tarakotchi',
         nyorotchi: 'Nyorotchi',
+        adult_neko: 'Mimitchi',
+        pochitchi: 'Pochitchi',
+        zuccitchi: 'Zuccitchi',
+        hashizoutchi: 'Hashizoutchi',
         kusatchi: 'Kusatchi',
+        kabutotchi: 'Kabutotchi',
         ghost: 'กลับดาว'
       };
       const STAGE_THRESHOLDS = [
@@ -748,185 +755,300 @@
       // -------------------- Sprites --------------------
       const SPRITES = {
         egg: [
-          '.....####.....',
-          '...##wwww##...',
-          '..#wwwwwwww#..',
-          '.#www##wwwww#.',
-          '.#www##wwww##.',
-          '#wwwwwwwwww##.',
-          '#w##wwwwwwwww#',
-          '#w##www#wwwww#',
-          '.#wwww##wwww#.',
-          '.#wwwwwwwwww#.',
-          '..##wwwwww##..',
-          '....######....'
+          '.....kkkkkk.....',
+          '...kkWWWWWWkk...',
+          '..kWWWWWWWWWWk..',
+          '.kWWWkBBBBWWWWk.',
+          '.kWWWkBBBBWWWkk.',
+          'kWWWWWWkkWWWWWWk',
+          'kWkBBWWWWWWkBBWk',
+          'kWkBBWWWWWWkBBWk',
+          '.kWWWWWWkkWWWWk.',
+          '.kWWWWWWWWWWWWk.',
+          '..kkWWWWWWWWkk..',
+          '....kkkkkkkk....'
         ],
         egg_crack: [
-          '.....####.....',
-          '...##wwww##...',
-          '..#wwwwwwww#..',
-          '.#wwww#w#www#.',
-          '.#www#w#w#ww#.',
-          '#ww#w#www#www#',
-          '#w#w####w#w#w#',
-          '#wwwwwwwwwwww#',
-          '.#wwwwwwwwww#.',
-          '.#wwwwwwwwww#.',
-          '..##wwwwww##..',
-          '....######....'
+          '.....kkkkkk.....',
+          '...kkWWWWWWkk...',
+          '..kWWWWWWWWWWk..',
+          '.kWWWWkWkWWWWWk.',
+          '.kWWWkWkWkWWWWk.',
+          'kWWkWkWWWkWWkWWk',
+          'kWkWkkkkkWkWkWWk',
+          'kWWWWWWWWWWWWWWk',
+          '.kWWWWWWWWWWWWk.',
+          '.kWWWWWWWWWWWWk.',
+          '..kkWWWWWWWWkk..',
+          '....kkkkkkkk....'
         ],
         baby: [
-          '....######....',
-          '..##wwwwww##..',
-          '.#wwwwwwwwww#.',
-          '#www#wwww#www#',
-          '#www#wwww#www#',
-          '#wwww####wwww#',
-          '#wwwwwwwwwwww#',
-          '.#wwwwwwwwww#.',
-          '..##wwwwww##..',
-          '....######....'
+          '....kkkkkkkk....',
+          '..kkWWWWWWWWkk..',
+          '.kWWWWWWWWWWWWk.',
+          'kWWWkWWWWWWkWWWk',
+          'kWWWkWWWWWWkWWWk',
+          'kWMMWWkkkkWWMMWk',
+          'kWWWWWWWWWWWWWWk',
+          '.kWWWWWWWWWWWWk.',
+          '..kkWWWWWWWWkk..',
+          '....kkkkkkkk....'
         ],
         child: [
-          '..##......##..',
-          '.####....####.',
-          '.####.##.####.',
-          '#wwwwwwwwwwww#',
-          '#ww#wwwwww#ww#',
-          '#wwww####wwww#',
-          '.#wwwwwwwwww#.',
-          '..##w####w##..',
-          '..#ww#..#ww#..',
-          '..###....###..'
+          '...kkk....kkk...',
+          '..kBBBk..kBBBk..',
+          '.kBBBBkkkkBBBBk.',
+          'kBBBBBBBBBBBBBBk',
+          'kBBkkBBBBBBkkBBk',
+          'kBBkkBBBBBBkkBBk',
+          'kBMMBBkkkkBBMMBk',
+          '.kBBBBBBBBBBBBk.',
+          '..kBBBBBBBBBBk..',
+          '..kBBk....kBBk..',
+          '..kkkk....kkkk..'
         ],
         teen: [
-          '...########...',
-          '..#wwwwwwww#..',
-          '.#w#wwwwww#w#.',
-          '#ww#wwwwww#ww#',
-          '#wwww####wwww#',
-          '#ww#wwwwww#ww#',
-          '.#w#wwwwww#w#.',
-          '..#ww####ww#..',
-          '..#ww#..#ww#..',
-          '..###....###..'
+          '...kkkkkkkkkk...',
+          '..kYYYYYYYYYYk..',
+          '.kYYYYYYYYYYYYk.',
+          'kYYYkkYYYYkkYYYk',
+          'kYYYkkYYYYkkYYYk',
+          'kYYMYYYkkYYYMYYk',
+          'kYYYYYYYYYYYYYYk',
+          '.kYYYYYYYYYYYYk.',
+          '..kYYkYYYYkYYk..',
+          '..kYYk....kYYk..',
+          '..kkkk....kkkk..'
         ],
-        // Mametchi-inspired: iconic tall dark ears + smiling round face
+        // 1. Mametchi
         adult_star: [
-          '.####....####.',
-          '######..######',
-          '######..######',
-          '######..######',
-          '.#wwwwwwwwww#.',
-          '#ww#wwwwww#ww#',
-          '#wwww#ww#wwww#',
-          '#wwwww##wwwww#',
-          '.#wwwwwwwwww#.',
-          '..###wwww###..',
-          '...#wwwwww#...',
-          '...#ww##ww#...',
-          '...##....##...'
+          '..kkkkk....kkkkk..',
+          '.kNNNNNk..kNNNNNk.',
+          '.kNNNNNk..kNNNNNk.',
+          '.kNNNNNk..kNNNNNk.',
+          '.kNNNNNk..kNNNNNk.',
+          '.kNNNNNkkkkNNNNNk.',
+          '.kNNNNNNNNNNNNNNk.',
+          'kNYYYYYYYYYYYYYYNk',
+          'kYYYYYYYYYYYYYYYYk',
+          'kYYkkYYYYYYYYkkYYk',
+          'kYYkkYYYYYYYYkkYYk',
+          'kYYYYYYkYYkYYYYYYk',
+          'kYYYYYYYkkYYYYYYYk',
+          '.kYYYYYYYYYYYYYYk.',
+          '..kkkkkYYYYkkkkk..',
+          '....kYYYYYYYYk....',
+          '....kYYkYYkYYk....',
+          '....kkk.kk.kkk....'
         ],
-        // Mimitchi-inspired: tall rounded dark bunny cap + cute :3 mouth
-        adult_neko: [
-          '..###....###..',
-          '.#####..#####.',
-          '.#####..#####.',
-          '.######.#####.',
-          '#wwwwwwwwwwww#',
-          '#w#wwwwwwww#w#',
-          '#wwww#w#w#www#',
-          '#wwwwww#wwwww#',
-          '#w#wwwwwwww#w#',
-          '.#wwwwwwwwww#.',
-          '..##w####w##..',
-          '...##....##...'
-        ],
-        // Kuchipatchi-inspired: chubby standing critter with duck bill
+        // 2. Kuchipatchi
         adult_dino: [
-          '...#######....',
-          '..#wwwwwww#...',
-          '.#wwww#wwww#..',
-          '.#wwwwwwwww###',
-          '.#wwwwwwwwww#.',
-          '.#wwwwwwwww###',
-          '.#w#wwwwwww#..',
-          '.#w#wwwwwww#..',
-          '.#wwwwwwwww#..',
-          '..#wwwwwww#...',
-          '..##w###w##...',
-          '..##.....##...'
+          '...kkkkkkkkk......',
+          '..kGGGGGGGGGk.....',
+          '.kGGGGGGGGGGGk....',
+          '.kGGGGGGkkGGGk....',
+          '.kGGGGGGkkGGGkkkk.',
+          '.kGGGGGGGGGGGGGGGk',
+          '.kGGGGGGGGGGGkkkkk',
+          '.kGGGGGGGGGGGGGGGk',
+          '.kGGGGGGGGGGGkkkk.',
+          '.kGGkGGGGGGGGk....',
+          '.kGGkGGGGGGGGk....',
+          '.kGGkGGGGGGGGk....',
+          '.kGGGGGGGGGGGk....',
+          '..kGGGGGGGGGGk....',
+          '..kGGGGGGGGGGk....',
+          '..kGGGk..kGGGk....',
+          '..kkkkk..kkkkk....'
         ],
-        // Pochitchi-inspired: happy floppy-ear puppy
-        pochitchi: [
-          '...######.....',
-          '..#wwwwww#....',
-          '.#w#www#ww####',
-          '#ww#wwwwwwwww#',
-          '#wwwwwwww###w#',
-          '#wwwwwww#www#.',
-          '.##wwww####...',
-          '..#w#www#.....',
-          '.#wwwwwww#....',
-          '..#ww#.#ww#...',
-          '..###...###...'
+        // 3. Ginjirotchi
+        ginjirotchi: [
+          '.....kkkkkkk......',
+          '...kkNNNNNNNkk....',
+          '..kNNNNNNNNNNNk...',
+          '.kNNBBBBBBBBNNNk..',
+          '.kBBBBBBBBBBBBBk..',
+          '.kBBBBkkBBBBBBBBk.',
+          '.kBBBBkkBBBBkkkkk.',
+          'kkBBBBBBBBBBBBBBBk',
+          'kBBBBBBBBBBBBkkkk.',
+          'kBBBBBBBBBBBBBBk..',
+          '.kBBBBBBBBBBBBk...',
+          '..kBBBBBBBBBBk....',
+          '..kBBBBBBBBBBk....',
+          '..kBBBBkkBBBBk....',
+          '..kkkkk..kkkkk....'
         ],
-        // Maskutchi-inspired: dark eye mask + little stubby legs
+        // 4. Maskutchi
         maskutchi: [
-          '.####....####.',
-          '#w##w####w##w#',
-          '.#wwwwwwwwww#.',
-          '#w##########w#',
-          '#w##w#ww#w##w#',
-          '#w##########w#',
-          '#wwwwwwwwwwww#',
-          '.#wwwwwwwwww#.',
-          '..##wwwwww##..',
-          '..#........#..',
-          '.###......###.'
+          '.kkkkk......kkkkk.',
+          'kPPPPPk....kPPPPPk',
+          'kPWPPPk.kk.kPPPWk.',
+          '.kkkkkPPPPPPkkkk..',
+          '.kPPPPPPPPPPPPPPk.',
+          'kPPkkkPPPPPPkkkPPk',
+          'kPkWWWkPPPPkWWWkPk',
+          'kPkWkWkPPPPkWkWkPk',
+          'kPkWWWkPPPPkWWWkPk',
+          'kPPkkkPPPPPPkkkPPk',
+          'kPWWWWWWWWWWWWWWPk',
+          'kWWWWWWWWWWWWWWWWk',
+          '.kWWWWWWWWWWWWWWk.',
+          '..kkkkWWWWWWkkkk..',
+          '...kWkk....kkWk...',
+          '..kkkk......kkkk..'
         ],
-        // Tarakotchi-inspired: iconic big plump lips + hair tuft
+        // 5. Tarakotchi
         tarakotchi: [
-          '.....#.##.....',
-          '...########...',
-          '..#wwwwwwww#..',
-          '.#ww#wwww#ww#.',
-          '.#www####www#.',
-          '.#ww#wwww#ww#.',
-          '.#www####www#.',
-          '#wwwwwwwwwwww#',
-          '.#wwwwwwwwww#.',
-          '..##w####w##..',
-          '..#........#..',
-          '.##........##.'
+          '......k.kk.k......',
+          '.....kkk..kkk.....',
+          '....kkkkkkkkkk....',
+          '...kCCCCCCCCCCk...',
+          '..kCCCCCCCCCCCCk..',
+          '.kCCCkkCCCCkkCCCk.',
+          '.kCCCkkCCCCkkCCCk.',
+          '.kCCkkkkkkkkkkCCk.',
+          '.kCkLLLLLLLLLLkCk.',
+          '.kCCkkkkkkkkkkCCk.',
+          '.kCkLLLLLLLLLLkCk.',
+          '.kCCkkkkkkkkkkCCk.',
+          'kCCCCCCCCCCCCCCCCk',
+          '.kCCCCCCCCCCCCCCk.',
+          '..kkkkkCCCCkkkkk..',
+          '...kCk......kCk...',
+          '..kkkk......kkkk..'
         ],
-        // Nyorotchi-inspired: floating round head with curvy tail
+        // 6. Nyorotchi
         nyorotchi: [
-          '..######......',
-          '.#wwwwww###...',
-          '#ww#wwwwwww#..',
-          '#wwwwwww####..',
-          '#wwwwwwwwww#..',
-          '.#wwwwww####..',
-          '..##wwww##....',
-          '....#.........',
-          '.....#........',
-          '....#.........',
-          '.....###......'
+          '...kkkkkkkkk......',
+          '..kbbbbbbbbbk.....',
+          '.kbbbbbbbbbbbkk...',
+          'kbbbbkbbbbbbbbbkk.',
+          'kbbbbkbbbbbbbbbbbk',
+          'kbbbbbbbbbbbkkkkk.',
+          'kbbbbbbbbbbbbk....',
+          '.kbbbbbbbbbbkkkkk.',
+          '..kbbbbbbbbbbbbbk.',
+          '...kkbbbbbbbbkkk..',
+          '.....kkkkkkkk.....',
+          '......k...........',
+          '.......k..........',
+          '......k...........',
+          '.....k.k..........',
+          '....k...k.........'
         ],
-        // Kusatchi-inspired: potted flower bird
+        // 7. Mimitchi
+        adult_neko: [
+          '..kkkkk....kkkkk..',
+          '.kNNNNNk..kNNNNNk.',
+          '.kNNNNNk..kNNNNNk.',
+          '.kNNNNNk..kNNNNNk.',
+          '.kNNNNNk..kNNNNNk.',
+          '.kNNNNNNkkNNNNNNk.',
+          'kNNNNNNNNNNNNNNNNk',
+          'kWWWWWWWWWWWWWWWWk',
+          'kWWWWWWWWWWWWWWWWk',
+          'kWWkkWWWWWWWWkkWWk',
+          'kWWWWWWWWWWWWWWWWk',
+          'kWWWWWWkWWkWWWWWWk',
+          'kWWWWWkWkkWkWWWWWk',
+          'kWWWWWWWWWWWWWWWWk',
+          '.kWWWWWWWWWWWWWWk.',
+          '..kkkWWWWWWWWkkk..',
+          '..kWWk......kWWk..',
+          '..kkkk......kkkk..'
+        ],
+        // 8. Pochitchi
+        pochitchi: [
+          '.....kkkkkkkk.....',
+          '...kkyyyyyyyykk...',
+          '..kyyyyyyyyyyyyk..',
+          '..kyyykyyyyykyyk..',
+          '..kyyyyyyyyyyyyk..',
+          '.kkyyyyyyyyyyyykk.',
+          '.kyyyyykkkkkyyyyk.',
+          '.kkyyyyWWWWyyyykk.',
+          '..kyyyyykkkyyyyk..',
+          '.kkyyyyyyyyyyyyk..',
+          'kykyyyyyyyyyyyyk..',
+          '.kkyyyyyyyyyyyk...',
+          '...kyyyk..kyyyk...',
+          '...kkkkk..kkkkk...'
+        ],
+        // 9. Zuccitchi
+        zuccitchi: [
+          '.kkkk........kkkk.',
+          'kSSSSk.kkkk.kSSSSk',
+          '.kSSSSkSSSSkSSSSk.',
+          '..kSSSSSSSSSSSSk..',
+          '.kSSSSSSSSSSSSSSk.',
+          'kSSkkkSSSSSSkkkSSk',
+          'kSkWWWkSSSSkWWWkSk',
+          'kSkWkWkSSSSkWkWkSk',
+          'kSkWWWkSSSSkWWWkSk',
+          'kSSkkkSSSSSSkkkSSk',
+          'kSSSSYYYYYYYYSSSSk',
+          '.kYYYYYYYYYYYYYYk.',
+          '..kkkkYYYYYYkkkk..',
+          '..k.k..k..k..k.k..',
+          '..k.k..k..k..k.k..'
+        ],
+        // 10. Hashizoutchi
+        hashizoutchi: [
+          '......kkkkkkk.....',
+          '.....kMMMMMMMk....',
+          '....kMMMMMMMMMk...',
+          '...kMMMMMMMMMMMk..',
+          '.kkkMMMMMMMMMMMk..',
+          'kyyykMMMkMMMMMMk..',
+          'kyyykMMMkMMMMMMk..',
+          '.kkkMMMMMMMMMMMk..',
+          '..kMMMMMMMMMMMMk..',
+          '...kMMMkMMMMMMMk..',
+          '...kMMMkMMMMMMMk..',
+          '...kMMMMMMMMMMkkk.',
+          '....kMMMMMMMMMMMk.',
+          '....kMMMMMMMMkkk..',
+          '....kyyk..kyyk....',
+          '...kkkkk..kkkkk...'
+        ],
+        // 11. Kusatchi
         kusatchi: [
-          '....######....',
-          '...#wwwwww###.',
-          '...#w#wwwwww#.',
-          '...#wwwwww###.',
-          '....##ww##....',
-          '......##......',
-          '..##..##..##..',
-          '...########...',
-          '....#wwww#....',
-          '....#wwww#....',
-          '....######....'
+          '.....kkkkkkkk.....',
+          '....kBBBBBBBBk....',
+          '...kBBBBBBBBBBkk..',
+          '...kBBkBBBBBBBBBk.',
+          '...kBBkBBBBBBBBkk.',
+          '...kBBBBBBBBkkkk..',
+          '...kBBBBBBBBBBBBk.',
+          '....kBBBBBBBBBBk..',
+          '.....kkkBBkkkkk...',
+          '........gg........',
+          '..kkk...gg...kkk..',
+          '.kyyyk..gg..kyyyk.',
+          '..kkkkyyggyykkkk..',
+          '....kkkkkkkkkk....',
+          '....krrrrrrrrk....',
+          '.....kWWWWWWrk....',
+          '.....kWWWWWWrk....',
+          '.....kkkkkkkkk....'
+        ],
+        // 12. Kabutotchi (red classic)
+        kabutotchi: [
+          '....kkkk.kkkk.....',
+          '...kNNNNkNNNNk....',
+          '...kNNNNNNNNNk....',
+          '..kNRRRRRRRRRNk...',
+          '.kRRRRRRRRRRRRRk..',
+          '.kRRRRRRkRRRRRRk..',
+          '.kRRkRRRkRRRRRkkk.',
+          'kRRRkRRRRRRRRRRRRk',
+          'kRRRRRRRRRRRRkkkkk',
+          'kRRRRRRRRRRRRRRRRk',
+          '.kRRRRRRRRRRRkkkk.',
+          '..kRRRRRRRRRRk....',
+          '...k.k.kk.k.k.....',
+          '...k.k.kk.k.k.....'
         ],
         ghost: [
           '....######....',
@@ -995,10 +1117,10 @@
           '.#.#.'
         ],
         crown: [
-          '#.#.#',
-          '#####',
-          '#w#w#',
-          '#####'
+          'k.k.k',
+          'yyyyy',
+          'yRyRy',
+          'kkkkk'
         ],
         shades: [
           '######',
@@ -1007,22 +1129,50 @@
         ]
       };
 
+      const PIXEL_PALETTE = {
+        k: '#133866',
+        N: '#123462',
+        W: '#fcfcfc',
+        Y: '#fff496',
+        y: '#ffe126',
+        G: '#a3c616',
+        g: '#66b23a',
+        B: '#18a0e8',
+        b: '#66caf5',
+        P: '#8a6eb5',
+        C: '#f7c59f',
+        L: '#f2948a',
+        M: '#ed5c99',
+        R: '#eb2424',
+        S: '#7889b0',
+        r: '#cf7e59'
+      };
+
+      function getPixelColor(ch, night, isDark) {
+        if (ch === '#') return night ? '#e2e2e0' : (isDark ? '#ededeb' : '#171717');
+        if (ch === 'w') return night ? '#252526' : (isDark ? '#2f2f32' : '#f8f8f6');
+        if (PIXEL_PALETTE[ch]) {
+          if (ch === 'k' && (night || isDark)) return '#0b1e38';
+          return PIXEL_PALETTE[ch];
+        }
+        return night ? '#8e8e93' : (isDark ? '#9a9a9e' : '#6e6e73');
+      }
+
       function drawSprite(grid, cx, cy, pixelSize, flipX = false, night = false) {
         const rows = grid.length;
         const cols = grid[0].length;
         const startX = Math.round(cx - (cols * pixelSize) / 2);
         const startY = Math.round(cy - (rows * pixelSize) / 2);
         const isGraphite = document.body.dataset.theme === 'graphite';
-        const ink = night ? '#e2e2e0' : (isGraphite ? '#ededeb' : '#171717');
-        const fill = night ? '#252526' : (isGraphite ? '#2f2f32' : '#f8f8f6');
-        const blush = night ? '#8e8e93' : (isGraphite ? '#9a9a9e' : '#6e6e73');
 
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
             const ch = grid[r][flipX ? cols - 1 - c : c];
             if (ch === '.') continue;
-            ctx.fillStyle = ch === '#' ? ink : ch === 'w' ? fill : blush;
-            ctx.fillRect(startX + c * pixelSize, startY + r * pixelSize, pixelSize, pixelSize);
+            const x = startX + c * pixelSize;
+            const y = startY + r * pixelSize;
+            ctx.fillStyle = getPixelColor(ch, night, isGraphite);
+            ctx.fillRect(x, y, pixelSize, pixelSize);
           }
         }
       }
@@ -1344,12 +1494,12 @@
 
         if (uiMode === 'feedMenu') {
           lcdOverlay.innerHTML = `
-            <div class="bg-[#f2f2f0]/95 border-2 border-[#171717] rounded-xl px-4 py-2.5 text-[#171717] pixel-font shadow-sm w-[78%]">
-              <div class="text-[11px] font-bold mb-1.5 border-b border-[#171717]/30 pb-1">เลือกอาหาร</div>
-              <button type="button" id="ovMeal" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between ${feedCursor === 0 ? 'bg-[#171717] text-[#f2f2f0]' : ''}">
+            <div class="rounded-xl px-4 py-2.5 pixel-font shadow-sm w-[78%] border" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+              <div class="text-[11px] font-bold mb-1.5 pb-1" style="border-bottom: 0.5px solid var(--sep);">เลือกอาหาร</div>
+              <button type="button" id="ovMeal" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between" style="${feedCursor === 0 ? 'background: var(--accent); color: var(--accent-ink);' : 'color: var(--text-main);'}">
                 <span>${feedCursor === 0 ? '▸' : ' '} ข้าว</span><span>+30</span>
               </button>
-              <button type="button" id="ovSnack" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between mt-1 ${feedCursor === 1 ? 'bg-[#171717] text-[#f2f2f0]' : ''}">
+              <button type="button" id="ovSnack" class="w-full text-left px-2 py-1 rounded text-xs flex justify-between mt-1" style="${feedCursor === 1 ? 'background: var(--accent); color: var(--accent-ink);' : 'color: var(--text-main);'}">
                 <span>${feedCursor === 1 ? '▸' : ' '} ขนม</span><span>+สุข</span>
               </button>
             </div>
@@ -1379,8 +1529,8 @@
         if (uiMode === 'stats') {
           const ageMin = Math.floor(state.ageSec / 60);
           lcdOverlay.innerHTML = `
-            <div class="bg-[#f2f2f0]/95 border-2 border-[#171717] rounded-xl px-4 py-2.5 text-[#171717] pixel-font shadow-sm w-[82%] text-left text-[11px] space-y-1">
-              <div class="font-bold border-b border-[#171717]/30 pb-1 flex justify-between">
+            <div class="rounded-xl px-4 py-2.5 pixel-font shadow-sm w-[82%] text-left text-[11px] space-y-1 border" style="background: var(--body-top); border-color: var(--body-border); color: var(--text-main);">
+              <div class="font-bold pb-1 flex justify-between" style="border-bottom: 0.5px solid var(--sep);">
                 <span>${escapeHtml(state.name)}</span><span>${ageMin}Y</span>
               </div>
               <div class="flex justify-between"><span>HUNGER</span><span>${Math.round(state.hunger)}%</span></div>
@@ -1412,9 +1562,10 @@
         }
         const lightsBtn = document.getElementById('qaLights');
         if (lightsBtn) lightsBtn.classList.toggle('is-night', !state.lightsOn);
-        document.querySelectorAll('.lcd-icon-btn').forEach((btn) => {
-          btn.classList.toggle('active', Number(btn.dataset.menu) === selectedMenu);
-        });
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', state.theme === 'graphite' ? '#000000' : state.theme === 'sage' ? '#e6e5e2' : '#f2f2f4');
+        }
 
         const lcdFooter = document.getElementById('lcdFooter');
         if (lcdFooter) lcdFooter.style.color = state.lightsOn ? 'var(--lcd-ink)' : 'var(--lcd-ink-night)';
@@ -1473,12 +1624,13 @@
       // -------------------- Canvas --------------------
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvasW = Math.max(120, Math.round(rect.width));
-        canvasH = Math.max(90, Math.round(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        canvasW = Math.max(180, Math.round(rect.width));
+        canvasH = Math.max(135, Math.round(rect.height));
         canvas.width = Math.round(canvasW * dpr);
         canvas.height = Math.round(canvasH * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = false;
       }
 
       function renderCanvas(now) {
@@ -1487,13 +1639,11 @@
         ctx.clearRect(0, 0, canvasW, canvasH);
         const night = !state.lightsOn;
 
-        const groundY = canvasH * 0.82;
-        const pxEnv = Math.max(3, Math.floor(Math.min(canvasW, canvasH) / 48));
+        const groundY = Math.round(canvasH * 0.82);
 
         // Crisp minimal ground line
-        
         ctx.fillStyle = (night || document.body.dataset.theme === 'graphite') ? 'rgba(255, 255, 255, 0.22)' : 'rgba(0, 0, 0, 0.2)';
-        ctx.fillRect(14, groundY, canvasW - 28, 3);
+        ctx.fillRect(14, groundY, canvasW - 28, 2);
         
 
         if (uiMode === 'home' && state.lightsOn && state.stage !== 'egg' && state.stage !== 'ghost') {
@@ -1504,7 +1654,14 @@
           petX *= 0.92;
         }
 
-        const pixelSize = Math.max(5, Math.min(9, Math.floor(Math.min(canvasW, canvasH) / 26)));
+        let activeKey = state.stage;
+        if (state.stage === 'egg' && (state.eggWarmth >= 50 || state.ageSec >= 10)) {
+          activeKey = 'egg_crack';
+        }
+        const sprite = SPRITES[activeKey] || SPRITES.baby;
+        const sRows = sprite.length;
+        const sCols = sprite[0].length;
+        const pixelSize = Math.max(4, Math.min(8, Math.floor(Math.min((canvasW * 0.56) / sCols, (canvasH * 0.68) / sRows))));
         let cx = canvasW / 2 + petX * (canvasW * 0.34);
         let bounce = 0;
 
@@ -1521,7 +1678,8 @@
 
         if (actionAnim && now > actionAnim.until) actionAnim = null;
 
-        const cy = groundY - pixelSize * 6 - bounce;
+        cx = Math.round(cx);
+        const cy = Math.round(groundY - (sRows * pixelSize) / 2 - bounce);
 
         for (let i = 0; i < state.poops; i++) {
           drawSprite(SPRITES.poop, canvasW - 32 - i * 30, groundY - pixelSize * 3, Math.max(4, pixelSize - 2), false, night);
@@ -1538,25 +1696,11 @@
           ctx.fillRect(Math.round(cx - sw / 2), Math.round(groundY + 2), sw, sh);
         }
 
-        // Choose sprite (egg crack when warmth >= 50 or near hatch)
-        let activeKey = state.stage;
-        if (state.stage === 'egg' && (state.eggWarmth >= 50 || state.ageSec >= 10)) {
-          activeKey = 'egg_crack';
-        }
-        const sprite = SPRITES[activeKey] || SPRITES.baby;
         const flipSprite = petDir < 0 && state.stage !== 'egg' && state.stage !== 'egg_crack';
+        ctx.save();
+        if (night && state.stage !== 'ghost') ctx.globalAlpha = 0.85;
         drawSprite(sprite, cx, cy, pixelSize, flipSprite, night);
-
-        // Natural eye blink / sleeping closed-eyes overlay
-        const isBlink = state.stage !== 'egg' && state.stage !== 'ghost' && (night || (animTime % 4.6 > 4.42));
-        if (isBlink) {
-          const isGraphite = document.body.dataset.theme === 'graphite';
-          ctx.fillStyle = night ? '#252526' : (isGraphite ? '#2f2f32' : '#f8f8f6');
-          ctx.fillRect(Math.round(cx - pixelSize * 3.5), Math.round(cy - pixelSize * 1.4), pixelSize * 7, pixelSize * 2);
-          ctx.fillStyle = night ? '#e2e2e0' : (isGraphite ? '#ededeb' : '#171717');
-          ctx.fillRect(Math.round(cx - pixelSize * 3.2), Math.round(cy - pixelSize * 0.4), pixelSize * 2, Math.max(2, Math.floor(pixelSize * 0.45)));
-          ctx.fillRect(Math.round(cx + pixelSize * 1.2), Math.round(cy - pixelSize * 0.4), pixelSize * 2, Math.max(2, Math.floor(pixelSize * 0.45)));
-        }
+        ctx.restore();
 
         // Subtle pixel '!' alert when hungry or dirty
         if (state.stage !== 'egg' && state.stage !== 'ghost' && !state.sick && (state.hunger < 25 || state.poops >= 2)) {
@@ -1573,7 +1717,8 @@
 
         if (state.stage !== 'egg' && state.stage !== 'ghost') {
           if (state.equipped?.crown) {
-            drawSprite(MINI_ICONS.crown, cx, cy - pixelSize * 6.5, Math.max(3, Math.floor(pixelSize * 0.72)), false, night);
+            const crownY = cy - (sRows * pixelSize) / 2 - pixelSize * 1.6;
+            drawSprite(MINI_ICONS.crown, cx, crownY, Math.max(3, Math.floor(pixelSize * 0.75)), false, night);
           }
           if (state.equipped?.shades) {
             drawSprite(MINI_ICONS.shades, cx, cy - pixelSize * 0.6, Math.max(3, Math.floor(pixelSize * 0.85)), false, night);
@@ -1636,10 +1781,10 @@
           let disabled = false;
           if (owned) {
             btnLabel = equipped ? 'ถอดออก' : 'สวมใส่';
-            btnStyle = equipped ? 'background: rgba(0,0,0,0.12); color: var(--text-main);' : 'background: var(--accent); color: var(--accent-ink);';
+            btnStyle = equipped ? 'background: var(--item-bg); color: var(--text-main); border: 0.5px solid var(--body-border);' : 'background: var(--accent); color: var(--accent-ink);';
           } else if (state.coins < item.price) {
             disabled = true;
-            btnStyle = 'background: rgba(0,0,0,0.08); color: var(--text-muted); opacity: 0.7;';
+            btnStyle = 'background: var(--accent-soft); color: var(--text-muted); opacity: 0.65;';
           }
           return `
             <div class="flex items-center justify-between gap-2.5 p-2.5 rounded-xl border" style="border-color: var(--body-border); background: var(--item-bg);">
@@ -1743,15 +1888,19 @@
       const charModal = document.getElementById('charModal');
       const charGrid = document.getElementById('charGrid');
       const ROSTER = [
-        { key: 'adult_star', name: 'Mametchi' },
-        { key: 'adult_neko', name: 'Mimitchi' },
-        { key: 'adult_dino', name: 'Kuchipatchi' },
-        { key: 'pochitchi', name: 'Pochitchi' },
-        { key: 'maskutchi', name: 'Maskutchi' },
-        { key: 'tarakotchi', name: 'Tarakotchi' },
-        { key: 'nyorotchi', name: 'Nyorotchi' },
-        { key: 'kusatchi', name: 'Kusatchi' },
-        { key: 'baby', name: 'Babytchi' }
+        { key: 'adult_star', name: 'Mametchi', tag: 'Classic' },
+        { key: 'adult_dino', name: 'Kuchipatchi', tag: 'Classic' },
+        { key: 'ginjirotchi', name: 'Ginjirotchi', tag: 'Classic' },
+        { key: 'maskutchi', name: 'Maskutchi', tag: 'Classic' },
+        { key: 'tarakotchi', name: 'Tarakotchi', tag: 'Classic' },
+        { key: 'nyorotchi', name: 'Nyorotchi', tag: 'Classic' },
+        { key: 'adult_neko', name: 'Mimitchi', tag: 'Classic' },
+        { key: 'pochitchi', name: 'Pochitchi', tag: 'Classic' },
+        { key: 'zuccitchi', name: 'Zuccitchi', tag: 'Classic' },
+        { key: 'hashizoutchi', name: 'Hashizoutchi', tag: 'Classic' },
+        { key: 'kusatchi', name: 'Kusatchi', tag: 'Classic' },
+        { key: 'kabutotchi', name: 'Kabutotchi', tag: 'Classic' },
+        { key: 'baby', name: 'Babytchi', tag: 'Baby' }
       ];
 
       function drawMiniPreview(cv, spriteKey) {
@@ -1759,19 +1908,22 @@
         if (!g) return;
         const pctx = cv.getContext('2d');
         const rows = g.length, cols = g[0].length;
-        const px = 3;
-        cv.width = cols * px + 4;
-        cv.height = rows * px + 4;
+        const px = 4;
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const lw = cols * px + 8;
+        const lh = rows * px + 8;
+        cv.width = Math.round(lw * dpr);
+        cv.height = Math.round(lh * dpr);
+        pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pctx.imageSmoothingEnabled = false;
         const isDark = document.body.dataset.theme === 'graphite';
-        const ink = isDark ? '#ededeb' : '#171717';
-        const fill = isDark ? '#2f2f32' : '#f8f8f6';
-        pctx.clearRect(0, 0, cv.width, cv.height);
+        pctx.clearRect(0, 0, lw, lh);
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
             const ch = g[r][c];
             if (ch === '.') continue;
-            pctx.fillStyle = ch === '#' ? ink : fill;
-            pctx.fillRect(2 + c * px, 2 + r * px, px, px);
+            pctx.fillStyle = getPixelColor(ch, false, isDark);
+            pctx.fillRect(4 + c * px, 4 + r * px, px, px);
           }
         }
       }
@@ -1782,7 +1934,8 @@
           return `
             <button type="button" data-char-key="${ch.key}" class="flex flex-col items-center justify-center gap-1.5 py-3 px-1.5 rounded-2xl border transition active:scale-95" style="background: ${active ? 'var(--accent-soft)' : 'var(--item-bg)'}; border-color: ${active ? 'var(--accent)' : 'var(--body-border)'};">
               <canvas data-preview-key="${ch.key}" style="image-rendering: pixelated; height: 42px; width: auto;"></canvas>
-              <span class="text-[10px] font-semibold truncate max-w-full">${ch.name}</span>
+              <span class="text-[10px] font-semibold truncate max-w-full leading-tight">${ch.name}</span>
+              <span class="text-[9px] leading-none" style="color: var(--text-muted);">${ch.tag}</span>
             </button>
           `;
         }).join('');
@@ -1793,10 +1946,15 @@
           btn.addEventListener('click', () => {
             const key = btn.dataset.charKey;
             state.stage = key;
-            if (state.ageSec < 330 && key !== 'baby') state.ageSec = 330;
+            if (key === 'baby') state.ageSec = 15;
+            else if (state.ageSec < 330) state.ageSec = 330;
             state.eggWarmth = 0;
+            state.lightsOn = true;
             state.health = Math.max(state.health, 80);
             state.sick = false;
+            clearGameTimer();
+            uiMode = 'home';
+            gameState = null;
             sfxEvolve();
             spawnParticle('sparkle', 5);
             setToast(`เปลี่ยนตัวละครเป็น ${STAGE_LABELS[key] || key} แล้ว`);
@@ -1840,13 +1998,6 @@
         setToast(`ลูบหัว ${state.name} แล้ว (+2 ความสุข)`);
         saveState();
         renderUI(uiMode === 'feedMenu' || uiMode === 'game');
-      });
-
-      document.querySelectorAll('.lcd-icon-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectedMenu = Number(btn.dataset.menu);
-          handleBtnB();
-        });
       });
 
       document.getElementById('qaMeal').addEventListener('click', () => doFeed('meal'));
