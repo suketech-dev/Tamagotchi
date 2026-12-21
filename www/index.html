@@ -387,6 +387,35 @@
       opacity: 0.92;
     }
 
+    .pad-btn.needs-attention {
+      border-color: rgba(255, 114, 159, 0.72);
+      box-shadow: 0 0 0 2px rgba(255, 114, 159, 0.22), var(--btn-shadow);
+      animation: padPulse 1.6s ease-in-out infinite;
+    }
+    .pad-btn.needs-attention::after {
+      content: "";
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #ff5d8f;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+    }
+    @keyframes padPulse {
+      0%, 100% { transform: translateY(0); box-shadow: 0 0 0 2px rgba(255, 114, 159, 0.20), var(--btn-shadow); }
+      50% { transform: translateY(-1px); box-shadow: 0 0 0 4px rgba(255, 114, 159, 0.34), var(--btn-shadow); }
+    }
+    #toastBar.is-urgent {
+      color: #d9487b !important;
+    }
+    body[data-theme="graphite"] #toastBar.is-urgent {
+      color: #ff8fb3 !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pad-btn.needs-attention { animation: none; }
+    }
     .pad-btn.is-night {
       background: var(--accent-soft);
       border-color: var(--accent-pink);
@@ -603,7 +632,7 @@
     <div class="flex flex-col items-center gap-1 text-center">
       <div class="flex items-center gap-2">
         <span class="text-[20px] font-bold tracking-tight" style="color: var(--text-main);">Pocket Pet</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v5.2.0</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v5.3.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกเจ้าตัวน้อย</span>
@@ -662,7 +691,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v5.2.0</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v5.3.0</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -749,13 +778,16 @@
           </div>
         </div>
 
-        <div class="pt-2 flex items-center justify-between gap-2 text-[11px]" style="border-top: 0.5px solid var(--sep); color: var(--text-muted);">
+        <button id="toastBar" type="button" class="w-full pt-2 flex items-center justify-between gap-2 text-[11px] text-left transition active:opacity-75" style="border-top: 0.5px solid var(--sep); color: var(--text-muted);" aria-label="เปิดศูนย์แจ้งเตือนและการดูแล">
           <span class="flex items-center gap-1.5 min-w-0">
-            <i data-lucide="info" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent);"></i>
+            <i id="toastIcon" data-lucide="bell" class="w-3.5 h-3.5 shrink-0" style="color: var(--accent);"></i>
             <span id="toastMessage" class="truncate">แตะไข่บนหน้าจอเพื่อช่วยฟักตัว</span>
           </span>
-          <span id="toastTime" class="text-[11px] shrink-0 tabular-nums opacity-80"></span>
-        </div>
+          <span class="flex items-center gap-1.5 shrink-0">
+            <span id="alertCountBadge" class="hidden px-1.5 py-0.5 rounded-full text-[9px] font-bold tabular-nums" style="background: rgba(255, 93, 143, 0.16); color: #e0467a;">1</span>
+            <span id="toastTime" class="text-[11px] tabular-nums opacity-80"></span>
+          </span>
+        </button>
       </div>
 
       <!-- Single Unified Control Pad -->
@@ -819,6 +851,39 @@
     </div>
   </div>
 
+  <!-- In-page Care & Notification Center Modal -->
+  <div id="alertLogModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="alertLogTitle">
+    <div class="glass-sheet p-4 max-w-xs w-full max-h-[80dvh] flex flex-col gap-2.5">
+      <div class="flex items-center justify-between pb-2 border-b" style="border-color: var(--sep);">
+        <div class="flex items-center gap-2">
+          <i data-lucide="bell-ring" class="w-4 h-4" style="color: var(--accent);"></i>
+          <h2 id="alertLogTitle" class="text-sm font-bold">ศูนย์แจ้งเตือนและการดูแล</h2>
+        </div>
+        <button id="closeAlertLogBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="ปิดศูนย์แจ้งเตือน">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-center">
+        <div class="rounded-2xl px-2.5 py-2 border" style="background: var(--item-bg); border-color: var(--body-border);">
+          <div class="text-[10px]" style="color: var(--text-muted);">คะแนนดูแล</div>
+          <div id="careScoreVal" class="text-sm font-bold tabular-nums">100%</div>
+        </div>
+        <div class="rounded-2xl px-2.5 py-2 border" style="background: var(--item-bg); border-color: var(--body-border);">
+          <div class="text-[10px]" style="color: var(--text-muted);">ดูแลต่อเนื่อง</div>
+          <div id="careStreakVal" class="text-sm font-bold tabular-nums">0 ครั้ง</div>
+        </div>
+      </div>
+      <div>
+        <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">สิ่งที่ต้องดูแลตอนนี้</div>
+        <div id="activeNeedsList" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="flex-1 min-h-0 flex flex-col">
+        <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">ประวัติแจ้งเตือนล่าสุด</div>
+        <div id="alertHistoryList" class="space-y-1.5 overflow-y-auto pr-0.5 max-h-[210px]"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- In-page Settings Modal (Apple HIG Grouped Sheet) -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="glass-sheet p-4 max-w-xs w-full flex flex-col gap-3">
@@ -847,6 +912,16 @@
       </div>
 
       <div class="flex items-center justify-between px-1 pt-2 border-t" style="border-color: var(--sep);">
+        <span class="text-xs font-medium">โหมดการเลี้ยง</span>
+        <button id="careModeBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="สลับโหมดการเลี้ยง">ท้าทาย</button>
+      </div>
+
+      <div class="flex items-center justify-between px-1 pt-2 border-t" style="border-color: var(--sep);">
+        <span class="text-xs font-medium">การแจ้งเตือน</span>
+        <button id="notifBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="เปิดหรือปิดการแจ้งเตือน"><i data-lucide="bell-off" class="w-3.5 h-3.5"></i><span>ปิด</span></button>
+      </div>
+
+      <div class="flex items-center justify-between px-1 pt-2 border-t" style="border-color: var(--sep);">
         <span class="text-xs font-medium">เสียงเอฟเฟกต์</span>
         <button id="muteBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="เปิดหรือปิดเสียง"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
       </div>
@@ -857,7 +932,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v5.2.0</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v5.3.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -875,7 +950,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v5.2.0</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v5.3.0</span>
       </div>
       <div class="rounded-2xl p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -892,7 +967,7 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '5.2.0';
+      const APP_VERSION = '5.3.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
         'รีดีไซน์ใหม่สไตล์ Cute & Minimal: โทนพาสเทลนมสด (Milky Cloud / Matcha Milk / Starry Night)',
@@ -1037,6 +1112,10 @@
           lightsOn: true,
           careMistakes: 0,
           careGoodActions: 0,
+          careStreak: 0,
+          careMode: 'hard',
+          notificationsEnabled: false,
+          alertLog: [],
           bondXp: 0,
           eggWarmth: 0,
           theme: 'alabaster',
@@ -1231,14 +1310,76 @@
         return Math.round(clamp(100 - penalty + bonus * 0.2, 0, 100));
       }
 
-      function setToast(msg) {
+      const lastNotifSent = Object.create(null);
+      const BASE_DOC_TITLE = document.title;
+
+      function pushAlertLog(msg, level = 'info') {
+        if (!Array.isArray(state.alertLog)) state.alertLog = [];
+        const time = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        const prev = state.alertLog[0];
+        if (prev && prev.msg === msg && prev.time === time) return;
+        state.alertLog.unshift({ msg, level, time });
+        if (state.alertLog.length > 12) state.alertLog.length = 12;
+      }
+
+      function sendCareNotification(type, title, body, level = 'urgent') {
+        pushAlertLog(body, level);
+        const now = Date.now();
+        if (level === 'urgent') haptic([35, 55, 35]);
+        if (document.hidden && level === 'urgent') {
+          document.title = `[!] ${title} • Tamagotchi`;
+        }
+        if (!state.notificationsEnabled) return;
+        if (now - (lastNotifSent[type] || 0) < 60000) return;
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          try {
+            lastNotifSent[type] = now;
+            new Notification(title, { body, tag: `tamagotchi-${type}`, renotify: false });
+          } catch {
+            // ignore in restricted WebViews
+          }
+        }
+      }
+
+      function getActiveNeeds() {
+        if (state.stage === 'egg') return [{ id: 'egg', label: 'แตะไข่เพื่อช่วยฟักตัว', btn: null, urgent: false }];
+        if (state.stage === 'ghost') return [{ id: 'ghost', label: 'เริ่มเลี้ยงไข่ใบใหม่', btn: null, urgent: true }];
+        const needs = [];
+        if (state.sick) needs.push({ id: 'sick', label: 'ไม่สบาย ต้องให้ยา', btn: 'qaMed', urgent: true });
+        else if (state.health < 45) needs.push({ id: 'health', label: 'สุขภาพต่ำ ควรให้ยา', btn: 'qaMed', urgent: true });
+        if (state.hunger < 28) needs.push({ id: 'hunger', label: 'หิวแล้ว ป้อนข้าว', btn: 'qaMeal', urgent: true });
+        if (state.poops >= 1 || state.clean < 35) needs.push({ id: 'clean', label: state.poops > 0 ? `มีอึ ${state.poops} กอง รีบอาบน้ำ` : 'ตัวเลอะ ควรอาบน้ำ', btn: 'qaClean', urgent: state.poops >= 2 || state.clean < 30 });
+        if (state.energy < 22 && state.lightsOn) needs.push({ id: 'sleep', label: 'ง่วงมาก ปิดไฟนอน', btn: 'qaLights', urgent: true });
+        else if (state.energy >= 98 && !state.lightsOn) needs.push({ id: 'wake', label: 'พักเต็มอิ่มแล้ว เปิดไฟได้', btn: 'qaLights', urgent: false });
+        if (state.happy < 28 && state.lightsOn && state.energy >= 15) needs.push({ id: 'happy', label: 'เหงา ชวนเล่นมินิเกม', btn: 'qaPlay', urgent: true });
+        if (state.weight >= 55) needs.push({ id: 'weight', label: `น้ำหนักเกิน (${state.weight}g) ควรเล่นเกม`, btn: 'qaPlay', urgent: false });
+        return needs;
+      }
+
+      function rewardPromptCare(wasUrgent) {
+        if (!wasUrgent) return;
+        state.careStreak = (state.careStreak || 0) + 1;
+        addBondXp(3);
+        if (state.careStreak > 0 && state.careStreak % 3 === 0) {
+          pushAlertLog(`ดูแลทันใจต่อเนื่อง ${state.careStreak} ครั้ง! (+3 ความผูกพัน)`, 'good');
+        }
+      }
+
+      function setToast(msg, level = 'info') {
         const el = document.getElementById('toastMessage');
         const timeEl = document.getElementById('toastTime');
         if (el) el.textContent = msg;
         if (timeEl) {
           timeEl.textContent = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
         }
+        if (level === 'urgent' || level === 'evolve') {
+          pushAlertLog(msg, level);
+        }
       }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) document.title = BASE_DOC_TITLE;
+      });
 
       function spawnParticle(symbol, count = 3) {
         for (let i = 0; i < count; i++) {
@@ -1791,61 +1932,75 @@
           return;
         }
 
+        const diff = state.careMode === 'normal' ? 0.52 : 1.0;
         if (!state.lightsOn) {
-          state.energy = clamp(state.energy + 1.4 * dt);
-          state.hunger = clamp(state.hunger - 0.08 * dt);
-          state.clean = clamp(state.clean - 0.05 * dt);
+          state.energy = clamp(state.energy + (state.careMode === 'normal' ? 2.1 : 1.4) * dt);
+          state.hunger = clamp(state.hunger - 0.08 * diff * dt);
+          state.clean = clamp(state.clean - 0.05 * diff * dt);
           if (state.energy >= 100) {
-            state.happy = clamp(state.happy - 0.08 * dt);
-            if (Math.random() < 0.04) setToast(`${state.name} ตื่นเต็มที่แล้ว เปิดไฟให้หน่อยนะ`);
+            state.happy = clamp(state.happy - 0.08 * diff * dt);
+            if (Math.random() < 0.04) {
+              const msg = `${state.name} พักเต็มอิ่มแล้ว เปิดไฟให้หน่อยนะ`;
+              setToast(msg);
+              sendCareNotification('awake', `${state.name} ตื่นแล้ว`, msg, 'info');
+            }
           }
         } else {
           const stressHappy = (state.hunger < 30 ? 0.14 : 0) + (state.poops >= 2 ? 0.12 : 0) + (state.sick ? 0.18 : 0);
           const dirtyPenalty = state.poops * 0.12;
-          state.hunger = clamp(state.hunger - 0.32 * dt);
-          state.happy = clamp(state.happy - (0.24 + stressHappy) * dt);
-          state.energy = clamp(state.energy - 0.16 * dt);
-          state.clean = clamp(state.clean - (0.14 + dirtyPenalty) * dt);
+          state.hunger = clamp(state.hunger - 0.32 * diff * dt);
+          state.happy = clamp(state.happy - (0.24 + stressHappy) * diff * dt);
+          state.energy = clamp(state.energy - 0.16 * diff * dt);
+          state.clean = clamp(state.clean - (0.14 + dirtyPenalty) * diff * dt);
         }
 
-        if (state.lightsOn && state.poops < 4 && Math.random() < 0.012 * dt) {
+        if (state.lightsOn && state.poops < 4 && Math.random() < 0.012 * diff * dt) {
           state.poops += 1;
           state.clean = clamp(state.clean - 16);
           sfxAlert();
-          setToast(`${state.name} อึแล้ว (${state.poops} กอง)! รีบกดอาบน้ำนะ`);
+          const msg = `${state.name} อึแล้ว (${state.poops} กอง)! รีบกดอาบน้ำนะ`;
+          setToast(msg, 'urgent');
+          sendCareNotification('poop', `${state.name} ต้องการอาบน้ำ`, msg, 'urgent');
         }
 
         const poorCondition = state.clean < 30 || state.poops >= 2 || state.hunger < 20 || state.energy < 15 || state.happy < 20;
-        if (!state.sick && poorCondition && Math.random() < 0.025 * dt) {
+        if (!state.sick && poorCondition && Math.random() < 0.025 * diff * dt) {
           state.sick = true;
           state.careMistakes += 1;
+          state.careStreak = 0;
           sfxAlert();
-          setToast(`${state.name} ไม่สบาย! รีบให้ยาและดูแลด่วน`);
+          const msg = `${state.name} ไม่สบาย! รีบให้ยาและดูแลด่วน`;
+          setToast(msg, 'urgent');
+          sendCareNotification('sick', `${state.name} ไม่สบาย!`, msg, 'urgent');
         }
 
         const criticalState = state.sick && (state.hunger < 10 || state.poops >= 3 || state.clean < 15);
         const dangerState = state.sick || state.hunger === 0 || state.clean === 0 || state.energy === 0;
         if (criticalState) {
-          state.health = clamp(state.health - 0.65 * dt);
-          if (Math.random() < 0.12 * dt) state.careMistakes += 1;
+          state.health = clamp(state.health - 0.65 * diff * dt);
+          if (Math.random() < 0.12 * diff * dt) { state.careMistakes += 1; state.careStreak = 0; }
         } else if (dangerState) {
-          state.health = clamp(state.health - 0.35 * dt);
-          if (Math.random() < 0.08 * dt) state.careMistakes += 1;
+          state.health = clamp(state.health - 0.35 * diff * dt);
+          if (Math.random() < 0.08 * diff * dt) { state.careMistakes += 1; state.careStreak = 0; }
         } else if (state.hunger > 70 && state.clean > 70 && state.happy > 60 && state.poops === 0) {
-          state.health = clamp(state.health + 0.15 * dt);
+          state.health = clamp(state.health + (state.careMode === 'normal' ? 0.35 : 0.15) * dt);
         }
 
         if (state.energy < 20 && state.lightsOn && Math.random() < 0.08) {
-          setToast(`${state.name} หมดแรงแล้ว! รีบปิดไฟให้นอนพัก`);
+          const msg = `${state.name} หมดแรงแล้ว! รีบปิดไฟให้นอนพัก`;
+          setToast(msg, 'urgent');
+          sendCareNotification('sleep', `${state.name} ง่วงมาก`, msg, 'urgent');
         } else if (state.hunger < 25 && state.lightsOn && Math.random() < 0.08) {
-          setToast(`${state.name} หิวมากแล้ว! รีบป้อนอาหาร`);
+          const msg = `${state.name} หิวมากแล้ว! รีบป้อนอาหาร`;
+          setToast(msg, 'urgent');
+          sendCareNotification('hungry', `${state.name} หิวมาก!`, msg, 'urgent');
         }
 
         if (state.health <= 0) {
           state.stage = 'ghost';
           uiMode = 'home';
           sfxSad();
-          setToast(`${state.name} กลับดาวแล้ว แตะปุ่มเริ่มไข่ใบใหม่ได้เลย`);
+          const gMsg = `${state.name} กลับดาวแล้ว แตะปุ่มเริ่มไข่ใบใหม่ได้เลย`; setToast(gMsg, 'urgent'); sendCareNotification('ghost', `${state.name} กลับดาวแล้ว`, gMsg, 'urgent');
         } else {
           evolveIfReady();
         }
@@ -1867,7 +2022,9 @@
 
         if (kind === 'meal') {
           if (state.hunger >= 95) { setToast(`${state.name} อิ่มมากแล้ว!`); sfxBack(); return; }
+          const wasHungry = state.hunger < 35;
           state.hunger = clamp(state.hunger + 24);
+          rewardPromptCare(wasHungry);
           state.energy = clamp(state.energy + 4);
           state.weight = Math.min(99, state.weight + 2);
           state.careGoodActions += 1;
@@ -1900,7 +2057,9 @@
 
       function doToggleLights() {
         if (state.stage === 'ghost') return;
+        const promptSleep = (state.lightsOn && state.energy < 25) || (!state.lightsOn && state.energy >= 95);
         state.lightsOn = !state.lightsOn;
+        rewardPromptCare(promptSleep);
         uiMode = 'home';
         sfxClick();
         setToast(state.lightsOn ? `อรุณสวัสดิ์ ${state.name}!` : `ราตรีสวัสดิ์ ${state.name} (กำลังชาร์จพลัง)`);
@@ -1911,8 +2070,10 @@
       function doClean() {
         if (state.stage === 'ghost') { setToast('แตะปุ่มเริ่มไข่ใบใหม่บนจอ หรือไปที่ ตั้งค่า > เริ่มเลี้ยงไข่ใบใหม่'); return; }
         if (state.stage === 'egg') { warmEgg(); return; }
+        const wasDirty = state.poops > 0 || state.clean < 40;
         state.poops = 0;
         state.clean = 100;
+        rewardPromptCare(wasDirty);
         state.happy = clamp(state.happy + 10);
         state.careGoodActions += 1;
         spawnParticle('drop', 5);
@@ -1931,8 +2092,10 @@
           sfxBack();
           return;
         }
+        const neededMed = state.sick || state.health < 60;
         state.sick = false;
         state.health = clamp(state.health + 30);
+        rewardPromptCare(neededMed);
         state.happy = clamp(state.happy - 6);
         state.careGoodActions += 1;
         spawnParticle('sparkle', 4);
@@ -2267,6 +2430,30 @@
         lcdAlertText.textContent = alerts.join(' ');
 
         speedBtn.textContent = `${state.speed}x`;
+        const careModeBtn = document.getElementById('careModeBtn');
+        if (careModeBtn) careModeBtn.textContent = state.careMode === 'normal' ? 'ปกติ' : 'ท้าทาย';
+        const notifBtn = document.getElementById('notifBtn');
+        if (notifBtn) {
+          const nIcon = state.notificationsEnabled ? 'bell-ring' : 'bell-off';
+          if (notifBtn.dataset.icon !== nIcon) {
+            notifBtn.dataset.icon = nIcon;
+            notifBtn.innerHTML = `<i data-lucide="${nIcon}" class="w-3.5 h-3.5"></i><span>${state.notificationsEnabled ? 'เปิด' : 'ปิด'}</span>`;
+            if (window.lucide) lucide.createIcons({ nodes: [notifBtn] });
+          }
+        }
+        const activeNeeds = getActiveNeeds();
+        const urgentNeeds = activeNeeds.filter((n) => n.urgent);
+        const attnBtns = new Set(activeNeeds.map((n) => n.btn).filter(Boolean));
+        ['qaMeal', 'qaSnack', 'qaPlay', 'qaClean', 'qaLights', 'qaMed'].forEach((id) => {
+          document.getElementById(id)?.classList.toggle('needs-attention', attnBtns.has(id));
+        });
+        const toastBar = document.getElementById('toastBar');
+        const alertCountBadge = document.getElementById('alertCountBadge');
+        if (toastBar) toastBar.classList.toggle('is-urgent', urgentNeeds.length > 0);
+        if (alertCountBadge) {
+          alertCountBadge.textContent = `${urgentNeeds.length}`;
+          alertCountBadge.classList.toggle('hidden', urgentNeeds.length === 0);
+        }
         const wantedIcon = state.muted ? 'volume-x' : 'volume-2'; if (muteBtn.dataset.icon !== wantedIcon) { muteBtn.dataset.icon = wantedIcon; muteBtn.innerHTML = `<i data-lucide="${wantedIcon}" class="w-3.5 h-3.5"></i><span>${state.muted ? 'ปิดเสียง' : 'เปิดเสียง'}</span>`; if (window.lucide) lucide.createIcons({ nodes: [muteBtn] }); }
 
         if (document.activeElement !== petNameInput) petNameInput.value = state.name;
@@ -2680,6 +2867,91 @@
         if (!state.muted) sfxClick();
         saveState();
         renderUI();
+      });
+
+      document.getElementById('careModeBtn')?.addEventListener('click', () => {
+        state.careMode = state.careMode === 'normal' ? 'hard' : 'normal';
+        sfxClick();
+        setToast(state.careMode === 'normal' ? 'เปลี่ยนเป็นโหมดเลี้ยงปกติ (ผ่อนคลาย)' : 'เปลี่ยนเป็นโหมดเลี้ยงท้าทาย (Classic)');
+        saveState();
+        renderUI();
+      });
+
+      document.getElementById('notifBtn')?.addEventListener('click', async () => {
+        sfxClick();
+        if (state.notificationsEnabled) {
+          state.notificationsEnabled = false;
+          setToast('ปิดการแจ้งเตือนระบบแล้ว');
+          saveState();
+          renderUI();
+          return;
+        }
+        if (typeof Notification === 'undefined') {
+          state.notificationsEnabled = true;
+          setToast('เปิดแจ้งเตือนในแอป + สั่นแล้ว (เบราว์เซอร์นี้ไม่รองรับ Push)');
+          saveState();
+          renderUI();
+          return;
+        }
+        try {
+          const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+          state.notificationsEnabled = perm === 'granted';
+          if (perm === 'granted') {
+            setToast('เปิดการแจ้งเตือนระบบเรียบร้อยแล้ว!');
+            new Notification('Tamagotchi Pocket', { body: `เปิดแจ้งเตือนดูแล ${state.name} แล้ว!` });
+          } else {
+            setToast('ไม่ได้รับสิทธิ์แจ้งเตือนระบบ (จะแจ้งเตือนในแอปแทน)');
+          }
+        } catch {
+          state.notificationsEnabled = true;
+          setToast('เปิดการแจ้งเตือนในแอปแล้ว');
+        }
+        saveState();
+        renderUI();
+      });
+
+      const alertLogModal = document.getElementById('alertLogModal');
+      function renderAlertCenter() {
+        const csEl = document.getElementById('careScoreVal');
+        const stEl = document.getElementById('careStreakVal');
+        const needsEl = document.getElementById('activeNeedsList');
+        const histEl = document.getElementById('alertHistoryList');
+        if (csEl) csEl.textContent = `${computeCareScore()}%`;
+        if (stEl) stEl.textContent = `${state.careStreak || 0} ครั้ง`;
+        const needs = getActiveNeeds();
+        if (needsEl) {
+          needsEl.innerHTML = needs.length
+            ? needs.map((n) => `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold" style="background: ${n.urgent ? 'rgba(255, 93, 143, 0.16)' : 'var(--accent-soft)'}; color: ${n.urgent ? '#d9487b' : 'var(--text-main)'};">${escapeHtml(n.label)}</span>`).join('')
+            : `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold" style="background: rgba(52, 199, 89, 0.16); color: #248a3d;">ดูแลครบถ้วน แข็งแรงดีมาก!</span>`;
+        }
+        const logs = Array.isArray(state.alertLog) ? state.alertLog : [];
+        if (histEl) {
+          histEl.innerHTML = logs.length
+            ? logs.map((item) => {
+                const dotColor = item.level === 'urgent' ? '#ff5d8f' : item.level === 'evolve' ? '#8c6ef8' : item.level === 'good' ? '#34c759' : 'var(--accent)';
+                return `<div class="flex items-start justify-between gap-2 px-2.5 py-1.5 rounded-xl border text-[11px]" style="background: var(--item-bg); border-color: var(--body-border);">
+                  <span class="flex items-start gap-1.5 min-w-0"><span class="w-2 h-2 rounded-full mt-1 shrink-0" style="background: ${dotColor};"></span><span class="leading-snug">${escapeHtml(item.msg)}</span></span>
+                  <span class="text-[10px] shrink-0 tabular-nums opacity-75">${escapeHtml(item.time || '')}</span>
+                </div>`;
+              }).join('')
+            : `<div class="text-[11px] text-center py-3" style="color: var(--text-muted);">ยังไม่มีประวัติแจ้งเตือน</div>`;
+        }
+      }
+      document.getElementById('toastBar')?.addEventListener('click', () => {
+        sfxClick();
+        renderAlertCenter();
+        alertLogModal?.classList.remove('hidden');
+        document.getElementById('closeAlertLogBtn')?.focus();
+      });
+      document.getElementById('closeAlertLogBtn')?.addEventListener('click', () => {
+        sfxBack();
+        alertLogModal?.classList.add('hidden');
+      });
+      alertLogModal?.addEventListener('click', (ev) => {
+        if (ev.target === alertLogModal) {
+          sfxBack();
+          alertLogModal.classList.add('hidden');
+        }
       });
 
       petNameInput.addEventListener('input', () => {
