@@ -4,6 +4,12 @@ All notable changes to **Tamagotchi • Pocket Console** are documented in this 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.0] - 2026-12-23
+### Added
+- **Game Feel & Juice**: Added eased squash-and-stretch sprite animations, decaying quadratic trauma micro-shake (`maxOffset = 4px`), and crisp floating pixel feedback pop-ups (`+24 HGR`, `+14 HPY`, `CLEAN!`, `+30 HP`, `+2 BOND`, `COMBO x3!`, `DAILY +20`). Respects `prefers-reduced-motion`.
+- **Petting Combo Streak**: Consecutive pets within `10s` build a combo counter; every 3rd pet grants bonus happiness, Bond XP (`+3`), extra hearts, and a celebratory pop.
+- **Daily Care Goals (`SAVE_VERSION = 4`)**: Three daily goals inside the Care Center modal (`Feed 2`, `Play 1`, `Care/Pet 3`) with automatic local-day reset and `+20 Bond XP` completion reward. Added safe `MIGRATIONS[3]`.
+
 ## [1.4.1] - 2026-12-23
 ### Changed
 - **Bezel Brand Strip Declutter**: Moved `age` and `weight` from the crowded top bezel strip into `#lcdFooter` so `POCKET PET`, `Lv/Score`, and speaker grille never collide on narrow phones.

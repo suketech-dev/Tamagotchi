@@ -806,7 +806,7 @@
     <div class="relative z-10 flex flex-col items-center gap-1.5 text-center">
       <div class="flex items-center gap-2">
         <span class="pixel-font text-[19px] font-bold tracking-wide" style="color: var(--text-main);">POCKET PET</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v1.4.1</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v1.5.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกโปเกมอน</span>
@@ -865,7 +865,7 @@
             <span class="pixel-font text-[10px] tracking-[0.12em] font-bold shrink-0" style="color: var(--text-muted);">POCKET PET</span>
           </div>
           <div class="flex items-center gap-2 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[10px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v1.4.1</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[10px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v1.5.0</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -1080,6 +1080,13 @@
           <div id="careStreakVal" class="text-sm font-bold tabular-nums">0 ครั้ง</div>
         </div>
       </div>
+      <div class="rounded-lg p-2.5 border" style="background: var(--item-bg); border-color: var(--body-border);">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-semibold" style="color: var(--text-main);">ภารกิจรายวัน</span>
+          <span id="dailyGoalsBadge" class="text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded" style="background: var(--accent-soft); color: var(--accent-pink);">0/3</span>
+        </div>
+        <div id="dailyGoalsList" class="space-y-1 text-[11px]"></div>
+      </div>
       <div>
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">สิ่งที่ต้องดูแลตอนนี้</div>
         <div id="activeNeedsList" class="flex flex-wrap gap-1.5"></div>
@@ -1157,7 +1164,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v1.4.1</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v1.5.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -1175,7 +1182,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v1.4.1</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v1.5.0</span>
       </div>
       <div class="rounded-lg p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -1193,13 +1200,13 @@
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
       const STORAGE_BAK_KEY = `${STORAGE_KEY}_bak`;
-      const SAVE_VERSION = 3;
-      const APP_VERSION = '1.4.1';
+      const SAVE_VERSION = 4;
+      const APP_VERSION = '1.5.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'Layout & Proportions Polish: จัดระเบียบแถบแบรนด์ด้านบนหน้าจอไม่ให้เบียดกัน และปรับระยะห่าง/มุมโค้งรับกับตัวเครื่อง Game Boy ทุกขนาดจอ',
-        'Concentric Bezel Framing: ปรับมุมโค้งและ padding ของแถบวิวัฒนาการให้ขนานกับขอบล่างขวาของหน้าจอ พร้อมเพิ่มพื้นที่หายใจให้ปุ่ม 3×2',
-        'Compact Mobile Balance: ปรับสัดส่วนการ์ดสถานะและ media query สำหรับหน้าจอเตี้ย (<= 700px) ให้ไม่ล้นและแตะง่ายขึ้น'
+        'Game Feel & Juice: เพิ่ม squash-and-stretch, micro-shake แบบ decaying trauma และป้ายตัวเลขพิกเซลลอยเหนือสัตว์เลี้ยงทุกแอ็กชัน (รองรับลดการเคลื่อนไหว)',
+        'Petting Combo: ลูบหัวต่อเนื่องภายใน 10 วินาทีเพื่อสะสมคอมโบ รับโบนัส Bond XP และเอฟเฟกต์หัวใจทุกๆ 3 ครั้ง',
+        'Daily Care Goals: ภารกิจดูแลรายวัน 3 ข้อในหน้าศูนย์การดูแล (อาหาร/มินิเกม/ลูบดูแล) ทำครบรับ +20 ความผูกพันอัตโนมัติ'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
@@ -1434,6 +1441,7 @@
           hallOfFame: [],
           isShiny: false,
           shinyCollection: [],
+          daily: null,
           eggWarmth: 0,
           theme: 'graphite',
           muted: false,
@@ -1463,6 +1471,11 @@
       let feedCursor = 0;
       let actionAnim = null;
       let particles = [];
+      let floatingTexts = [];
+      let squashAnim = null;
+      let screenTrauma = 0;
+      let petCombo = 0;
+      let lastComboAt = 0;
       let gameState = null;
       let gameTimerId = null;
       let lastPetAt = 0;
@@ -1489,6 +1502,10 @@
             ...d,
             isShiny: Boolean(d.isShiny),
             shinyCollection: Array.isArray(d.shinyCollection) ? d.shinyCollection : []
+          }),
+          3: (d) => ({
+            ...d,
+            daily: (d.daily && typeof d.daily === 'object') ? d.daily : null
           })
         };
         let working = { ...parsed };
@@ -1512,6 +1529,7 @@
           shinyCollection: Array.isArray(working.shinyCollection)
             ? working.shinyCollection.filter((k) => ALL_POKEMON.includes(k))
             : [],
+          daily: (working.daily && typeof working.daily === 'object' && working.daily.dateKey) ? working.daily : null,
           name: String(parsed.name || def.name).slice(0, 14),
           hunger: clamp(Number(parsed.hunger ?? def.hunger)),
           happy: clamp(Number(parsed.happy ?? def.happy)),
@@ -2627,6 +2645,9 @@
           state.careGoodActions += 1;
           spawnParticle('meal', 3);
           triggerActionAnim('eat', 1200);
+          triggerSquash(1.16, 0.86, 230);
+          spawnFloatText('+24 HGR', '#6ef07c');
+          trackDailyGoal('fed');
           sfxHappy();
           setToast(`ป้อนข้าว ${state.name} แล้ว (+24% อิ่ม)`);
         } else {
@@ -2643,6 +2664,9 @@
             state.careGoodActions += 1;
             spawnParticle('heart', 4);
             triggerActionAnim('eat', 1200);
+            triggerSquash(1.14, 0.88, 220);
+            spawnFloatText('+14 HPY', '#fff496');
+            trackDailyGoal('fed');
             sfxHappy();
             setToast(`ให้ขนม ${state.name} แล้ว (+14% สุข • ระวังน้ำหนักเกิน)`);
           }
@@ -2675,6 +2699,9 @@
         state.careGoodActions += 1;
         spawnParticle('drop', 5);
         triggerActionAnim('clean', 1200);
+        triggerSquash(0.90, 1.12, 230);
+        spawnFloatText('CLEAN!', '#66caf5');
+        trackDailyGoal('cared');
         sfxHappy();
         uiMode = 'home';
         setToast(`อาบน้ำให้ ${state.name} สะอาดวิบวับ!`);
@@ -2697,6 +2724,9 @@
         state.careGoodActions += 1;
         spawnParticle('sparkle', 4);
         triggerActionAnim('heal', 1200);
+        triggerSquash(1.14, 0.88, 240);
+        spawnFloatText('+30 HP', '#6ef07c');
+        trackDailyGoal('cared');
         sfxHappy();
         uiMode = 'home';
         setToast(`ให้ยา ${state.name} แล้ว (+30% สุขภาพ • ยาขม -6% สุข)`);
@@ -2704,10 +2734,89 @@
         renderUI();
       }
 
+      function triggerSquash(sx = 1.18, sy = 0.84, durationMs = 240) {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+        squashAnim = { sx, sy, startedAt: performance.now(), duration: durationMs };
+      }
+
+      function addTrauma(amount) {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) return;
+        screenTrauma = Math.min(1, screenTrauma + Math.max(0, amount));
+      }
+
+      function spawnFloatText(text, color = '#fff496') {
+        if (!text) return;
+        floatingTexts.push({
+          text: String(text),
+          color,
+          xOffset: (Math.random() - 0.5) * 18,
+          age: 0,
+          ttl: 1.05
+        });
+        if (floatingTexts.length > 8) floatingTexts.shift();
+      }
+
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function ensureDailyGoals() {
+        const key = getTodayKey();
+        if (!state.daily || state.daily.dateKey !== key) {
+          state.daily = { dateKey: key, fed: 0, played: 0, cared: 0, claimed: false };
+        }
+        return state.daily;
+      }
+
+      function trackDailyGoal(kind) {
+        const dg = ensureDailyGoals();
+        if (kind === 'fed') dg.fed = Math.min(99, (dg.fed || 0) + 1);
+        else if (kind === 'played') dg.played = Math.min(99, (dg.played || 0) + 1);
+        else if (kind === 'cared') dg.cared = Math.min(99, (dg.cared || 0) + 1);
+        if (!dg.claimed && dg.fed >= 2 && dg.played >= 1 && dg.cared >= 3) {
+          dg.claimed = true;
+          addBondXp(20);
+          spawnParticle('sparkle', 10);
+          spawnFloatText('DAILY +20', '#6ef07c');
+          triggerSquash(1.22, 0.80, 300);
+          addTrauma(0.32);
+          sfxWin();
+          setToast('ภารกิจรายวันครบ 3/3! รับโบนัส +20 ความผูกพัน', 'evolve');
+          pushAlertLog('ทำภารกิจรายวันครบ 3/3! (+20 ความผูกพัน)', 'good');
+        }
+      }
+
+      function renderDailyGoals() {
+        const badge = document.getElementById('dailyGoalsBadge');
+        const list = document.getElementById('dailyGoalsList');
+        if (!badge || !list) return;
+        const dg = ensureDailyGoals();
+        const items = [
+          { label: 'ให้อาหาร', cur: Math.min(2, dg.fed || 0), target: 2 },
+          { label: 'เล่นมินิเกม', cur: Math.min(1, dg.played || 0), target: 1 },
+          { label: 'ลูบหรือดูแล', cur: Math.min(3, dg.cared || 0), target: 3 }
+        ];
+        const doneCount = items.filter((it) => it.cur >= it.target).length;
+        badge.textContent = dg.claimed ? 'ครบ +20' : `${doneCount}/3`;
+        list.innerHTML = items.map((it) => {
+          const ok = it.cur >= it.target;
+          return `<div class="flex items-center justify-between">
+            <span style="color: ${ok ? '#6ef07c' : 'var(--text-main)'};">${ok ? '[OK] ' : ''}${it.label}</span>
+            <span class="tabular-nums font-semibold" style="color: ${ok ? '#6ef07c' : 'var(--text-muted)'};">${it.cur}/${it.target}</span>
+          </div>`;
+        }).join('');
+      }
+
       function warmEgg() {
         state.eggWarmth = clamp(state.eggWarmth + 20);
         spawnParticle('heart', 2);
         triggerActionAnim('shake', 600);
+        triggerSquash(1.16, 0.85, 220);
+        addTrauma(0.18);
+        spawnFloatText('+20%', '#fff496');
         sfxConfirm();
         if (state.eggWarmth >= 100) evolveIfReady();
         else setToast(`ไข่เริ่มขยับแล้ว! (${state.eggWarmth}%)`);
@@ -2797,6 +2906,10 @@
               state.careGoodActions += 1;
               addBondXp(8 + bonus);
               spawnParticle('sparkle', 8);
+              spawnFloatText(`+${8 + bonus} BOND`, '#6ef07c');
+              triggerSquash(1.22, 0.80, 280);
+              addTrauma(0.28);
+              trackDailyGoal('played');
               sfxWin();
               setToast(`จับคู่ครบใน ${memoryGame.moves} ครั้ง! +12 สุข, +${8 + bonus} ความผูกพัน`);
               saveState();
@@ -2860,6 +2973,9 @@
         state.weight = Math.max(5, state.weight - 3);
         state.careGoodActions += 1;
         addBondXp(Math.max(4, pts * 2));
+        triggerSquash(1.20, 0.82, 260);
+        addTrauma(0.24);
+        trackDailyGoal('played');
         setToast(`รับดาวตกได้ ${pts} ดวง (+${rewardHappy}% สุข)`);
         sfxHappy();
         spawnParticle('star', 4);
@@ -2896,6 +3012,8 @@
             state.weight = Math.max(5, state.weight - 3);
             state.careGoodActions += 1;
             addBondXp(4 + gameState.score * 2);
+            triggerSquash(1.20, 0.82, 260);
+            trackDailyGoal('played');
             setToast(`ทายถูก ${gameState.score}/${gameState.maxRounds} (+${rewardHappy}% สุข)`);
             uiMode = 'home';
             gameState = null;
@@ -3273,7 +3391,7 @@
 
         const groundY = Math.round(canvasH * 0.76);
 
-        // v1.4.1 Live Day/Night Sky Sync (matches local device clock quietly behind sprite)
+        // v1.5.0 Live Day/Night Sky Sync (matches local device clock quietly behind sprite)
         const nowHour = new Date().getHours();
         const isClockNight = nowHour >= 19 || nowHour < 6;
         const isDusk = nowHour >= 17 && nowHour < 19;
@@ -3356,8 +3474,32 @@
 
         if (actionAnim && now > actionAnim.until) actionAnim = null;
 
-        cx = Math.round(cx);
-        const cy = Math.round(groundY - (sRows * pixelSize) / 2 - bounce);
+        // Decaying quadratic trauma micro-shake (visual-only offset)
+        let shakeX = 0;
+        let shakeY = 0;
+        if (screenTrauma > 0.001) {
+          screenTrauma = Math.max(0, screenTrauma - dt * 1.9);
+          const mag = screenTrauma * screenTrauma * 4;
+          shakeX = Math.sin(animTime * 42) * mag;
+          shakeY = Math.cos(animTime * 37) * mag * 0.6;
+        }
+        cx = Math.round(cx + shakeX);
+        const cy = Math.round(groundY - (sRows * pixelSize) / 2 - bounce + shakeY);
+
+        // Eased squash & stretch transform on sprite draw
+        let sqX = 1;
+        let sqY = 1;
+        if (squashAnim) {
+          const elapsed = now - squashAnim.startedAt;
+          if (elapsed >= squashAnim.duration) {
+            squashAnim = null;
+          } else {
+            const t = elapsed / squashAnim.duration;
+            const k = Math.pow(1 - t, 2) * Math.cos(t * Math.PI * 1.5);
+            sqX = 1 + (squashAnim.sx - 1) * k;
+            sqY = 1 + (squashAnim.sy - 1) * k;
+          }
+        }
 
         for (let i = 0; i < state.poops; i++) {
           const pPx = Math.max(3, Math.min(5, Math.floor(Math.min(canvasW, canvasH) / 56)));
@@ -3429,6 +3571,12 @@
           const isShinyPet = Boolean(state.isShiny && state.stage !== 'egg' && state.stage !== 'ghost');
           ctx.save();
           if (night && state.stage !== 'ghost') ctx.globalAlpha = 0.85;
+          if (sqX !== 1 || sqY !== 1) {
+            const pivotY = cy + Math.round((sRows * pixelSize) / 2);
+            ctx.translate(cx, pivotY);
+            ctx.scale(sqX, sqY);
+            ctx.translate(-cx, -pivotY);
+          }
           drawSprite(sprite, cx, cy, pixelSize, flipSprite, night, null, isShinyPet);
           if (isShinyPet) {
             const reducedM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3486,6 +3634,30 @@
           drawSprite(MINI_ICONS.skull, cx - Math.round(sCols * pixelSize * 0.58), cy - Math.round(sRows * pixelSize * 0.32), 3, false, night);
         }
 
+        // Crisp floating pixel feedback pop-ups
+        if (floatingTexts.length > 0) {
+          ctx.save();
+          ctx.font = 'bold 10px Silkscreen, monospace';
+          ctx.textAlign = 'center';
+          for (let i = floatingTexts.length - 1; i >= 0; i--) {
+            const ft = floatingTexts[i];
+            ft.age += dt;
+            if (ft.age >= ft.ttl) {
+              floatingTexts.splice(i, 1);
+              continue;
+            }
+            const p = ft.age / ft.ttl;
+            const fy = Math.round(cy - (sRows * pixelSize) * 0.58 - p * 26);
+            const fx = Math.round(cx + ft.xOffset);
+            ctx.globalAlpha = Math.max(0, 1 - p * p);
+            ctx.fillStyle = 'rgba(0,0,0,0.65)';
+            ctx.fillText(ft.text, fx + 1, fy + 1);
+            ctx.fillStyle = ft.color;
+            ctx.fillText(ft.text, fx, fy);
+          }
+          ctx.restore();
+        }
+
         // v4.0 Star Catch Mini-Game real-time physics & pixel rendering
         if (uiMode === 'catchGame' && catchGame) {
           petX += (catchGame.targetX - petX) * 0.24;
@@ -3509,6 +3681,8 @@
             if (Math.abs(ix - cx) < 28 && Math.abs(iy - cy) < 28) {
               if (it.kind === 'star') {
                 catchGame.score += 1;
+                triggerSquash(1.15, 0.86, 160);
+                spawnFloatText('+1', '#fff496');
                 sfxHappy();
                 spawnParticle('sparkle', 2);
               } else {
@@ -3661,13 +3835,23 @@
           haptic(6);
           return;
         }
-        state.happy = clamp(state.happy + 2);
+        petCombo = (now - lastComboAt <= 10000) ? petCombo + 1 : 1;
+        lastComboAt = now;
+        const isBonusCombo = petCombo > 0 && petCombo % 3 === 0;
+        const bondGain = isBonusCombo ? 3 : 2;
+        state.happy = clamp(state.happy + (isBonusCombo ? 3 : 2));
         state.careGoodActions += 0.25;
         triggerActionAnim('hop', 900);
-        spawnParticle('heart', 2);
+        triggerSquash(isBonusCombo ? 1.24 : 1.15, isBonusCombo ? 0.78 : 0.86, 230);
+        spawnParticle('heart', isBonusCombo ? 5 : 2);
+        spawnFloatText(isBonusCombo ? `COMBO x${petCombo}!` : `+${bondGain} BOND`, isBonusCombo ? '#ff99cc' : '#fff496');
+        if (isBonusCombo) addTrauma(0.18);
+        trackDailyGoal('cared');
         sfxHappy();
-        addBondXp(2);
-        setToast(`ลูบหัว ${state.name} แล้ว (+2 สุข • Lv.${getBondLevel()})`);
+        addBondXp(bondGain);
+        setToast(isBonusCombo
+          ? `คอมโบ x${petCombo}! ${state.name} ดีใจสุดๆ (+3 สุข, +3 ความผูกพัน)`
+          : `ลูบหัว ${state.name} แล้ว (+2 สุข • Lv.${getBondLevel()})`);
         saveState();
         renderUI(uiMode === 'feedMenu' || uiMode === 'game' || uiMode === 'gameMenu' || uiMode === 'catchGame' || uiMode === 'memoryGame');
       });
@@ -3775,6 +3959,7 @@
       const alertLogModal = document.getElementById('alertLogModal');
       function renderAlertCenter() {
         const csEl = document.getElementById('careScoreVal');
+        renderDailyGoals();
         const stEl = document.getElementById('careStreakVal');
         const needsEl = document.getElementById('activeNeedsList');
         const histEl = document.getElementById('alertHistoryList');

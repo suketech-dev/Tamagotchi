@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tamagotchi-v1.4.1';
+const CACHE_NAME = 'tamagotchi-v1.5.0';
 const CORE_ASSETS = [
   '/',
   '/index.html',
