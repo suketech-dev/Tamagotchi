@@ -4,6 +4,15 @@ All notable changes to **Tamagotchi • Pocket Console** are documented in this 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-23
+### Added
+- **Force Update System**: Added `minVersion` and `forceUpdate` contract in `www/version.json`. Older clients below `minVersion` or when `forceUpdate: true` see a hard-locked update modal (no dismiss button, backdrop click, or `Escape` bypass) with high-contrast red `FORCE` badge.
+- **Safe OTA & Service Worker Refresh**: `applyAppUpdate()` saves pet state first, sends `SKIP_WAITING` to waiting Service Workers, unregisters stale SWs, clears Cache Storage, and reloads cleanly.
+- **Automatic Re-checks**: Re-checks `version.json` on `visibilitychange` (throttled `60s`), `online`, and every `10` minutes while visible.
+
+### Changed
+- `scripts/check-version.mjs` now validates `minVersion` (SemVer `<= version`) and `forceUpdate` (boolean) in `www/version.json`.
+
 ## [1.3.0] - 2026-12-23
 ### Added
 - **Shiny Rare Variant**: Random rare shiny palette roll on egg hatch (`1/12` base odds, `1/6` when species is already collected), persisted across all evolutions of that pet.

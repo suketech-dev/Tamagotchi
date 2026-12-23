@@ -48,3 +48,27 @@ if (failed) {
   process.exit(1);
 }
 console.log(`\nAll version files match v${target}!`);
+
+// Validate Force Update contract in www/version.json
+const semverRe = /^\d+\.\d+\.\d+$/;
+if (typeof verJson.forceUpdate !== 'boolean') {
+  console.error('www/version.json: forceUpdate must be a boolean');
+  process.exit(1);
+}
+if (!semverRe.test(verJson.minVersion || '')) {
+  console.error('www/version.json: minVersion must be valid SemVer (x.y.z)');
+  process.exit(1);
+}
+const cmp = (a, b) => {
+  const pa = a.split('.').map(Number);
+  const pb = b.split('.').map(Number);
+  for (let i = 0; i < 3; i++) {
+    if (pa[i] !== pb[i]) return pa[i] - pb[i];
+  }
+  return 0;
+};
+if (cmp(verJson.minVersion, verJson.version) > 0) {
+  console.error(`www/version.json: minVersion (${verJson.minVersion}) cannot exceed version (${verJson.version})`);
+  process.exit(1);
+}
+console.log(`Force Update contract OK (minVersion=${verJson.minVersion}, forceUpdate=${verJson.forceUpdate})`);
