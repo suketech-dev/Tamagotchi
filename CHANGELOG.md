@@ -4,6 +4,12 @@ All notable changes to **Tamagotchi • Pocket Console** are documented in this 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.1] - 2026-12-23
+### Changed
+- **Bezel Brand Strip Declutter**: Moved `age` and `weight` from the crowded top bezel strip into `#lcdFooter` so `POCKET PET`, `Lv/Score`, and speaker grille never collide on narrow phones.
+- **Concentric Handheld Geometry**: Increased bottom padding on `.console-chassis` (`20px`) and `.screen-bezel` (`12px`), and shaped `#evoRowBtn` with concentric `border-radius: 6px 6px 18px 6px` to hug the curved DMG-01 bezel corner.
+- **Tighter Vertical Rhythm & Short-Screen Fit**: Balanced `.hig-card` padding/gap, `#toastBar` height/divider, `.pad-btn` typography (`12.5px`, `line-height: 1.1`), and `<= 700px` viewport rules.
+
 ## [1.4.0] - 2026-12-23
 ### Added
 - **Force Update System**: Added `minVersion` and `forceUpdate` contract in `www/version.json`. Older clients below `minVersion` or when `forceUpdate: true` see a hard-locked update modal (no dismiss button, backdrop click, or `Escape` bypass) with high-contrast red `FORCE` badge.
