@@ -4,6 +4,16 @@ All notable changes to **Tamagotchi • Pocket Console** are documented in this 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-23
+
+### Added
+- **Hall of Fame & Evolution Log:** Added tabbed view (`สมุดสะสม` | `ประวัติการเลี้ยง`) inside the Collection modal recording up to 20 completed final/Eevee evolutions (name, stage, age, Bond Lv, care score, date).
+- **Chiptune SFX Pack & Master Gain Bus:** Routed Web Audio tones through a shared `masterGainNode` with squared volume-slider curve (`#sfxVolumeSlider` in Settings), subtle pitch variation (`±3%`), and new 8-bit cues (`sfxHatch`, `sfxSick`, `sfxMatch`, `sfxWin`).
+- **Save Migration `v1 → v2`:** Pure `MIGRATIONS[1]` upgrade path preserving all existing `v1.0.0`/`v1.1.0` saves while adding `hallOfFame` and `sfxVolume`.
+
+### Changed
+- Synced all version references and service worker cache (`tamagotchi-v1.2.0`) to `1.2.0`.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added

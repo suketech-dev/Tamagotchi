@@ -800,7 +800,7 @@
     <div class="relative z-10 flex flex-col items-center gap-1.5 text-center">
       <div class="flex items-center gap-2">
         <span class="pixel-font text-[19px] font-bold tracking-wide" style="color: var(--text-main);">POCKET PET</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v1.1.0</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v1.2.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกโปเกมอน</span>
@@ -862,7 +862,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v1.1.0</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v1.2.0</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -1018,8 +1018,13 @@
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-      <p class="mb-2.5 text-[11px] leading-snug" style="color: var(--text-muted);">ระบบจะสุ่มฟักไข่และพัฒนาร่างโปเกมอนให้อัตโนมัติตามเวลาและคะแนนการดูแล (สะสมครบ 33 ตัว)</p>
+      <div class="grid grid-cols-2 gap-1.5 mb-2.5">
+        <button id="tabDexBtn" type="button" class="min-h-[36px] rounded-lg text-[11px] font-bold border transition active:scale-95" style="background: var(--accent); border-color: var(--btn-border); color: var(--accent-ink);">สมุดสะสม</button>
+        <button id="tabHofBtn" type="button" class="min-h-[36px] rounded-lg text-[11px] font-bold border transition active:scale-95" style="background: var(--item-bg); border-color: var(--body-border); color: var(--text-main);">ประวัติการเลี้ยง</button>
+      </div>
+      <p id="charDexHint" class="mb-2 text-[11px] leading-snug" style="color: var(--text-muted);">ระบบจะสุ่มฟักไข่และพัฒนาร่างโปเกมอนให้อัตโนมัติตามเวลาและคะแนนการดูแล (สะสมครบ 33 ตัว)</p>
       <div id="charGrid" class="grid grid-cols-3 gap-2 overflow-y-auto pr-0.5"></div>
+      <div id="hofList" class="hidden flex flex-col gap-1.5 overflow-y-auto pr-0.5"></div>
     </div>
   </div>
 
@@ -1122,6 +1127,12 @@
         <button id="muteBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="เปิดหรือปิดเสียง"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
       </div>
 
+      <div class="flex items-center justify-between gap-3 px-1">
+        <span class="text-xs font-medium shrink-0">ระดับเสียง</span>
+        <input id="sfxVolumeSlider" type="range" min="0" max="100" step="5" value="80" aria-label="ปรับระดับเสียงเอฟเฟกต์" class="flex-1 h-2 accent-[#d82b71] cursor-pointer" />
+        <span id="sfxVolumeVal" class="text-[11px] font-bold tabular-nums w-9 text-right" style="color: var(--text-muted);">80%</span>
+      </div>
+
       <div class="grid grid-cols-2 gap-2 pt-2 border-t" style="border-color: var(--sep);">
         <button id="exportSaveBtn" type="button" class="min-h-[40px] rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 border transition active:opacity-80" style="background: var(--item-bg); border-color: var(--body-border); color: var(--text-main);" aria-label="สำรองไฟล์เซฟ JSON">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
@@ -1140,7 +1151,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v1.1.0</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v1.2.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -1158,7 +1169,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v1.1.0</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v1.2.0</span>
       </div>
       <div class="rounded-lg p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -1176,13 +1187,13 @@
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
       const STORAGE_BAK_KEY = `${STORAGE_KEY}_bak`;
-      const SAVE_VERSION = 1;
-      const APP_VERSION = '1.1.0';
+      const SAVE_VERSION = 2;
+      const APP_VERSION = '1.2.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'Live Day/Night Sky Sync: ท้องฟ้า/พระอาทิตย์/แสงเย็น/ดวงดาวบนจอ LCD ปรับตามเวลาจริงของเครื่อง พร้อมเตือนเวลานอน',
-        'Backup / Restore Save (JSON): ปุ่มสำรอง-กู้คืนไฟล์เซฟในหน้าตั้งค่า พร้อม saveVersion และเซฟสำรองอัตโนมัติ (.bak)',
-        'Mini-Game #3 (จับคู่พิกเซล 4×2): เกมจับคู่สไตล์ Game Boy พร้อมระบบล็อกอินพุตกันกดรัวและรางวัล Bond XP'
+        'Hall of Fame & Evolution Log: แท็บประวัติการเลี้ยงในสมุดสะสม บันทึกชื่อ/ร่างสุดท้าย/อายุ/คะแนนดูแล (สูงสุด 20 รุ่น)',
+        'Chiptune SFX Pack + Master Gain Bus: ตัวเลื่อนปรับระดับเสียงในหน้าตั้งค่า (squared loudness curve) + เสียง 8-bit ใหม่ 4 แบบ',
+        'Save Schema Migration (v1 → v2): อัปเกรดเซฟเก่าอัตโนมัติแบบปลอดภัยไม่ทำข้อมูลหาย'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
@@ -1402,6 +1413,8 @@
           notificationsEnabled: false,
           alertLog: [],
           bondXp: 0,
+          sfxVolume: 0.8,
+          hallOfFame: [],
           eggWarmth: 0,
           theme: 'graphite',
           muted: false,
@@ -1445,15 +1458,30 @@
         if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
           throw new Error('INVALID_SAVE');
         }
-        const sv = Math.floor(Number(parsed.saveVersion || 1));
+        const MIGRATIONS = {
+          1: (d) => ({
+            ...d,
+            sfxVolume: typeof d.sfxVolume === 'number' ? Math.max(0, Math.min(1, d.sfxVolume)) : 0.8,
+            hallOfFame: Array.isArray(d.hallOfFame) ? d.hallOfFame : []
+          })
+        };
+        let working = { ...parsed };
+        let sv = Math.floor(Number(working.saveVersion || 1));
         if (sv > SAVE_VERSION) {
           throw new Error('NEWER_SAVE_VERSION');
+        }
+        while (sv < SAVE_VERSION) {
+          if (MIGRATIONS[sv]) working = MIGRATIONS[sv](working);
+          sv += 1;
+          working.saveVersion = sv;
         }
         const def = defaultState();
         const merged = {
           ...def,
-          ...parsed,
+          ...working,
           saveVersion: SAVE_VERSION,
+          sfxVolume: typeof working.sfxVolume === 'number' ? Math.max(0, Math.min(1, working.sfxVolume)) : 0.8,
+          hallOfFame: Array.isArray(working.hallOfFame) ? working.hallOfFame.slice(0, 20) : [],
           name: String(parsed.name || def.name).slice(0, 14),
           hunger: clamp(Number(parsed.hunger ?? def.hunger)),
           happy: clamp(Number(parsed.happy ?? def.happy)),
@@ -1601,32 +1629,44 @@
       }
 
       // -------------------- Audio --------------------
+      let masterGainNode = null;
+
+      function applyAudioBusGain() {
+        if (!masterGainNode || !audioCtx) return;
+        const v = state.muted ? 0 : Math.max(0, Math.min(1, Number(state.sfxVolume ?? 0.8)));
+        masterGainNode.gain.setValueAtTime(v * v * 0.9, audioCtx.currentTime);
+      }
+
       function ensureAudio() {
-        if (state.muted) return null;
+        if (state.muted || Number(state.sfxVolume ?? 0.8) <= 0) return null;
         if (!audioCtx) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return null;
           audioCtx = new Ctx();
+          masterGainNode = audioCtx.createGain();
+          masterGainNode.connect(audioCtx.destination);
         }
+        applyAudioBusGain();
         if (audioCtx.state === 'suspended') {
           audioCtx.resume().catch(() => {});
         }
         return audioCtx;
       }
 
-      function playTone(freq, duration = 0.08, type = 'square', gainPeak = 0.055, delay = 0) {
+      function playTone(freq, duration = 0.08, type = 'square', gainPeak = 0.055, delay = 0, varyPitch = false) {
         const ctx = ensureAudio();
-        if (!ctx) return;
+        if (!ctx || !masterGainNode) return;
         const now = ctx.currentTime + delay;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
+        const pitchMult = varyPitch ? (0.97 + Math.random() * 0.06) : 1.0;
+        osc.frequency.setValueAtTime(freq * pitchMult, now);
         gain.gain.setValueAtTime(0.0001, now);
         gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.01);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
         osc.connect(gain);
-        gain.connect(ctx.destination);
+        gain.connect(masterGainNode);
         osc.start(now);
         osc.stop(now + duration + 0.02);
       }
@@ -1646,6 +1686,36 @@
       function sfxAlert() {
         playTone(300, 0.1, 'sawtooth', 0.045, 0);
         playTone(260, 0.13, 'sawtooth', 0.045, 0.12);
+      }
+      function sfxHatch() {
+        [392, 523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.09, 'square', 0.055, i * 0.065));
+      }
+      function sfxSick() {
+        playTone(260, 0.12, 'sawtooth', 0.045, 0);
+        playTone(195, 0.18, 'sawtooth', 0.045, 0.11);
+      }
+      function sfxMatch() {
+        playTone(587, 0.07, 'square', 0.05, 0, true);
+        playTone(880, 0.10, 'square', 0.05, 0.07, true);
+      }
+      function sfxWin() {
+        [523, 659, 784, 1046].forEach((f, i) => playTone(f, i === 3 ? 0.22 : 0.09, 'square', 0.06, i * 0.08));
+      }
+      function sfxError() { sfxAlert(); }
+      function recordHallOfFame(stageKey) {
+        if (!Array.isArray(state.hallOfFame)) state.hallOfFame = [];
+        const d = new Date();
+        const dateStr = `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`;
+        state.hallOfFame.unshift({
+          name: String(state.name || 'Pet').slice(0, 14),
+          stage: stageKey,
+          label: STAGE_LABELS[stageKey] || stageKey,
+          ageSec: Math.floor(state.ageSec || 0),
+          bondLv: Math.max(1, Math.floor(state.bondLv || 1)),
+          careScore: Math.round(computeCareScore()),
+          date: dateStr
+        });
+        state.hallOfFame = state.hallOfFame.slice(0, 20);
       }
       function sfxSad() {
         playTone(440, 0.1, 'triangle', 0.055, 0);
@@ -2352,7 +2422,7 @@
           state.careGoodActions += 1;
           const isNew = markCollected(starter);
           startEvoCutscene(prevStage, starter);
-          sfxEvolve();
+          sfxHatch();
           spawnParticle('sparkle', 8);
           const hMsg = `${state.name} ฟักเป็น ${STAGE_LABELS[starter]} แล้ว!${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
           setToast(hMsg, 'evolve');
@@ -2368,6 +2438,7 @@
           state.stage = chosen;
           state.weight = Math.max(state.weight, 24);
           const isNew = markCollected(chosen);
+          recordHallOfFame(chosen);
           startEvoCutscene(prevStage, chosen);
           sfxEvolve();
           spawnParticle('star', 10);
@@ -2386,6 +2457,7 @@
           state.stage = nextStage;
           state.weight = Math.max(state.weight, isFinal ? 26 : 16);
           const isNew = markCollected(nextStage);
+          if (isFinal) recordHallOfFame(nextStage);
           startEvoCutscene(prevStage, nextStage);
           sfxEvolve();
           spawnParticle(isFinal ? 'star' : 'sparkle', isFinal ? 10 : 8);
@@ -2672,6 +2744,7 @@
             c2.matched = true;
             memoryGame.flipped = [];
             memoryGame.matchedPairs += 1;
+            if (memoryGame.matchedPairs < 4) sfxMatch();
             if (memoryGame.matchedPairs === 4) {
               memoryGame.finished = true;
               const bonus = memoryGame.moves <= 6 ? 4 : 0;
@@ -2680,7 +2753,7 @@
               state.careGoodActions += 1;
               addBondXp(8 + bonus);
               spawnParticle('sparkle', 8);
-              sfxEvolve();
+              sfxWin();
               setToast(`จับคู่ครบใน ${memoryGame.moves} ครั้ง! +12 สุข, +${8 + bonus} ความผูกพัน`);
               saveState();
             }
@@ -3156,7 +3229,7 @@
 
         const groundY = Math.round(canvasH * 0.76);
 
-        // v1.1.0 Live Day/Night Sky Sync (matches local device clock quietly behind sprite)
+        // v1.2.0 Live Day/Night Sky Sync (matches local device clock quietly behind sprite)
         const nowHour = new Date().getHours();
         const isClockNight = nowHour >= 19 || nowHour < 6;
         const isDusk = nowHour >= 17 && nowHour < 19;
@@ -3789,6 +3862,66 @@
         settingsModal.querySelector('button:not(.hidden)')?.focus();
       });
       bindModalDismiss(settingsModal, document.getElementById('closeSettingsBtn'));
+      const sfxVolumeSlider = document.getElementById('sfxVolumeSlider');
+      const sfxVolumeVal = document.getElementById('sfxVolumeVal');
+      function syncVolumeUI() {
+        const pct = Math.round(Math.max(0, Math.min(1, Number(state.sfxVolume ?? 0.8))) * 100);
+        if (sfxVolumeSlider) sfxVolumeSlider.value = String(pct);
+        if (sfxVolumeVal) sfxVolumeVal.textContent = `${pct}%`;
+      }
+      sfxVolumeSlider?.addEventListener('input', () => {
+        state.sfxVolume = Math.max(0, Math.min(1, Number(sfxVolumeSlider.value) / 100));
+        if (state.sfxVolume > 0 && state.muted) state.muted = false;
+        applyAudioBusGain();
+        syncVolumeUI();
+        saveState();
+      });
+      sfxVolumeSlider?.addEventListener('change', () => {
+        if (state.sfxVolume > 0) playTone(660, 0.06, 'square', 0.05, 0, true);
+      });
+      syncVolumeUI();
+
+      function renderHallOfFame() {
+        const hofEl = document.getElementById('hofList');
+        if (!hofEl) return;
+        const rows = Array.isArray(state.hallOfFame) ? state.hallOfFame : [];
+        if (rows.length === 0) {
+          hofEl.innerHTML = `<div class="rounded-lg border p-4 text-center text-[11px]" style="background: var(--item-bg); border-color: var(--body-border); color: var(--text-muted);">ยังไม่มีประวัติร่างสมบูรณ์<br/>เลี้ยงให้ถึงร่างสุดท้ายเพื่อบันทึกใน Hall of Fame!</div>`;
+          return;
+        }
+        hofEl.innerHTML = rows.map((r, i) => `
+          <div class="rounded-lg border px-3 py-2 flex items-center justify-between gap-2 text-[11px]" style="background: var(--item-bg); border-color: var(--body-border);">
+            <div class="min-w-0">
+              <div class="font-bold truncate">#${i + 1} ${escapeHtml(r.name)} • ${escapeHtml(r.label)}</div>
+              <div class="text-[10px] tabular-nums" style="color: var(--text-muted);">อายุ ${formatDurationThai(r.ageSec)} • Lv.${r.bondLv} • ${escapeHtml(r.date || '')}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold tabular-nums shrink-0" style="background: rgba(110, 240, 124, 0.16); color: #6ef07c;">${r.careScore}%</span>
+          </div>
+        `).join('');
+      }
+      function setCharModalTab(tab) {
+        const isHof = tab === 'hof';
+        const tabDex = document.getElementById('tabDexBtn');
+        const tabHof = document.getElementById('tabHofBtn');
+        const gridEl = document.getElementById('charGrid');
+        const hofEl = document.getElementById('hofList');
+        const hintEl = document.getElementById('charDexHint');
+        if (gridEl) gridEl.classList.toggle('hidden', isHof);
+        if (hintEl) hintEl.classList.toggle('hidden', isHof);
+        if (hofEl) hofEl.classList.toggle('hidden', !isHof);
+        if (tabDex) {
+          tabDex.style.background = isHof ? 'var(--item-bg)' : 'var(--accent)';
+          tabDex.style.color = isHof ? 'var(--text-main)' : 'var(--accent-ink)';
+        }
+        if (tabHof) {
+          tabHof.style.background = isHof ? 'var(--accent)' : 'var(--item-bg)';
+          tabHof.style.color = isHof ? 'var(--accent-ink)' : 'var(--text-main)';
+        }
+        if (isHof) renderHallOfFame();
+      }
+      document.getElementById('tabDexBtn')?.addEventListener('click', () => setCharModalTab('dex'));
+      document.getElementById('tabHofBtn')?.addEventListener('click', () => setCharModalTab('hof'));
+
       document.getElementById('exportSaveBtn')?.addEventListener('click', exportSaveFile);
       document.getElementById('importSaveBtn')?.addEventListener('click', () => {
         const inp = document.getElementById('importSaveInput');
