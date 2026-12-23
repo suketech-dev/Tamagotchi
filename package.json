@@ -1,6 +1,6 @@
 {
   "name": "tamagotchi-pocket-pet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Apple HIG Optical Liquid Glass Tamagotchi virtual pet app for Android (Capacitor 8 + Vercel OTA)",
   "engines": {
@@ -8,7 +8,8 @@
   },
   "scripts": {
     "cap:sync": "npx cap sync android",
-    "cap:init-android": "npx cap add android && npx cap sync android"
+    "cap:init-android": "npx cap add android && npx cap sync android",
+    "check:version": "node scripts/check-version.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^8.7.1",
