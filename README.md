@@ -1,11 +1,11 @@
-# Tamagotchi • Pocket Console (`v1.5.0`)
+# Tamagotchi • Pocket Console (`v1.5.1`)
 
 Retro **Game Boy Handheld** virtual pet mobile web & Android app powered by **Capacitor 8 + Vercel Instant OTA + Offline Service Worker + GitHub Actions CI**.
 
 - **Live Web App (OTA):** https://tamagotchi-ten-iota.vercel.app
 - **Android APK / AAB Releases:** https://github.com/suketech-dev/Tamagotchi/releases/latest
 
-## Features (`v1.5.0`)
+## Features (`v1.5.1`)
 
 - **Authentic Retro Game Boy Handheld UI (`10:9`):**
   - Molded handheld shell (`max-width: 396px`, centered on all phone aspect ratios), recessed dark lens bezel, glowing red `POWER` LED, diagonal speaker grille slots, dot-matrix/scanline LCD texture, blocky HP-style stat bars, and 3D tactile press-down buttons with burgundy hero **เกม** button
@@ -24,7 +24,7 @@ Retro **Game Boy Handheld** virtual pet mobile web & Android app powered by **Ca
   - Real-time **Star Catch** + **Jump Guess** mini-games and persistent **Bond Level (`Lv.1+`)**
   - Web Notification API + Native Android Local Notifications (`@capacitor/local-notifications ^8.0.0`)
 - **Offline PWA & Instant OTA:**
-  - Offline Service Worker (`www/sw.js`, cache `tamagotchi-v1.5.0`)
+  - Offline Service Worker (`www/sw.js`, cache `tamagotchi-v1.5.1`)
   - Checks `www/version.json` (`Cache-Control: no-cache`) with `6s` timeout on launch and resume
   - Accessibility: `prefers-reduced-motion`, `prefers-reduced-transparency`, `:focus-visible`, `44×44px` touch targets, `10px+` minimum font floor
 
@@ -35,14 +35,14 @@ Retro **Game Boy Handheld** virtual pet mobile web & Android app powered by **Ca
 │   ├── icon.png                 # 1024×1024 master launcher icon
 │   └── icon-foreground.png      # Android adaptive icon foreground
 ├── www/
-│   ├── index.html               # Single-file Game Boy Pocket Console app (v1.5.0)
+│   ├── index.html               # Single-file Game Boy Pocket Console app (v1.5.1)
 │   ├── manifest.json            # Fullscreen PWA manifest (#0d0d13)
-│   ├── sw.js                    # Offline Service Worker (tamagotchi-v1.5.0)
-│   ├── version.json             # Single source of truth for OTA & APK version (1.5.0)
+│   ├── sw.js                    # Offline Service Worker (tamagotchi-v1.5.1)
+│   ├── version.json             # Single source of truth for OTA & APK version (1.5.1)
 │   ├── icon-192.png
 │   ├── icon-512.png
 │   └── apple-touch-icon.png
-├── package.json                 # v1.5.0
+├── package.json                 # v1.5.1
 ├── capacitor.config.json        # Capacitor 8 (com.pocket.tamagotchi) Instant OTA config
 ├── vercel.json                  # no-cache & security headers for Instant OTA
 └── .github/workflows/android.yml
@@ -51,7 +51,7 @@ Retro **Game Boy Handheld** virtual pet mobile web & Android app powered by **Ca
 ## Versioning & Release Flow (SemVer 2.0.0)
 
 1. Update `www/version.json` (single source of truth), `www/sw.js`, `package.json`, `README.md`, and `APP_VERSION` / `CHANGELOG_NOTES` in `www/index.html` to the same SemVer string.
-2. Commit, push to `main`, and push the release tag (e.g. `v1.5.0`):
+2. Commit, push to `main`, and push the release tag (e.g. `v1.5.1`):
    - **Vercel** deploys instantly to https://tamagotchi-ten-iota.vercel.app
    - **GitHub Actions** syncs Android `versionName` / `versionCode` and builds `Tamagotchi.apk` (and `Tamagotchi.aab` when signing secrets are set).
 
@@ -67,4 +67,4 @@ GitHub Actions automatically builds a signed `Tamagotchi.apk` and `Tamagotchi.aa
 ## Force Update (`www/version.json`)
 To force older clients to update before continuing play, edit `www/version.json` and deploy:
 - Set `"forceUpdate": true` to lock all versions older than `"version"`, **or**
-- Raise `"minVersion"` (e.g. `"minVersion": "1.5.0"`) to lock every client below that version.
+- Raise `"minVersion"` (e.g. `"minVersion": "1.5.1"`) to lock every client below that version.

@@ -30,6 +30,9 @@ jobs:
       - name: Verify version parity across project files
         run: npm run check:version
 
+      - name: Run save migration and force update tests
+        run: npm run test:migrations
+
       - name: Install dependencies
         run: npm install
 

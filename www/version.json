@@ -1,11 +1,11 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "minVersion": "1.0.0",
   "forceUpdate": false,
   "releasedAt": "2026-12-23",
   "notes": [
-    "Game Feel & Juice: เพิ่ม squash-and-stretch, micro-shake แบบ decaying trauma และป้ายตัวเลขพิกเซลลอยเหนือสัตว์เลี้ยงทุกแอ็กชัน",
-    "Petting Combo: ลูบหัวต่อเนื่องภายใน 10 วินาทีเพื่อสะสมคอมโบ รับโบนัส Bond XP และเอฟเฟกต์หัวใจทุกๆ 3 ครั้ง",
-    "Daily Care Goals: ภารกิจดูแลรายวัน 3 ข้อในหน้าศูนย์การดูแล ทำครบรับ +20 ความผูกพันอัตโนมัติ (Save Migration v3 → v4)"
+    "WCAG 2.1 AA Contrast & Focus Polish: ปรับสีสถานะ OK/SHINY ข้ามทั้ง 3 ธีม (อ่านชัดบนธีมสว่าง alabaster และ sage) และเพิ่มกรอบ :focus-visible ชัดเจน",
+    "Save Integrity Fix: ปรับ sanitizeLoadedSave() ให้อ่านจาก migrated object ครบทุกฟิลด์ และคงภารกิจรายวัน (state.daily) ข้ามการรีเซ็ตไข่",
+    "Automated Migration Test CI: เพิ่มสคริปต์ทดสอบ save migration และ Force Update policy matrix อัตโนมัติใน GitHub Actions"
   ]
 }

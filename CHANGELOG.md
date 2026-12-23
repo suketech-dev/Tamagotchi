@@ -4,6 +4,16 @@ All notable changes to **Tamagotchi • Pocket Console** are documented in this 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1] - 2026-12-23
+### Fixed
+- **Save Integrity (`sanitizeLoadedSave`)**: Standardized all fields in `merged` to read from migrated `working` instead of mixing `parsed`.
+- **Egg Reset Preservation**: `confirmResetBtn` now preserves `state.daily` progress across egg resets.
+- **WCAG 2.1 AA Contrast Across All 3 Themes**: Added semantic `--ok-*` and `--shiny-*` CSS tokens for `alabaster`, `sage`, and `graphite` themes so status/SHINY badges stay crisp on light backgrounds.
+- **Keyboard Accessibility**: Added global `:focus-visible` outlines for buttons, inputs, and focusable controls.
+
+### Added
+- **Automated Migration & Force Update Test (`scripts/test-migrations.mjs`)**: Wired into `package.json` (`npm run test:migrations`) and GitHub Actions CI (`android.yml`).
+
 ## [1.5.0] - 2026-12-23
 ### Added
 - **Game Feel & Juice**: Added eased squash-and-stretch sprite animations, decaying quadratic trauma micro-shake (`maxOffset = 4px`), and crisp floating pixel feedback pop-ups (`+24 HGR`, `+14 HPY`, `CLEAN!`, `+30 HP`, `+2 BOND`, `COMBO x3!`, `DAILY +20`). Respects `prefers-reduced-motion`.
