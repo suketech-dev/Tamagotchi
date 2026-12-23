@@ -4,6 +4,16 @@ All notable changes to **Tamagotchi • Pocket Console** are documented in this 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-23
+
+### Added
+- **Live Day/Night & Sleep Cycle:** LCD ambient sky now syncs with local device clock (morning/day pixel sun & clouds, 17:00–18:59 subtle warm dusk horizon, 19:00–05:59 starry night & moon) plus gentle bedtime nudge after 22:00 when energy `< 65%`.
+- **Backup / Restore Save (JSON):** Added Export/Import Save buttons in Settings with `saveVersion: 1`, automatic `.bak` backup slot before writes, schema sanitization, and rejection of newer save versions.
+- **Mini-Game #3 (Memory Match / จับคู่พิกเซล 4×2):** Pure board state puzzle with input lock during card flip-back (`650ms`), Bond XP bonus for `<= 6` moves, and restart/exit controls.
+
+### Changed
+- Synced all version references and service worker cache (`tamagotchi-v1.1.0`) to `1.1.0`.
+
 ## [1.0.1] - 2026-12-23
 
 ### Added

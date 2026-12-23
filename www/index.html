@@ -800,7 +800,7 @@
     <div class="relative z-10 flex flex-col items-center gap-1.5 text-center">
       <div class="flex items-center gap-2">
         <span class="pixel-font text-[19px] font-bold tracking-wide" style="color: var(--text-main);">POCKET PET</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v1.0.1</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v1.1.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกโปเกมอน</span>
@@ -862,7 +862,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v1.0.1</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v1.1.0</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -1122,13 +1122,25 @@
         <button id="muteBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--item-bg); color: var(--text-main);" aria-label="เปิดหรือปิดเสียง"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
       </div>
 
-      <button id="resetBtn" type="button" class="mt-1 w-full min-h-[44px] rounded-full text-xs font-semibold flex items-center justify-center gap-1.5 transition active:opacity-80" style="background: var(--accent-soft); color: var(--text-main);" aria-label="เริ่มเลี้ยงไข่ใบใหม่">
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t" style="border-color: var(--sep);">
+        <button id="exportSaveBtn" type="button" class="min-h-[40px] rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 border transition active:opacity-80" style="background: var(--item-bg); border-color: var(--body-border); color: var(--text-main);" aria-label="สำรองไฟล์เซฟ JSON">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>สำรองเซฟ</span>
+        </button>
+        <button id="importSaveBtn" type="button" class="min-h-[40px] rounded-lg text-[11px] font-semibold flex items-center justify-center gap-1.5 border transition active:opacity-80" style="background: var(--item-bg); border-color: var(--body-border); color: var(--text-main);" aria-label="กู้คืนไฟล์เซฟ JSON">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span>กู้คืนเซฟ</span>
+        </button>
+        <input id="importSaveInput" type="file" accept="application/json,.json" class="hidden" aria-hidden="true" />
+      </div>
+
+      <button id="resetBtn" type="button" class="mt-1 w-full min-h-[44px] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition active:opacity-80" style="background: var(--accent-soft); color: var(--text-main);" aria-label="เริ่มเลี้ยงไข่ใบใหม่">
         <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
         <span>เริ่มเลี้ยงไข่ใบใหม่</span>
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v1.0.1</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v1.1.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -1146,7 +1158,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v1.0.1</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v1.1.0</span>
       </div>
       <div class="rounded-lg p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -1163,11 +1175,14 @@
       'use strict';
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
-      const APP_VERSION = '1.0.1';
+      const STORAGE_BAK_KEY = `${STORAGE_KEY}_bak`;
+      const SAVE_VERSION = 1;
+      const APP_VERSION = '1.1.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'เพิ่ม CHANGELOG.md และสคริปต์ตรวจเลขเวอร์ชันอัตโนมัติ (npm run check:version) ป้องกันไฟล์เวอร์ชันไม่ตรงกัน',
-        'ผูกด่านตรวจเลขเวอร์ชันเข้ากับ GitHub Actions CI ก่อนบิลด์ APK/AAB ทุกครั้ง'
+        'Live Day/Night Sky Sync: ท้องฟ้า/พระอาทิตย์/แสงเย็น/ดวงดาวบนจอ LCD ปรับตามเวลาจริงของเครื่อง พร้อมเตือนเวลานอน',
+        'Backup / Restore Save (JSON): ปุ่มสำรอง-กู้คืนไฟล์เซฟในหน้าตั้งค่า พร้อม saveVersion และเซฟสำรองอัตโนมัติ (.bak)',
+        'Mini-Game #3 (จับคู่พิกเซล 4×2): เกมจับคู่สไตล์ Game Boy พร้อมระบบล็อกอินพุตกันกดรัวและรางวัล Bond XP'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
@@ -1426,70 +1441,163 @@
       let canvasW = 300;
       let canvasH = 225;
 
+      function sanitizeLoadedSave(parsed) {
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error('INVALID_SAVE');
+        }
+        const sv = Math.floor(Number(parsed.saveVersion || 1));
+        if (sv > SAVE_VERSION) {
+          throw new Error('NEWER_SAVE_VERSION');
+        }
+        const def = defaultState();
+        const merged = {
+          ...def,
+          ...parsed,
+          saveVersion: SAVE_VERSION,
+          name: String(parsed.name || def.name).slice(0, 14),
+          hunger: clamp(Number(parsed.hunger ?? def.hunger)),
+          happy: clamp(Number(parsed.happy ?? def.happy)),
+          energy: clamp(Number(parsed.energy ?? def.energy)),
+          clean: clamp(Number(parsed.clean ?? def.clean)),
+          health: clamp(Number(parsed.health ?? def.health)),
+          poops: Math.max(0, Math.min(4, Math.floor(Number(parsed.poops) || 0))),
+          ageSec: Math.max(0, Number(parsed.ageSec) || 0),
+          bondXp: Math.max(0, Number(parsed.bondXp) || 0),
+          bondLv: Math.max(1, Math.floor(Number(parsed.bondLv) || 1)),
+          careMode: parsed.careMode === 'normal' ? 'normal' : 'hard',
+          notificationsEnabled: Boolean(parsed.notificationsEnabled),
+          careStreak: Math.max(0, Number(parsed.careStreak) || 0),
+          alertLog: Array.isArray(parsed.alertLog) ? parsed.alertLog.slice(0, 12) : [],
+          collection: Array.isArray(parsed.collection)
+            ? parsed.collection.filter((k) => ALL_POKEMON.includes(k))
+            : [],
+          lastSavedAt: Date.now()
+        };
+        if (!VALID_STAGES.has(merged.stage)) {
+          merged.stage = 'egg';
+          merged.ageSec = 0;
+          merged.eggWarmth = 0;
+          merged.poops = 0;
+          merged.sick = false;
+        }
+        return merged;
+      }
+
       function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultState();
-          const parsed = JSON.parse(raw);
-          const def = defaultState();
-          const merged = {
-            ...def,
-            ...parsed,
-            careMode: parsed.careMode === 'normal' ? 'normal' : 'hard',
-            notificationsEnabled: Boolean(parsed.notificationsEnabled),
-            careStreak: Math.max(0, Number(parsed.careStreak) || 0),
-            alertLog: Array.isArray(parsed.alertLog) ? parsed.alertLog.slice(0, 12) : [],
-            collection: Array.isArray(parsed.collection)
-              ? parsed.collection.filter((k) => ALL_POKEMON.includes(k))
-              : [],
-            lastSavedAt: Date.now()
-          };
-          if (!VALID_STAGES.has(merged.stage)) {
-            merged.stage = 'egg';
-            merged.ageSec = 0;
-            merged.eggWarmth = 0;
-            merged.poops = 0;
-            merged.sick = false;
-          }
-          if (parsed.lastSavedAt && merged.stage !== 'egg' && merged.stage !== 'ghost') {
-            const elapsedSec = Math.min(1800, Math.max(0, Math.floor((Date.now() - parsed.lastSavedAt) / 1000)));
-            if (elapsedSec >= 30) {
-              const eff = elapsedSec * 0.25;
-              if (!merged.lightsOn) {
-                merged.energy = clamp(merged.energy + 1.0 * eff);
-                merged.hunger = clamp(merged.hunger - 0.06 * eff);
-                merged.clean = clamp(merged.clean - 0.04 * eff);
-              } else {
-                merged.hunger = clamp(merged.hunger - 0.22 * eff);
-                merged.happy = clamp(merged.happy - 0.16 * eff);
-                merged.energy = clamp(merged.energy - 0.12 * eff);
-                merged.clean = clamp(merged.clean - 0.10 * eff);
-                if (elapsedSec >= 240 && merged.poops < 4) {
-                  merged.poops = Math.min(4, merged.poops + Math.floor(elapsedSec / 300));
+        const candidates = [STORAGE_KEY, STORAGE_BAK_KEY];
+        for (let ci = 0; ci < candidates.length; ci++) {
+          try {
+            const raw = localStorage.getItem(candidates[ci]);
+            if (!raw) continue;
+            const parsed = JSON.parse(raw);
+            const merged = sanitizeLoadedSave(parsed);
+            if (ci === 1) {
+              setTimeout(() => setToast('กู้คืนข้อมูลจากเซฟสำรองอัตโนมัติแล้ว'), 900);
+            }
+            if (parsed.lastSavedAt && merged.stage !== 'egg' && merged.stage !== 'ghost') {
+              const elapsedSec = Math.min(1800, Math.max(0, Math.floor((Date.now() - parsed.lastSavedAt) / 1000)));
+              if (elapsedSec >= 30) {
+                const eff = elapsedSec * 0.25;
+                if (!merged.lightsOn) {
+                  merged.energy = clamp(merged.energy + 1.0 * eff);
+                  merged.hunger = clamp(merged.hunger - 0.06 * eff);
+                  merged.clean = clamp(merged.clean - 0.04 * eff);
+                } else {
+                  merged.hunger = clamp(merged.hunger - 0.22 * eff);
+                  merged.happy = clamp(merged.happy - 0.16 * eff);
+                  merged.energy = clamp(merged.energy - 0.12 * eff);
+                  merged.clean = clamp(merged.clean - 0.10 * eff);
+                  if (elapsedSec >= 240 && merged.poops < 4) {
+                    merged.poops = Math.min(4, merged.poops + Math.floor(elapsedSec / 300));
+                  }
+                }
+                if (!merged.sick && merged.hunger >= 25 && merged.clean >= 25) {
+                  merged.ageSec += Math.min(1800, Math.floor(elapsedSec * 0.4));
+                }
+                if (merged.hunger < 15 || merged.clean < 20 || merged.poops >= 3) {
+                  merged.sick = true;
+                  merged.health = Math.max(20, clamp(merged.health - 0.15 * eff));
                 }
               }
-              if (!merged.sick && merged.hunger >= 25 && merged.clean >= 25) {
-                merged.ageSec += Math.min(1800, Math.floor(elapsedSec * 0.4));
-              }
-              if (merged.hunger < 15 || merged.clean < 20 || merged.poops >= 3) {
-                merged.sick = true;
-                merged.health = Math.max(20, clamp(merged.health - 0.15 * eff));
-              }
             }
+            return merged;
+          } catch {
+            // Try .bak key next
           }
-          return merged;
-        } catch {
-          return defaultState();
         }
+        return defaultState();
       }
 
       function saveState() {
         try {
+          const prevRaw = localStorage.getItem(STORAGE_KEY);
+          if (prevRaw) {
+            localStorage.setItem(STORAGE_BAK_KEY, prevRaw);
+          }
+          state.saveVersion = SAVE_VERSION;
           state.lastSavedAt = Date.now();
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch {
-          // ignore
+          // ignore storage quota / private mode
         }
+      }
+
+      function exportSaveFile() {
+        try {
+          saveState();
+          const payload = {
+            app: 'tamagotchi-pocket-console',
+            appVersion: APP_VERSION,
+            saveVersion: SAVE_VERSION,
+            exportedAt: new Date().toISOString(),
+            data: state
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `tamagotchi-save-v${APP_VERSION}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          setToast(`สำรองเซฟเป็นไฟล์ tamagotchi-save-v${APP_VERSION}.json แล้ว`);
+          sfxConfirm();
+        } catch {
+          setToast('ไม่สามารถสำรองไฟล์เซฟได้');
+        }
+      }
+
+      function handleImportSaveFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsedWrap = JSON.parse(String(reader.result || ''));
+            const candidate = (parsedWrap && typeof parsedWrap === 'object' && parsedWrap.data && typeof parsedWrap.data === 'object')
+              ? parsedWrap.data
+              : parsedWrap;
+            const next = sanitizeLoadedSave(candidate);
+            const prevRaw = localStorage.getItem(STORAGE_KEY);
+            if (prevRaw) localStorage.setItem(STORAGE_BAK_KEY, prevRaw);
+            state = next;
+            saveState();
+            applyTheme(state.theme);
+            renderUI();
+            if (typeof refreshSplashSprite === 'function') refreshSplashSprite();
+            setToast(`กู้คืนเซฟของ ${state.name} สำเร็จ!`);
+            sfxEvolve();
+            closeSettingsModal();
+          } catch (err) {
+            if (err && err.message === 'NEWER_SAVE_VERSION') {
+              setToast('ไฟล์เซฟนี้มาจากเวอร์ชันใหม่กว่า กรุณาอัปเดตแอปก่อน');
+            } else {
+              setToast('ไฟล์เซฟไม่ถูกต้องหรือเสียหาย');
+            }
+            sfxError();
+          }
+        };
+        reader.readAsText(file, 'utf-8');
       }
 
       // -------------------- Audio --------------------
@@ -2293,6 +2401,10 @@
         const dt = state.speed;
         const evoMult = isGrowthPaused() ? 0 : (isTopCareCondition() ? 1.25 : 1.0);
         state.ageSec += dt * evoMult;
+        const curHr = new Date().getHours();
+        if ((curHr >= 22 || curHr < 5) && state.stage !== 'egg' && state.lightsOn && state.energy < 65 && Math.random() < 0.004) {
+          setToast(`ดึกแล้ว ปิดไฟให้ ${state.name} พักผ่อนไหม`);
+        }
 
         if (state.stage === 'egg') {
           evolveIfReady();
@@ -2375,7 +2487,7 @@
         }
 
         saveState();
-        renderUI(uiMode === 'feedMenu' || uiMode === 'game' || uiMode === 'gameMenu' || uiMode === 'catchGame');
+        renderUI(uiMode === 'feedMenu' || uiMode === 'game' || uiMode === 'gameMenu' || uiMode === 'catchGame' || uiMode === 'memoryGame');
       }
 
       function startSimLoop() {
@@ -2495,13 +2607,98 @@
         if (state.stage === 'egg') { warmEgg(); return; }
         if (!state.lightsOn) { setToast('เปิดไฟก่อนเล่นเกมนะ'); sfxAlert(); return; }
         if (state.energy < 15) { setToast(`${state.name} ง่วงเกินไป ปิดไฟนอนก่อนนะ`); sfxAlert(); return; }
-        if (uiMode === 'gameMenu') { uiMode = 'home'; sfxBack(); renderUI(); return; }
+        if (uiMode === 'gameMenu' || uiMode === 'memoryGame') { memoryGame = null; uiMode = 'home'; sfxBack(); renderUI(); return; }
         clearGameTimer();
         catchGame = null;
         gameState = null;
         uiMode = 'gameMenu';
         sfxClick();
         renderUI();
+      }
+
+      let memoryGame = null;
+      const MEMORY_SYMBOLS = ['A', 'B', 'X', 'Y'];
+
+      function createMemoryDeck() {
+        const pool = ['bulbasaur', 'charmander', 'squirtle', 'pikachu', 'eevee', 'jigglypuff', 'meowth', 'psyduck'];
+        const chosen = [];
+        for (const k of state.collection) {
+          if (chosen.length < 4 && !chosen.includes(k)) chosen.push(k);
+        }
+        for (const k of pool) {
+          if (chosen.length < 4 && !chosen.includes(k)) chosen.push(k);
+        }
+        const deck = chosen.flatMap((key, pairId) => [
+          { id: pairId * 2, pairId, key, symbol: MEMORY_SYMBOLS[pairId], label: STAGE_LABELS[key] || key, revealed: false, matched: false },
+          { id: pairId * 2 + 1, pairId, key, symbol: MEMORY_SYMBOLS[pairId], label: STAGE_LABELS[key] || key, revealed: false, matched: false }
+        ]);
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+        }
+        return deck;
+      }
+
+      function launchMemoryGame() {
+        if (state.stage === 'egg' || state.stage === 'ghost' || !state.lightsOn) return;
+        memoryGame = {
+          cards: createMemoryDeck(),
+          flipped: [],
+          moves: 0,
+          matchedPairs: 0,
+          locked: false,
+          finished: false
+        };
+        uiMode = 'memoryGame';
+        sfxConfirm();
+        renderUI();
+      }
+
+      function flipMemoryCard(cardIdx) {
+        if (!memoryGame || memoryGame.locked || memoryGame.finished) return;
+        const card = memoryGame.cards[cardIdx];
+        if (!card || card.revealed || card.matched) return;
+        card.revealed = true;
+        memoryGame.flipped.push(cardIdx);
+        sfxConfirm();
+
+        if (memoryGame.flipped.length === 2) {
+          memoryGame.moves += 1;
+          const [i1, i2] = memoryGame.flipped;
+          const c1 = memoryGame.cards[i1];
+          const c2 = memoryGame.cards[i2];
+          if (c1.pairId === c2.pairId) {
+            c1.matched = true;
+            c2.matched = true;
+            memoryGame.flipped = [];
+            memoryGame.matchedPairs += 1;
+            if (memoryGame.matchedPairs === 4) {
+              memoryGame.finished = true;
+              const bonus = memoryGame.moves <= 6 ? 4 : 0;
+              state.happy = clamp(state.happy + 12);
+              state.energy = clamp(state.energy - 8);
+              state.careGoodActions += 1;
+              addBondXp(8 + bonus);
+              spawnParticle('sparkle', 8);
+              sfxEvolve();
+              setToast(`จับคู่ครบใน ${memoryGame.moves} ครั้ง! +12 สุข, +${8 + bonus} ความผูกพัน`);
+              saveState();
+            }
+          } else {
+            memoryGame.locked = true;
+            renderOverlay();
+            setTimeout(() => {
+              if (!memoryGame) return;
+              c1.revealed = false;
+              c2.revealed = false;
+              memoryGame.flipped = [];
+              memoryGame.locked = false;
+              if (uiMode === 'memoryGame') renderOverlay();
+            }, 650);
+            return;
+          }
+        }
+        renderOverlay();
       }
 
       function launchJumpGame() {
@@ -2693,19 +2890,23 @@
           lcdOverlay.innerHTML = `
             <div class="glass-sheet px-4 py-3.5 w-[88%] max-w-[280px] flex flex-col gap-2">
               <div class="flex items-center justify-between pb-1.5" style="border-bottom: 0.5px solid var(--sep);">
-                <span class="text-xs font-bold">เลือกมินิเกม v4</span>
+                <span class="text-xs font-bold">เลือกมินิเกม</span>
                 <button type="button" id="ovCloseGameMenu" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold" style="background: var(--item-bg); color: var(--text-main);">ปิด</button>
               </div>
               <button type="button" id="ovStartCatch" class="w-full px-3.5 min-h-[44px] rounded-full text-xs font-semibold flex items-center justify-between transition active:scale-95" style="background: var(--accent-glass); color: var(--accent-ink);">
                 <span>รับดาวตก (ใหม่)</span><span class="text-[11px] opacity-90">15 วิ</span>
               </button>
-              <button type="button" id="ovStartJump" class="w-full px-3.5 min-h-[44px] rounded-full text-xs font-semibold flex items-center justify-between transition active:scale-95" style="background: var(--item-bg); color: var(--text-main);">
+              <button type="button" id="ovStartJump" class="w-full px-3.5 min-h-[44px] rounded-lg text-xs font-semibold flex items-center justify-between transition active:scale-95" style="background: var(--item-bg); color: var(--text-main);">
                 <span>ทายทางกระโดด</span><span class="text-[11px] opacity-75">5 รอบ</span>
+              </button>
+              <button type="button" id="ovStartMemory" class="w-full px-3.5 min-h-[44px] rounded-lg text-xs font-semibold flex items-center justify-between transition active:scale-95" style="background: var(--item-bg); color: var(--text-main);">
+                <span>จับคู่พิกเซล</span><span class="text-[11px] opacity-75">4×2</span>
               </button>
             </div>
           `;
           document.getElementById('ovStartCatch')?.addEventListener('click', launchStarCatchGame);
           document.getElementById('ovStartJump')?.addEventListener('click', launchJumpGame);
+          document.getElementById('ovStartMemory')?.addEventListener('click', launchMemoryGame);
           document.getElementById('ovCloseGameMenu')?.addEventListener('click', () => { uiMode = 'home'; sfxBack(); renderUI(); });
           return;
         }
@@ -2724,6 +2925,46 @@
           `;
           document.getElementById('ovLeft')?.addEventListener('click', () => pickGameDirection('left'));
           document.getElementById('ovRight')?.addEventListener('click', () => pickGameDirection('right'));
+          return;
+        }
+
+        if (uiMode === 'memoryGame' && memoryGame) {
+          const cardsHtml = memoryGame.cards.map((c, idx) => {
+            const open = c.revealed || c.matched;
+            const bg = c.matched
+              ? 'rgba(110, 240, 124, 0.22)'
+              : open
+                ? 'var(--accent-soft)'
+                : 'var(--item-bg)';
+            const border = c.matched
+              ? '#6ef07c'
+              : open
+                ? 'var(--accent)'
+                : 'var(--body-border)';
+            const shortName = escapeHtml(String(c.label).slice(0, 6));
+            return `<button type="button" data-mem-idx="${idx}" class="h-14 rounded-lg border-2 flex flex-col items-center justify-center text-center transition active:scale-95" style="background:${bg}; border-color:${border}; color:var(--text-main);" ${open ? 'aria-pressed="true"' : 'aria-pressed="false"'}>
+              <span class="pixel-font text-sm font-bold leading-none">${open ? c.symbol : '?'}</span>
+              <span class="text-[10px] leading-tight mt-0.5 truncate max-w-[92%]">${open ? shortName : ''}</span>
+            </button>`;
+          }).join('');
+          lcdOverlay.innerHTML = `
+            <div class="glass-sheet p-2.5 w-[92%] max-w-[300px] flex flex-col gap-2 pointer-events-auto">
+              <div class="flex items-center justify-between text-[11px] font-bold tabular-nums px-1">
+                <span>จับคู่ ${memoryGame.matchedPairs}/4</span>
+                <span>เปิด ${memoryGame.moves} ครั้ง</span>
+              </div>
+              <div class="grid grid-cols-4 gap-1.5">${cardsHtml}</div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="memRestartBtn" class="flex-1 min-h-[36px] rounded-lg text-[11px] font-semibold border transition active:scale-95" style="background: var(--accent); border-color: var(--btn-border); color: var(--accent-ink);">${memoryGame.finished ? 'เล่นอีกครั้ง' : 'เริ่มใหม่'}</button>
+                <button type="button" id="memExitBtn" class="px-3.5 min-h-[36px] rounded-lg text-[11px] font-semibold border transition active:scale-95" style="background: var(--item-bg); border-color: var(--body-border); color: var(--text-main);">ออก</button>
+              </div>
+            </div>
+          `;
+          lcdOverlay.querySelectorAll('[data-mem-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => flipMemoryCard(Number(btn.dataset.memIdx)));
+          });
+          document.getElementById('memRestartBtn')?.addEventListener('click', launchMemoryGame);
+          document.getElementById('memExitBtn')?.addEventListener('click', () => { memoryGame = null; uiMode = 'home'; sfxBack(); renderUI(); });
           return;
         }
 
@@ -2915,19 +3156,34 @@
 
         const groundY = Math.round(canvasH * 0.76);
 
-        // v4.0 Living Ambient Sky (drifting pixel clouds in daylight, stars & moon at night)
-        if (night) {
+        // v1.1.0 Live Day/Night Sky Sync (matches local device clock quietly behind sprite)
+        const nowHour = new Date().getHours();
+        const isClockNight = nowHour >= 19 || nowHour < 6;
+        const isDusk = nowHour >= 17 && nowHour < 19;
+        const skyNight = night || isClockNight;
+        if (isDusk && !night) {
+          const duskGrad = ctx.createLinearGradient(0, 0, 0, Math.round(canvasH * 0.55));
+          duskGrad.addColorStop(0, 'rgba(255, 138, 92, 0.14)');
+          duskGrad.addColorStop(1, 'rgba(255, 138, 92, 0)');
+          ctx.fillStyle = duskGrad;
+          ctx.fillRect(0, 0, canvasW, Math.round(canvasH * 0.55));
+        }
+        if (skyNight) {
           const stars = [[0.14,0.16,0.2],[0.32,0.12,1.5],[0.54,0.20,2.7],[0.76,0.14,0.9],[0.86,0.28,3.3]];
+          const starAlpha = night ? 0.55 : 0.36;
           for (const [sx, sy, ph] of stars) {
-            ctx.fillStyle = 'rgba(245, 245, 247, ' + (0.25 + 0.55 * Math.abs(Math.sin(animTime * 2.2 + ph))).toFixed(2) + ')';
+            ctx.fillStyle = 'rgba(245, 245, 247, ' + (0.18 + starAlpha * Math.abs(Math.sin(animTime * 2.0 + ph))).toFixed(2) + ')';
             ctx.fillRect(Math.round(canvasW * sx), Math.round(canvasH * sy), 3, 3);
           }
-          // Subtle pixel crescent moon
           const mx = Math.round(canvasW * 0.84), my = Math.round(canvasH * 0.16);
-          ctx.fillStyle = 'rgba(255, 242, 185, 0.85)';
+          ctx.fillStyle = night ? 'rgba(255, 242, 185, 0.85)' : 'rgba(255, 242, 185, 0.58)';
           ctx.fillRect(mx, my, 6, 3); ctx.fillRect(mx - 3, my + 3, 6, 6); ctx.fillRect(mx, my + 9, 6, 3);
         } else {
-          const cCol = document.body.dataset.theme === 'graphite' ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.55)';
+          const sunX = Math.round(canvasW * 0.82), sunY = Math.round(canvasH * 0.14);
+          ctx.fillStyle = isDusk ? 'rgba(255, 168, 92, 0.48)' : 'rgba(255, 224, 120, 0.42)';
+          ctx.fillRect(sunX + 3, sunY, 6, 12);
+          ctx.fillRect(sunX, sunY + 3, 12, 6);
+          const cCol = document.body.dataset.theme === 'graphite' ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.52)';
           ctx.fillStyle = cCol;
           for (let ci = 0; ci < 2; ci++) {
             const cw = canvasW + 60;
@@ -3268,7 +3524,7 @@
         addBondXp(2);
         setToast(`ลูบหัว ${state.name} แล้ว (+2 สุข • Lv.${getBondLevel()})`);
         saveState();
-        renderUI(uiMode === 'feedMenu' || uiMode === 'game' || uiMode === 'gameMenu' || uiMode === 'catchGame');
+        renderUI(uiMode === 'feedMenu' || uiMode === 'game' || uiMode === 'gameMenu' || uiMode === 'catchGame' || uiMode === 'memoryGame');
       });
 
       document.getElementById('qaMeal').addEventListener('click', () => doFeed('meal'));
@@ -3533,6 +3789,15 @@
         settingsModal.querySelector('button:not(.hidden)')?.focus();
       });
       bindModalDismiss(settingsModal, document.getElementById('closeSettingsBtn'));
+      document.getElementById('exportSaveBtn')?.addEventListener('click', exportSaveFile);
+      document.getElementById('importSaveBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('importSaveInput');
+        if (inp) { inp.value = ''; inp.click(); }
+      });
+      document.getElementById('importSaveInput')?.addEventListener('change', (e) => {
+        const file = e.target && e.target.files ? e.target.files[0] : null;
+        if (file) handleImportSaveFile(file);
+      });
       resetBtn.addEventListener('click', () => {
         sfxClick();
         settingsModal.classList.add('hidden');
