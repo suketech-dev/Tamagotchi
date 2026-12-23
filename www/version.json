@@ -1,11 +1,11 @@
 {
-  "version": "1.5.1",
+  "version": "2.0.0",
   "minVersion": "1.0.0",
   "forceUpdate": false,
   "releasedAt": "2026-12-23",
   "notes": [
-    "WCAG 2.1 AA Contrast & Focus Polish: ปรับสีสถานะ OK/SHINY ข้ามทั้ง 3 ธีม (อ่านชัดบนธีมสว่าง alabaster และ sage) และเพิ่มกรอบ :focus-visible ชัดเจน",
-    "Save Integrity Fix: ปรับ sanitizeLoadedSave() ให้อ่านจาก migrated object ครบทุกฟิลด์ และคงภารกิจรายวัน (state.daily) ข้ามการรีเซ็ตไข่",
-    "Automated Migration Test CI: เพิ่มสคริปต์ทดสอบ save migration และ Force Update policy matrix อัตโนมัติใน GitHub Actions"
+    "Official Final Release: ครบทุกฟีเจอร์หลัก (33 สายพันธุ์, Shiny Rare Variant, 3 มินิเกม, Daily Goals, Hall of Fame, Chiptune SFX 12 เสียง)",
+    "Production Ready: ระบบ Force Update แบบแยกบังคับ/ทั่วไป, Safe SW Refresh, Backup/Restore JSON และ Automated Migration Tests ใน CI",
+    "Retro Game Boy Edition: หน้าจอ 10:9 สมส่วน 3 ธีมผ่าน WCAG 2.1 AA, :focus-visible ชัดเจน และรองรับลดการเคลื่อนไหวเต็มรูปแบบ"
   ]
 }

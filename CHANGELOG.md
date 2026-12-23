@@ -4,6 +4,17 @@ All notable changes to **Tamagotchi • Pocket Console** are documented in this 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-23
+### Final Official Release
+- Closed out the production roadmap cleanly with all core features, tests, and documentation complete:
+  - Retro Game Boy Handheld UI (`10:9` locked LCD, 3 WCAG 2.1 AA themes, zero emojis, `:focus-visible`).
+  - 33 `1:1` native pixel Pokémon sprites, **Shiny Rare Variant**, **Live Day/Night Sky Sync**, and **Hall of Fame** (`20` entries).
+  - 3 Mini-Games (`Guess`, `Star Catch`, `Memory Match 4×2`), **Game Feel & Juice** (squash-and-stretch, trauma micro-shake, floating pop-ups), **Petting Combo**, and **Daily Care Goals**.
+  - 12 Chiptune 8-bit SFX with Master Gain Bus + volume slider.
+  - **Force Update System** (`minVersion` / `forceUpdate`) + Safe SW Refresh + Auto Re-check.
+  - **Save Schema v4** with `.bak` fallback, Backup/Restore JSON, and automated CI checks (`npm run check:version` + `npm run test:migrations`).
+- Deferred Multi-Slot Care and Native Android Home Screen Widget to optional `v2.1+`.
+
 ## [1.5.1] - 2026-12-23
 ### Fixed
 - **Save Integrity (`sanitizeLoadedSave`)**: Standardized all fields in `merged` to read from migrated `working` instead of mixing `parsed`.

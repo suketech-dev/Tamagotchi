@@ -87,9 +87,9 @@ assert.throws(() => migrateSave({ saveVersion: 99 }), /NEWER_SAVE_VERSION/);
 assert.throws(() => migrateSave(null), /INVALID_SAVE/);
 assert.throws(() => migrateSave([]), /INVALID_SAVE/);
 
-assert.deepEqual(evalForceUpdate('1.5.1', { version: '1.5.1', minVersion: '1.0.0', forceUpdate: false }), { showModal: false, forceRequired: false });
-assert.deepEqual(evalForceUpdate('1.5.0', { version: '1.5.1', minVersion: '1.0.0', forceUpdate: false }), { showModal: true, forceRequired: false });
-assert.deepEqual(evalForceUpdate('1.5.0', { version: '1.5.1', minVersion: '1.0.0', forceUpdate: true }), { showModal: true, forceRequired: true });
-assert.deepEqual(evalForceUpdate('1.2.0', { version: '1.5.1', minVersion: '1.5.0', forceUpdate: false }), { showModal: true, forceRequired: true });
+assert.deepEqual(evalForceUpdate('2.0.0', { version: '2.0.0', minVersion: '1.0.0', forceUpdate: false }), { showModal: false, forceRequired: false });
+assert.deepEqual(evalForceUpdate('1.9.0', { version: '2.0.0', minVersion: '1.0.0', forceUpdate: false }), { showModal: true, forceRequired: false });
+assert.deepEqual(evalForceUpdate('1.9.0', { version: '2.0.0', minVersion: '1.0.0', forceUpdate: true }), { showModal: true, forceRequired: true });
+assert.deepEqual(evalForceUpdate('1.2.0', { version: '2.0.0', minVersion: '1.9.0', forceUpdate: false }), { showModal: true, forceRequired: true });
 
 console.log('Migration & Force Update tests: ALL PASSED (10 assertions)');
