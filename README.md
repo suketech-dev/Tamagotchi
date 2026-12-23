@@ -1,4 +1,4 @@
-# Tamagotchi • Pocket Console (`v2.0.0`) — Final
+# Tamagotchi • Pocket Console (`v2.0.1`) — Final
 
 Self-contained retro **Game Boy Handheld** virtual pet built as a single-file mobile web app (`www/index.html`) and packaged for Android with **Capacitor 8 LTS**, **Vercel Instant OTA**, **Offline Service Worker**, and **GitHub Actions CI**.
 

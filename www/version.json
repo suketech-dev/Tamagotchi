@@ -1,11 +1,9 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "minVersion": "1.0.0",
   "forceUpdate": false,
   "releasedAt": "2026-12-23",
   "notes": [
-    "Official Final Release: ครบทุกฟีเจอร์หลัก (33 สายพันธุ์, Shiny Rare Variant, 3 มินิเกม, Daily Goals, Hall of Fame, Chiptune SFX 12 เสียง)",
-    "Production Ready: ระบบ Force Update แบบแยกบังคับ/ทั่วไป, Safe SW Refresh, Backup/Restore JSON และ Automated Migration Tests ใน CI",
-    "Retro Game Boy Edition: หน้าจอ 10:9 สมส่วน 3 ธีมผ่าน WCAG 2.1 AA, :focus-visible ชัดเจน และรองรับลดการเคลื่อนไหวเต็มรูปแบบ"
+    "WCAG 2.1 AA Final Polish: ปรับสี --ok-text และ --shiny-text บนธีมสว่าง alabaster ให้ผ่านเกณฑ์ >= 4.5:1 ครบทุกคู่ (6/6 PASS)"
   ]
 }

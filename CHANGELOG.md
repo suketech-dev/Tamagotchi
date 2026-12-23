@@ -4,6 +4,10 @@ All notable changes to **Tamagotchi • Pocket Console** are documented in this 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.1] - 2026-12-23
+### Fixed
+- **WCAG 2.1 AA Contrast (6/6 PASS)**: Darkened `alabaster` theme `--ok-text` (`#166534` → `#14532d`) and `--shiny-text` (`#7c5200` → `#684300`) so all status/SHINY badges clear `>= 4.5:1`.
+
 ## [2.0.0] - 2026-12-23
 ### Final Official Release
 - Closed out the production roadmap cleanly with all core features, tests, and documentation complete:

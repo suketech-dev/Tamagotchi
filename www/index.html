@@ -48,9 +48,9 @@
       --accent-hover: #25368c;
       --accent-soft: rgba(143, 28, 75, 0.14);
       --accent-ink: #f7f4f6;
-      --ok-text: #166534;
-      --ok-bg: rgba(22, 101, 52, 0.14);
-      --shiny-text: #7c5200;
+      --ok-text: #14532d;
+      --ok-bg: rgba(20, 83, 45, 0.14);
+      --shiny-text: #684300;
       --shiny-border: #9a6b00;
       --shiny-bg: rgba(154, 107, 0, 0.15);
       --text-main: #22242a;
@@ -828,7 +828,7 @@
     <div class="relative z-10 flex flex-col items-center gap-1.5 text-center">
       <div class="flex items-center gap-2">
         <span class="pixel-font text-[19px] font-bold tracking-wide" style="color: var(--text-main);">POCKET PET</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v2.0.0</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v2.0.1</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกโปเกมอน</span>
@@ -887,7 +887,7 @@
             <span class="pixel-font text-[10px] tracking-[0.12em] font-bold shrink-0" style="color: var(--text-muted);">POCKET PET</span>
           </div>
           <div class="flex items-center gap-2 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[10px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v2.0.0</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[10px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v2.0.1</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -1186,7 +1186,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v2.0.0</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v2.0.1</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -1204,7 +1204,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v2.0.0</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v2.0.1</span>
       </div>
       <div class="rounded-lg p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -1223,7 +1223,7 @@
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
       const STORAGE_BAK_KEY = `${STORAGE_KEY}_bak`;
       const SAVE_VERSION = 4;
-      const APP_VERSION = '2.0.0';
+      const APP_VERSION = '2.0.1';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
         'Official Final Release: ครบทุกฟีเจอร์หลัก (33 สายพันธุ์, Shiny Rare Variant, 3 มินิเกม, Daily Goals, Hall of Fame, Chiptune SFX 12 เสียง)',
@@ -3413,7 +3413,7 @@
 
         const groundY = Math.round(canvasH * 0.76);
 
-        // v2.0.0 Live Day/Night Sky Sync (matches local device clock quietly behind sprite)
+        // v2.0.1 Live Day/Night Sky Sync (matches local device clock quietly behind sprite)
         const nowHour = new Date().getHours();
         const isClockNight = nowHour >= 19 || nowHour < 6;
         const isDusk = nowHour >= 17 && nowHour < 19;
