@@ -4,6 +4,15 @@ All notable changes to **Tamagotchi • Pocket Console** are documented in this 
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-23
+### Added
+- **Shiny Rare Variant**: Random rare shiny palette roll on egg hatch (`1/12` base odds, `1/6` when species is already collected), persisted across all evolutions of that pet.
+- **Pixel Glint & SHINY Badges**: Subtle integer-pixel sparkle glints on the LCD (respecting `prefers-reduced-motion`), `[SHINY]` tag on LCD footer, Shiny border/preview in Collection modal, and `SHINY` badge in Hall of Fame.
+- **Save Schema Migration (`v2 -> v3`)**: Automatic non-destructive migration initializing `isShiny` and `shinyCollection` (`SAVE_VERSION = 3`).
+
+### Fixed
+- Resetting for a new egg now preserves `shinyCollection`, `hallOfFame`, and `sfxVolume`.
+
 ## [1.2.0] - 2026-12-23
 
 ### Added

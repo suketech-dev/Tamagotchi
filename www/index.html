@@ -800,7 +800,7 @@
     <div class="relative z-10 flex flex-col items-center gap-1.5 text-center">
       <div class="flex items-center gap-2">
         <span class="pixel-font text-[19px] font-bold tracking-wide" style="color: var(--text-main);">POCKET PET</span>
-        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v1.2.0</span>
+        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums" style="background: var(--accent-soft); color: var(--accent-pink);">v1.3.0</span>
       </div>
       <div class="flex items-center gap-1.5 text-[12px] font-medium" style="color: var(--text-muted);">
         <span id="splashStatus">กำลังปลุกโปเกมอน</span>
@@ -862,7 +862,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1.5 text-[11px] font-semibold shrink-0 tabular-nums" style="color: var(--text-muted);">
-            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v1.2.0</button>
+            <button id="versionBadge" type="button" class="hidden px-2 min-h-[28px] rounded-full tabular-nums text-[11px] font-semibold transition active:scale-95" style="background: var(--item-bg); color: var(--text-muted);" aria-label="ดูรายละเอียดอัปเดต">v1.3.0</button>
             <span id="careScoreValue">Lv.1 • 100%</span>
             <div class="speaker-grille" aria-hidden="true">
               <span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span><span class="speaker-dot"></span>
@@ -1151,7 +1151,7 @@
       </button>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--sep);">
-        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v1.2.0</button>
+        <button id="settingsVersionBtn" type="button" class="text-left text-[11px] font-medium tabular-nums min-h-[36px] transition active:opacity-70" style="color: var(--text-muted);">เวอร์ชัน v1.3.0</button>
         <button id="checkUpdateBtn" type="button" class="px-4 min-h-[38px] rounded-full text-[11px] font-semibold flex items-center gap-1.5 transition active:opacity-80" style="background: var(--accent); color: var(--accent-ink);">
           <i data-lucide="refresh-cw" class="w-3 h-3"></i>
           <span>เช็กอัปเดต</span>
@@ -1169,7 +1169,7 @@
           <i data-lucide="download" class="w-5 h-5"></i>
         </span>
         <h2 id="updateToastTitle" class="text-sm font-bold leading-tight">มีแพตช์ใหม่พร้อมอัปเดต</h2>
-        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v1.2.0</span>
+        <span id="updateToastVer" class="mt-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold tabular-nums" style="background: var(--accent); color: var(--accent-ink);">v1.3.0</span>
       </div>
       <div class="rounded-lg p-3 mb-4 border" style="background: var(--item-bg); border-color: var(--body-border);">
         <div class="text-[11px] font-semibold mb-1.5" style="color: var(--text-muted);">รายละเอียดการอัปเดต</div>
@@ -1187,13 +1187,13 @@
 
       const STORAGE_KEY = 'tamagotchi_pocket_pet_v1';
       const STORAGE_BAK_KEY = `${STORAGE_KEY}_bak`;
-      const SAVE_VERSION = 2;
-      const APP_VERSION = '1.2.0';
+      const SAVE_VERSION = 3;
+      const APP_VERSION = '1.3.0';
       const VERSION_STORAGE_KEY = 'tamagotchi_seen_version';
       const CHANGELOG_NOTES = [
-        'Hall of Fame & Evolution Log: แท็บประวัติการเลี้ยงในสมุดสะสม บันทึกชื่อ/ร่างสุดท้าย/อายุ/คะแนนดูแล (สูงสุด 20 รุ่น)',
-        'Chiptune SFX Pack + Master Gain Bus: ตัวเลื่อนปรับระดับเสียงในหน้าตั้งค่า (squared loudness curve) + เสียง 8-bit ใหม่ 4 แบบ',
-        'Save Schema Migration (v1 → v2): อัปเกรดเซฟเก่าอัตโนมัติแบบปลอดภัยไม่ทำข้อมูลหาย'
+        'Shiny Rare Variant: สุ่มสีพิเศษหายากตอนฟักไข่ (โอกาส 1/12 หรือ 1/6 เมื่อสายพันธุ์นั้นเคยสะสมแล้ว) พร้อมแสงประกายพิกเซลบนจอ LCD',
+        'Shiny Collection & Badges: แสดงป้าย SHINY บนจอ LCD, สมุดสะสม และ Hall of Fame โดยคงสีพิเศษตลอดสายวิวัฒนาการ',
+        'Save Schema Migration: อัปเกรดเซฟรุ่นก่อนอัตโนมัติพร้อมเก็บประวัติสายพันธุ์สีพิเศษอย่างปลอดภัย'
       ];
       const MENU_NAMES = ['feed', 'lights', 'play', 'medicine', 'clean', 'stats'];
       const STAGE_LABELS = {
@@ -1392,6 +1392,17 @@
         return false;
       }
 
+      function markShinyCollected(key) {
+        if (!state.isShiny) return false;
+        if (!Array.isArray(state.shinyCollection)) state.shinyCollection = [];
+        if (key === 'egg' || key === 'ghost') return false;
+        if (!state.shinyCollection.includes(key)) {
+          state.shinyCollection.push(key);
+          return true;
+        }
+        return false;
+      }
+
       function defaultState() {
         return {
           name: 'Mochi',
@@ -1415,6 +1426,8 @@
           bondXp: 0,
           sfxVolume: 0.8,
           hallOfFame: [],
+          isShiny: false,
+          shinyCollection: [],
           eggWarmth: 0,
           theme: 'graphite',
           muted: false,
@@ -1434,6 +1447,8 @@
       if (state.stage !== 'egg' && state.stage !== 'ghost') {
         if (!Array.isArray(state.collection)) state.collection = [];
         if (!state.collection.includes(state.stage)) state.collection.push(state.stage);
+        if (!Array.isArray(state.shinyCollection)) state.shinyCollection = [];
+        if (state.isShiny && !state.shinyCollection.includes(state.stage)) state.shinyCollection.push(state.stage);
       }
 
       // Ephemeral UI & animation state
@@ -1463,6 +1478,11 @@
             ...d,
             sfxVolume: typeof d.sfxVolume === 'number' ? Math.max(0, Math.min(1, d.sfxVolume)) : 0.8,
             hallOfFame: Array.isArray(d.hallOfFame) ? d.hallOfFame : []
+          }),
+          2: (d) => ({
+            ...d,
+            isShiny: Boolean(d.isShiny),
+            shinyCollection: Array.isArray(d.shinyCollection) ? d.shinyCollection : []
           })
         };
         let working = { ...parsed };
@@ -1482,6 +1502,10 @@
           saveVersion: SAVE_VERSION,
           sfxVolume: typeof working.sfxVolume === 'number' ? Math.max(0, Math.min(1, working.sfxVolume)) : 0.8,
           hallOfFame: Array.isArray(working.hallOfFame) ? working.hallOfFame.slice(0, 20) : [],
+          isShiny: Boolean(working.isShiny),
+          shinyCollection: Array.isArray(working.shinyCollection)
+            ? working.shinyCollection.filter((k) => ALL_POKEMON.includes(k))
+            : [],
           name: String(parsed.name || def.name).slice(0, 14),
           hunger: clamp(Number(parsed.hunger ?? def.hunger)),
           happy: clamp(Number(parsed.happy ?? def.happy)),
@@ -1713,6 +1737,7 @@
           ageSec: Math.floor(state.ageSec || 0),
           bondLv: Math.max(1, Math.floor(state.bondLv || 1)),
           careScore: Math.round(computeCareScore()),
+          isShiny: Boolean(state.isShiny),
           date: dateStr
         });
         state.hallOfFame = state.hallOfFame.slice(0, 20);
@@ -2351,7 +2376,7 @@
         return night ? '#8e8e93' : (isDark ? '#9a9a9e' : '#6e6e73');
       }
 
-      function drawPixelGrid(targetCtx, obj, startX, startY, px, { flipX = false, night = false, isDark = false, locked = false, silhouetteColor = null } = {}) {
+      function drawPixelGrid(targetCtx, obj, startX, startY, px, { flipX = false, night = false, isDark = false, locked = false, silhouetteColor = null, shiny = false } = {}) {
         const grid = obj.g;
         const pal = obj.p;
         const rows = obj.h;
@@ -2359,6 +2384,11 @@
         const sx = Math.round(startX);
         const sy = Math.round(startY);
         const step = Math.max(1, Math.round(px));
+        const useShiny = Boolean(shiny && !locked && !silhouetteColor);
+        if (useShiny) {
+          targetCtx.save();
+          targetCtx.filter = 'hue-rotate(138deg) saturate(1.22) brightness(1.06)';
+        }
         targetCtx.imageSmoothingEnabled = false;
         for (let r = 0; r < rows; r++) {
           const rowStr = grid[r];
@@ -2378,9 +2408,10 @@
             targetCtx.fillRect(sx + c * step, sy + r * step, step, step);
           }
         }
+        if (useShiny) targetCtx.restore();
       }
 
-      function drawSprite(gridOrObj, cx, cy, pixelSize, flipX = false, night = false, silhouetteColor = null) {
+      function drawSprite(gridOrObj, cx, cy, pixelSize, flipX = false, night = false, silhouetteColor = null, shiny = false) {
         const obj = (!Array.isArray(gridOrObj) && gridOrObj && gridOrObj.p)
           ? gridOrObj
           : { w: gridOrObj[0].length, h: gridOrObj.length, p: null, g: gridOrObj };
@@ -2390,7 +2421,8 @@
           flipX,
           night,
           isDark: document.body.dataset.theme === 'graphite',
-          silhouetteColor
+          silhouetteColor,
+          shiny
         });
       }
 
@@ -2416,17 +2448,21 @@
         if (state.stage === 'egg' && (state.ageSec >= step.nextAt || state.eggWarmth >= 100)) {
           const prevStage = state.stage;
           const starter = pickRandomStarter();
+          const alreadyOwned = Array.isArray(state.collection) && state.collection.includes(starter);
+          const shinyOdds = alreadyOwned ? (1 / 6) : (1 / 12);
+          state.isShiny = Math.random() < shinyOdds;
           state.stage = starter;
           state.ageSec = Math.max(state.ageSec, step.nextAt);
           state.eggWarmth = 0;
           state.careGoodActions += 1;
           const isNew = markCollected(starter);
+          if (state.isShiny) markShinyCollected(starter);
           startEvoCutscene(prevStage, starter);
-          sfxHatch();
-          spawnParticle('sparkle', 8);
-          const hMsg = `${state.name} ฟักเป็น ${STAGE_LABELS[starter]} แล้ว!${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
+          if (state.isShiny) sfxWin(); else sfxHatch();
+          spawnParticle('sparkle', state.isShiny ? 14 : 8);
+          const hMsg = `${state.isShiny ? 'SHINY! ' : ''}${state.name} ฟักเป็น ${STAGE_LABELS[starter]}${state.isShiny ? ' สีพิเศษ' : ''} แล้ว!${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
           setToast(hMsg, 'evolve');
-          sendCareNotification('evolve', `${state.name} ฟักไข่แล้ว!`, hMsg, 'evolve');
+          sendCareNotification('evolve', state.isShiny ? `SHINY! ${state.name} ฟักไข่แล้ว!` : `${state.name} ฟักไข่แล้ว!`, hMsg, 'evolve');
           return;
         }
 
@@ -2438,12 +2474,13 @@
           state.stage = chosen;
           state.weight = Math.max(state.weight, 24);
           const isNew = markCollected(chosen);
+          if (state.isShiny) markShinyCollected(chosen);
           recordHallOfFame(chosen);
           startEvoCutscene(prevStage, chosen);
           sfxEvolve();
-          spawnParticle('star', 10);
+          spawnParticle('star', state.isShiny ? 14 : 10);
           addBondXp(12);
-          const eMsg = `${state.name} วิวัฒนาการเป็น ${STAGE_LABELS[chosen]} (${reason})${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
+          const eMsg = `${state.isShiny ? 'SHINY! ' : ''}${state.name} วิวัฒนาการเป็น ${STAGE_LABELS[chosen]} (${reason})${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
           setToast(eMsg, 'evolve');
           sendCareNotification('evolve', `${state.name} วิวัฒนาการแล้ว!`, eMsg, 'evolve');
           return;
@@ -2457,12 +2494,13 @@
           state.stage = nextStage;
           state.weight = Math.max(state.weight, isFinal ? 26 : 16);
           const isNew = markCollected(nextStage);
+          if (state.isShiny) markShinyCollected(nextStage);
           if (isFinal) recordHallOfFame(nextStage);
           startEvoCutscene(prevStage, nextStage);
           sfxEvolve();
-          spawnParticle(isFinal ? 'star' : 'sparkle', isFinal ? 10 : 8);
+          spawnParticle(isFinal ? 'star' : 'sparkle', isFinal ? (state.isShiny ? 14 : 10) : 8);
           addBondXp(isFinal ? 12 : 6);
-          const nMsg = `${state.name} วิวัฒนาการเป็น ${STAGE_LABELS[nextStage]} แล้ว!${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
+          const nMsg = `${state.isShiny ? 'SHINY! ' : ''}${state.name} วิวัฒนาการเป็น ${STAGE_LABELS[nextStage]} แล้ว!${isNew ? ' • ปลดล็อกใหม่!' : ''}`;
           setToast(nMsg, 'evolve');
           sendCareNotification('evolve', `${state.name} วิวัฒนาการแล้ว!`, nMsg, 'evolve');
         }
@@ -3105,7 +3143,7 @@
 
         const lcdFooter = document.getElementById('lcdFooter');
         if (lcdFooter) lcdFooter.style.color = state.lightsOn ? 'var(--lcd-ink)' : 'var(--lcd-ink-night)';
-        lcdStageText.textContent = (STAGE_LABELS[state.stage] || state.stage).toUpperCase();
+        lcdStageText.textContent = (STAGE_LABELS[state.stage] || state.stage).toUpperCase() + (state.isShiny && state.stage !== 'egg' && state.stage !== 'ghost' ? ' [SHINY]' : '');
         canvas.setAttribute('aria-label', `${state.name} (${STAGE_LABELS[state.stage] || state.stage}) ความสุข ${Math.round(state.happy)}%`);
         const alerts = [];
         if (state.sick) alerts.push('SICK!');
@@ -3229,7 +3267,7 @@
 
         const groundY = Math.round(canvasH * 0.76);
 
-        // v1.2.0 Live Day/Night Sky Sync (matches local device clock quietly behind sprite)
+        // v1.3.0 Live Day/Night Sky Sync (matches local device clock quietly behind sprite)
         const nowHour = new Date().getHours();
         const isClockNight = nowHour >= 19 || nowHour < 6;
         const isDusk = nowHour >= 17 && nowHour < 19;
@@ -3371,7 +3409,7 @@
               drawSprite(swapSprite, cx, cy, pixelSize, false, night, flashWhite ? '#ffffff' : null);
             } else {
               const burstAlpha = Math.max(0, 1 - (p - 0.68) / 0.32);
-              drawSprite(sprite, cx, cy, pixelSize, flipSprite, night);
+              drawSprite(sprite, cx, cy, pixelSize, flipSprite, night, null, Boolean(state.isShiny && state.stage !== 'egg' && state.stage !== 'ghost'));
               if (burstAlpha > 0.05) {
                 ctx.fillStyle = `rgba(255, 255, 255, ${burstAlpha * 0.48})`;
                 ctx.beginPath();
@@ -3382,9 +3420,33 @@
           }
         }
         if (!evoAnim) {
+          const isShinyPet = Boolean(state.isShiny && state.stage !== 'egg' && state.stage !== 'ghost');
           ctx.save();
           if (night && state.stage !== 'ghost') ctx.globalAlpha = 0.85;
-          drawSprite(sprite, cx, cy, pixelSize, flipSprite, night);
+          drawSprite(sprite, cx, cy, pixelSize, flipSprite, night, null, isShinyPet);
+          if (isShinyPet) {
+            const reducedM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const glintColor = night ? '#fff496' : '#ffe126';
+            const hw = Math.round((sCols * pixelSize) / 2);
+            const hh = Math.round((sRows * pixelSize) / 2);
+            ctx.fillStyle = glintColor;
+            if (reducedM) {
+              ctx.fillRect(cx + hw - 2, cy - hh - 2, 3, 3);
+            } else {
+              const phase = (animTime * 2.2) % 4;
+              if (phase < 1.2) {
+                const gx = cx + hw + 2;
+                const gy = cy - hh + 2;
+                ctx.fillRect(gx, gy - 3, 2, 8);
+                ctx.fillRect(gx - 3, gy, 8, 2);
+              } else if (phase >= 2.0 && phase < 3.1) {
+                const gx = cx - hw - 4;
+                const gy = cy - hh + 10;
+                ctx.fillRect(gx, gy - 2, 2, 6);
+                ctx.fillRect(gx - 2, gy, 6, 2);
+              }
+            }
+          }
           ctx.restore();
         }
 
@@ -3518,7 +3580,7 @@
         { key: 'dragonite', name: 'Dragonite', tag: 'Final' }
       ];
 
-      function drawMiniPreview(cv, spriteKey, locked = false) {
+      function drawMiniPreview(cv, spriteKey, locked = false, shiny = false) {
         const obj = getSpriteData(spriteKey);
         const pctx = cv.getContext('2d');
         const px = obj.w <= 22 ? 3 : 2;
@@ -3534,30 +3596,34 @@
         pctx.clearRect(0, 0, lw, lh);
         drawPixelGrid(pctx, obj, 0, 0, px, {
           isDark: document.body.dataset.theme === 'graphite',
-          locked
+          locked,
+          shiny
         });
       }
 
       function renderCharRoster() {
         const colEl = document.getElementById('collectionCount');
         const colList = Array.isArray(state.collection) ? state.collection : [];
+        const shinyList = Array.isArray(state.shinyCollection) ? state.shinyCollection : [];
         const collectedCount = ALL_POKEMON.filter((k) => colList.includes(k)).length;
-        if (colEl) colEl.textContent = `สะสม ${collectedCount}/${ALL_POKEMON.length}`;
+        const shinyCount = ALL_POKEMON.filter((k) => shinyList.includes(k)).length;
+        if (colEl) colEl.textContent = `สะสม ${collectedCount}/${ALL_POKEMON.length}${shinyCount > 0 ? ` • SHINY ${shinyCount}` : ''}`;
         charGrid.innerHTML = ROSTER.map((ch) => {
           const active = state.stage === ch.key;
           const owned = colList.includes(ch.key) || active;
+          const isShinyOwned = shinyList.includes(ch.key) || (active && state.isShiny);
           const displayName = owned ? ch.name : '???';
-          const statusLabel = active ? 'ปัจจุบัน' : owned ? 'ปลดล็อก' : ch.tag;
+          const statusLabel = active ? (state.isShiny ? 'SHINY • ปัจจุบัน' : 'ปัจจุบัน') : (isShinyOwned ? 'SHINY' : (owned ? 'ปลดล็อก' : ch.tag));
           return `
-            <div class="flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-lg border select-none" style="background: ${active ? 'var(--accent-soft)' : 'var(--item-bg)'}; border-color: ${active ? 'var(--accent)' : 'var(--body-border)'}; opacity: ${owned ? '1' : '0.78'};">
-              <div class="h-[60px] flex items-center justify-center"><canvas data-preview-key="${ch.key}" data-locked="${owned ? '0' : '1'}" style="image-rendering: pixelated; image-rendering: crisp-edges;"></canvas></div>
+            <div class="flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 rounded-lg border select-none" style="background: ${active ? 'var(--accent-soft)' : 'var(--item-bg)'}; border-color: ${isShinyOwned ? '#d9a400' : (active ? 'var(--accent)' : 'var(--body-border)')}; opacity: ${owned ? '1' : '0.78'};">
+              <div class="h-[60px] flex items-center justify-center"><canvas data-preview-key="${ch.key}" data-locked="${owned ? '0' : '1'}" data-shiny="${isShinyOwned ? '1' : '0'}" style="image-rendering: pixelated; image-rendering: crisp-edges;"></canvas></div>
               <span class="text-[10px] font-semibold truncate max-w-full leading-tight">${escapeHtml(displayName)}</span>
-              <span class="text-[10px] leading-none" style="color: var(--text-muted);">${statusLabel}</span>
+              <span class="text-[10px] leading-none" style="color: ${isShinyOwned ? '#e5b800' : 'var(--text-muted)'};">${statusLabel}</span>
             </div>
           `;
         }).join('');
         charGrid.querySelectorAll('canvas[data-preview-key]').forEach((cv) => {
-          drawMiniPreview(cv, cv.dataset.previewKey, cv.dataset.locked === '1');
+          drawMiniPreview(cv, cv.dataset.previewKey, cv.dataset.locked === '1', cv.dataset.shiny === '1');
         });
       }
 
@@ -3892,7 +3958,7 @@
         hofEl.innerHTML = rows.map((r, i) => `
           <div class="rounded-lg border px-3 py-2 flex items-center justify-between gap-2 text-[11px]" style="background: var(--item-bg); border-color: var(--body-border);">
             <div class="min-w-0">
-              <div class="font-bold truncate">#${i + 1} ${escapeHtml(r.name)} • ${escapeHtml(r.label)}</div>
+              <div class="font-bold truncate">#${i + 1} ${escapeHtml(r.name)} • ${escapeHtml(r.label)}${r.isShiny ? ' <span class="ml-1 px-1 py-0.5 rounded text-[10px] font-bold" style="background: rgba(229, 184, 0, 0.2); color: #d9a400;">SHINY</span>' : ''}</div>
               <div class="text-[10px] tabular-nums" style="color: var(--text-muted);">อายุ ${formatDurationThai(r.ageSec)} • Lv.${r.bondLv} • ${escapeHtml(r.date || '')}</div>
             </div>
             <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold tabular-nums shrink-0" style="background: rgba(110, 240, 124, 0.16); color: #6ef07c;">${r.careScore}%</span>
@@ -3944,6 +4010,9 @@
         const keptCareMode = state.careMode;
         const keptNotif = state.notificationsEnabled;
         const keptCollection = Array.isArray(state.collection) ? state.collection : [];
+        const keptShinyCollection = Array.isArray(state.shinyCollection) ? state.shinyCollection : [];
+        const keptHof = Array.isArray(state.hallOfFame) ? state.hallOfFame : [];
+        const keptSfxVol = typeof state.sfxVolume === 'number' ? state.sfxVolume : 0.8;
         const keptBondXp = Number(state.bondXp) || 0;
         state = defaultState();
         state.theme = keptTheme;
@@ -3951,6 +4020,9 @@
         state.careMode = keptCareMode;
         state.notificationsEnabled = keptNotif;
         state.collection = keptCollection;
+        state.shinyCollection = keptShinyCollection;
+        state.hallOfFame = keptHof;
+        state.sfxVolume = keptSfxVol;
         state.bondXp = keptBondXp;
         clearGameTimer();
         uiMode = 'home';
@@ -4273,7 +4345,8 @@
             const ox = Math.round(42 + wob - (obj.w * px) / 2);
             const oy = Math.round(64 - hop - obj.h * px);
             drawPixelGrid(sCtx, obj, ox, oy, px, {
-              isDark: document.body.dataset.theme === 'graphite'
+              isDark: document.body.dataset.theme === 'graphite',
+              shiny: Boolean(state.isShiny)
             });
           }
 
